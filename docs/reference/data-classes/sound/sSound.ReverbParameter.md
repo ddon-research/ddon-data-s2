@@ -38,6 +38,7 @@ The reconstruction's own `load` ran over 354 files of the resource classes that 
 
 - `rSoundReverb::cSoundReverbData::copy` (`recompilation/src/XFramework/rSoundReverb.cpp`)
 - `rSoundReverb::load` (`recompilation/src/XFramework/rSoundReverb.cpp`)
+- `sSound::NativeSystemPS4::ReverbResourceWorkPS4::move` (`recompilation/src/XFramework/sSound.cpp`)
 
 ## Related
 

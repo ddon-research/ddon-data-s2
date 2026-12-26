@@ -77,7 +77,9 @@ No data members.
 
 ### Readers
 
+- `defaultEffectColorParam` (`recompilation/src/DD_ONLINE/prog/rWeatherEffectParam.cpp`)
 - `rWeatherParamEfcInfo::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `sWeatherManager::releaseWeatherEffectParam` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - `sWeatherManager::setWeatherEffectParam` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 
 <!-- data-model:generated end -->

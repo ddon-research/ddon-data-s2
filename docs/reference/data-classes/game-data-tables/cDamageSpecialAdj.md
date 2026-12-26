@@ -36,6 +36,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpHpDamageCtrl::calcFinalAttack` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `rDamageSpecialAdj::loadData` (`recompilation/src/DD_ONLINE/prog/rCalcDamage.cpp`)
 - `sObjCollision::getDamageSpecialAdj` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rDamageSpecialAdj`, which the export leaves out

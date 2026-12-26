@@ -135,8 +135,12 @@ A struct of 32 bytes (0x20); no base.
 - `cBillboard::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
 - `cBillboardStrip::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
 - `cLightShaft::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
+- `cMassBillboard::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
 - `cModelParticle::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
 - `cModelParticle::interpolateModelTexUVOffset` (`recompilation/src/XFramework/cParticle.cpp`)
+- `cParticleGeneratorLensFlare::draw` (`recompilation/src/XFramework/cParticleGeneratorLensFlare.cpp`)
+- `cParticleGeneratorLightShaft::drawParticleLightShaftLoop` (`recompilation/src/XFramework/cParticleGeneratorLightShaft.cpp`)
+- `cParticleNodeInfinite::initParam` (`recompilation/src/XFramework/cParticleNode.cpp`)
 - `cPolygon::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
 - `cPolygonStrip::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
 - `cPolyline::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
@@ -146,6 +150,13 @@ A struct of 32 bytes (0x20); no base.
 - `cTrail::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
 - `rEffect2D::ResourceInfo::getAnim` (`recompilation/src/XFramework/rEffect2D.cpp`)
 - `rEffectList::ResourceInfo::createParticleResources` (`recompilation/src/XFramework/rEffectList.cpp`)
+- `uSimpleEffect::drawParticleCullingBillboard` (`recompilation/src/XFramework/uSimpleEffect.cpp`)
+- `uSimpleEffect::drawParticleCullingBillboardCenter` (`recompilation/src/XFramework/uSimpleEffect.cpp`)
+- `uSimpleEffect::drawParticleCullingPolygon` (`recompilation/src/XFramework/uSimpleEffect.cpp`)
+- `uSimpleEffect::drawParticleCullingPolygonFix` (`recompilation/src/XFramework/uSimpleEffect.cpp`)
+- `uSimpleEffect::drawParticleCullingSizeBillboard` (`recompilation/src/XFramework/uSimpleEffect.cpp`)
+- `uSimpleEffect::drawParticleCullingSizeBillboardCenter` (`recompilation/src/XFramework/uSimpleEffect.cpp`)
+- `uSimpleEffect::drawParticlePolygon` (`recompilation/src/XFramework/uSimpleEffect.cpp`)
 
 <!-- data-model:generated end -->
 

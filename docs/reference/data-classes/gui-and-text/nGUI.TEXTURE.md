@@ -52,10 +52,13 @@ The reconstruction's own `load` ran over 484 files of the resource classes that 
 - `nGUI::Draw::setTexture` (`recompilation/src/XFramework/nGUIDraw.cpp`)
 - `rGUI::clear` (`recompilation/src/XFramework/rGUI.cpp`)
 - `rGUI::getTextureFromId` (`recompilation/src/XFramework/rGUI.cpp`)
+- `rGUI::replaceTexture` (`recompilation/src/XFramework/rGUI.cpp`)
 - `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUI`, which the export leaves out
 - `uGUIArisenCard::initMockup` (`recompilation/src/DD_ONLINE/prog/uGUIArisenCard.cpp`)
+- `uGUIBase::cTexArcLoader::resizeTex` (`recompilation/src/DD_ONLINE/prog/uGUIBase.cpp`)
 - `uGUIPawnReview::initMockUp` (`recompilation/src/DD_ONLINE/prog/uGUIPawnReview.cpp`)
+- `uGUIPopDetail01::initMockUp` (`recompilation/src/DD_ONLINE/prog/uGUIPopDetail01.cpp`)
 
 ## Related
 

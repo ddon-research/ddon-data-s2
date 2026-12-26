@@ -28,6 +28,7 @@ The reconstruction's own `load` ran over 1,818 files of the resource classes tha
 
 - `cStaminaCtrl::stProcParam::convertFromSequence` (`recompilation/src/DD_ONLINE/prog/cStaminaCtrl.cpp`)
 - `rMotionList::load` (`recompilation/src/XFramework/rMotionList.cpp`)
+- `uModel::Motion::calcSequence` (`recompilation/src/XFramework/uModelMotion.cpp`)
 
 ## Related
 

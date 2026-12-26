@@ -116,9 +116,12 @@ The reconstruction's own `load` ran over 610 files of the resource classes that 
 - `cNetGameServer::updatePawnEditInfo` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `cSeedGameSvConnection::OnPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `cSeedGameSvConnection::OnPacket_S2C_UPDATE_PAWN_EDIT_PARAM_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cpCharacterEdit::calcMe` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::calcMimi` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::calcShitahoho` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::calcUehoho` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::getMuscle` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::updateAll` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `rCharacterEdit::rCharacterEdit` (`recompilation/src/DD_ONLINE/prog/rCharacterEdit.cpp`)
 - `sSavedataExt::saveEditData` (`recompilation/src/DD_ONLINE/prog/sSavedataExt.cpp`)
 - `uCharacterEdit::applyRedoUndo` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
@@ -130,13 +133,10 @@ The reconstruction's own `load` ran over 610 files of the resource classes that 
 - `uCharacterEdit::getEditValueParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::getPropertyEditParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::loadEditData` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::moveLoadUnit` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::randamFace` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::searchDiffEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::setParlorEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uEditSaveLoadFlow::setEditParam` (`recompilation/src/DD_ONLINE/prog/uEditSaveLoadFlow.cpp`)
-- `uGUICharaEditPartsWrap::cPartsColorEye::evInputPartsOpen` (`recompilation/src/DD_ONLINE/prog/uGUICharaEditPartsWrap.cpp`)
-- `uGUICharacterEdit::evInputEditDefault` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
-- and 2 more
+- and 10 more
 
 ## Related
 

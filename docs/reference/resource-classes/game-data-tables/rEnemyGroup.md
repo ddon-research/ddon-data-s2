@@ -97,7 +97,9 @@ No data members.
 ### Readers
 
 - `rTbl2<cEnemyGroup>::deleteData` (`recompilation/src/DD_ONLINE/prog/rEnemyGroup.cpp`)
+- `sEnemyManager::createResource` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - `sEnemyManager::getEnemyGroupId` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- `sEnemyManager::getMsgIndexFromEnemyGroup` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - `sEnemyManager::getMsgIndexFromEnemyId` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyGroup`, which the export leaves out
 

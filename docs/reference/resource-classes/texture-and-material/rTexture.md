@@ -134,7 +134,6 @@ A struct of 108 bytes (0x6c); no base.
 
 ### Readers
 
-- `cCaplinkProfIconLoader::clear` (`recompilation/src/DD_ONLINE/prog/uGUICaplinkProfile.cpp`)
 - `cCaplinkProfIconLoader::request` (`recompilation/src/DD_ONLINE/prog/uGUICaplinkProfile.cpp`)
 - `cCaplinkProfIconLoader::update` (`recompilation/src/DD_ONLINE/prog/uGUICaplinkProfile.cpp`)
 - `cDDMaterialCtrl::cShaderDataStatusAilments::setTextureForMaterial` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
@@ -142,7 +141,13 @@ A struct of 108 bytes (0x6c); no base.
 - `cGUIFontFilterGradationOverlay::setTexture` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
 - `cGUIFontFilterTextureBlend::setTexture` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
 - `cGUIObjTextureRef::setReferenceTexture` (`recompilation/src/DD_ONLINE/prog/cGUIObjTextureRef.cpp`)
+- `cParticleGenerator::setBaseMap` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
+- `cParticleGeneratorFilter::updateParticleRadialBlurFilterLoop` (`recompilation/src/XFramework/cParticleGeneratorFilter.cpp`)
 - `cSwingModel::setDepthBiasTexture` (`recompilation/src/XFramework/cSwing.cpp`)
+- `cpCharacterEdit::setupEyebrow` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setupMakeup` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setupScar` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `nGUI::Draw::setTexture` (`recompilation/src/XFramework/nGUIDraw.cpp`)
 - `rEffect2D::ResourceInfo::createTexture` (`recompilation/src/XFramework/rEffect2D.cpp`)
 - `rEffect2D::setupResourceInfo` (`recompilation/src/XFramework/rEffect2D.cpp`)
 - `rEffectList::ResourceInfo::createTexture` (`recompilation/src/XFramework/rEffectList.cpp`)
@@ -154,12 +159,7 @@ A struct of 108 bytes (0x6c); no base.
 - `rGrass::cSetting::load` (`recompilation/src/XFramework/rGrass.cpp`)
 - `rGrass::cSetting::setAlbedoTexture` (`recompilation/src/XFramework/rGrass.cpp`)
 - `rGrass::cSetting::setMaskTexture` (`recompilation/src/XFramework/rGrass.cpp`)
-- `rGrass::cSetting::setNormalTexture` (`recompilation/src/XFramework/rGrass.cpp`)
-- `rMaterial::load` (`recompilation/src/XFramework/rMaterial.cpp`)
-- `rMaterial::loadEnd` (`recompilation/src/XFramework/rMaterial.cpp`)
-- `rRenderTargetTexture::load` (`recompilation/src/XFramework/rRenderTargetTexture.cpp`)
-- `rRenderTargetTexture::save` (`recompilation/src/XFramework/rRenderTargetTexture.cpp`)
-- and 39 more
+- and 73 more
 
 <!-- data-model:generated end -->
 

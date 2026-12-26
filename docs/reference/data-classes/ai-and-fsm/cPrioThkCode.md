@@ -60,7 +60,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `cPrioThkCmdAddPartyStatus::checkEx` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdConCureSpot::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdConEventOmElf::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
-- and 74 more
+- and 75 more
 
 ## Related
 

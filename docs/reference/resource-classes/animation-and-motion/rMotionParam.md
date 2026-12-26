@@ -86,8 +86,12 @@ No data members.
 
 - `cpJobBase::setJobMotionParam` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionParam`, which the export leaves out
+- `uCharacter::getMotionInterFrame` (`recompilation/src/DD_ONLINE/prog/uCharacter.cpp`)
 - `uCharacter::setMotionParam` (`recompilation/src/DD_ONLINE/prog/uCharacter.cpp`)
+- `uEnemy::updateMatrix` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uHuman::callbackPreSetMotion` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::setCustomSkillData` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::updateArmIK` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uMockUpModel::setMotionParam` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
 
 <!-- data-model:generated end -->

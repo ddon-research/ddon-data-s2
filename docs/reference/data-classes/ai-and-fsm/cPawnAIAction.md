@@ -61,16 +61,22 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 - `cPrioThkCmd::isEnableActInterSupportPre` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmd::isEnableActInterSupportSameElemWithOrder` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdRetActInter::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetCureAct::checkCureArrow` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetCureAct::checkCureSpot` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetCureAct::checkJob10AreaSupport` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetHealAct::checkHealArrow` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetHealAct::checkHealArrow2` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetHealAct::checkHealArrowCS13` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetHealAct::checkHealingMe` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetHealAct::checkHealingPointMiddle` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetHealAct::checkHealingSpiritAreaMiddle` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetHealAct::checkHealingSpiritBitMiddle` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdRetOrder::findPawnAIAction` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetStaminaHealAct::checkHealJob10NormalSup` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetCure` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetEnchant` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetOn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetPowerDn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetPowerDnOcd` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetPowerUp` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
-- `rPawnAIAction::loadCore` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
-- `rPawnAIAction::loadData` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
-- `rTbl2<cPawnAIAction>::allocData` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- and 7 more
 
 ## Related
 

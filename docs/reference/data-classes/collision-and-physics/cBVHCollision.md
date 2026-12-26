@@ -32,6 +32,7 @@ The reconstruction's own `load` ran over 3,350 files of the resource classes tha
 - `rCollision::clear` (`recompilation/src/XFramework/rCollision.cpp`)
 - `rCollision::loadCore` (`recompilation/src/XFramework/rCollision.cpp`)
 - `rCollision::releasePartsBroadPhaseData` (`recompilation/src/XFramework/rCollision.cpp`)
+- `sCollision::enumDynamicSbcContactCallback` (`recompilation/src/XFramework/sCollisionFuncScrCollisionCommon.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCollision`, which the export leaves out
 
 ## Related

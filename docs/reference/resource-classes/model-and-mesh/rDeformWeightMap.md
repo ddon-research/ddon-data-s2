@@ -142,6 +142,9 @@ No data members.
 
 ### Readers
 
+- `cBakeModelEx::setCustomSimSoftBody` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cpCharacterEdit::setupBeard` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setupHair` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpSoftBody::getSoftBodyResource` (`recompilation/src/DD_ONLINE/prog/cpSoftBody.cpp`)
 - `cpSoftBody::setSoftBody` (`recompilation/src/DD_ONLINE/prog/cpSoftBody.cpp`)
 - `cpSoftBody::setSoftBodyResource` (`recompilation/src/DD_ONLINE/prog/cpSoftBody.cpp`)

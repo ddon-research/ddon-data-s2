@@ -116,6 +116,9 @@ No data members.
 
 ### Readers
 
+- `sGame::createAreaInfoResource` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sGame::getEnableAreaNumInLand` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sGame::getLandId` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 - `sGame::getLandIdFromIdx` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 
 <!-- data-model:generated end -->

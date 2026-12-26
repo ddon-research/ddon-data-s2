@@ -30,6 +30,7 @@ The reconstruction's own `load` ran over 484 files of the resource classes that 
 
 - `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rGUI`, which the export leaves out
+- `uGUI::moveFlowEnd` (`recompilation/src/XFramework/uGUI.cpp`)
 - `uGUI::moveFlowFunction` (`recompilation/src/XFramework/uGUI.cpp`)
 
 ## Related

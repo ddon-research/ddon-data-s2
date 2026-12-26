@@ -86,6 +86,9 @@ No data members.
 
 - `sSoundExt::getSndPitchLimit` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rSndPitchLimit`, which the export leaves out
+- `uGUICharaEditPartsWrap::cPartsRadioSlider::callbackApplyUndoRedo` (`recompilation/src/DD_ONLINE/prog/uGUICharaEditPartsWrap.cpp`)
+- `uGUICharaEditPartsWrap::cPartsRadioSlider::callbackEditDefault` (`recompilation/src/DD_ONLINE/prog/uGUICharaEditPartsWrap.cpp`)
+- `uGUICharaEditPartsWrap::cPartsRadioSlider::getSelectIdx` (`recompilation/src/DD_ONLINE/prog/uGUICharaEditPartsWrap.cpp`)
 - `uGUICharacterEdit::getSndPitchLimit` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
 
 <!-- data-model:generated end -->

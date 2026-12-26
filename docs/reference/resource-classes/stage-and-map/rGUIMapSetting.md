@@ -134,25 +134,25 @@ No data members.
 - `AHShapePolygon::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
 - `AHShapeSphere::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
 - `AHShapeTriangle::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
+- `cAreaHit::applyWorldOffset` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
 - `cAreaHit::copyShape` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
 - `cGUIFloorManager::add` (`recompilation/src/DD_ONLINE/prog/cGUIFloorManager.cpp`)
 - `cGUIFloorManager::cParam::setResource` (`recompilation/src/DD_ONLINE/prog/cGUIFloorManager.cpp`)
+- `cGUIFloorManager::getFloorIdFromPos` (`recompilation/src/DD_ONLINE/prog/cGUIFloorManager.cpp`)
+- `cGroupParam::cLifeArea::copy` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cGroupParam::cLifeArea::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cGroupParam::cLifeArea::save` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cGroupParam::isKillAreaInside` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cGroupParam::isLifeAreaInside` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cGroupParam::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cScenario::copyData` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cScenario::getAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cScenario::setAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cScenario::setName` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cSoundLayoutInfo::getOriginalShape` (`recompilation/src/DD_ONLINE/prog/uSoundZoneBase.cpp`)
+- `cZoneLayout::cDynamicBVHMaster::update` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `cZoneMultiStack::isContactShape` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
-- `nSoundZone::getShapeFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
-- `nZone::ShapeInfoAABB::copy` (`recompilation/src/XFramework/nZone.cpp`)
-- `nZone::ShapeInfoAABB::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
-- `nZone::ShapeInfoAABB::mulMatrix` (`recompilation/src/XFramework/nZone.cpp`)
-- `nZone::ShapeInfoCapsule::copy` (`recompilation/src/XFramework/nZone.cpp`)
-- and 35 more
+- and 45 more
 
 <!-- data-model:generated end -->
 

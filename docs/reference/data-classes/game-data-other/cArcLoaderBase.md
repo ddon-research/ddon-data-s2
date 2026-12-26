@@ -8,8 +8,8 @@
 | Base chain | `cArcLoaderBase : MtObject` |
 | Size | 48 bytes (0x30), a class |
 | Header | `recompilation/src/DD_ONLINE/prog/cArcLoader.h` |
-| Held by | `cpEquip::stRequestArc::mTicket` |
-| Reached from | [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
+| Held by | `aStage::mArcTicket`, `aStage::mEvArcTicket`, `aStage::mLotArcTicket`, `aStage::mTelopArcTicket`, `cpEquip::stRequestArc::mTicket` |
+| Reached from | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md), [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 
 ## Fields
 
@@ -29,17 +29,25 @@
 
 ## Values
 
-The reconstruction's own `load` ran over 3 files of the resource classes that hold `cArcLoaderBase`; no value of `cArcLoaderBase` is recorded from them. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,087 files of the resource classes that hold `cArcLoaderBase`; no value of `cArcLoaderBase` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
 - `aBase::final` (`recompilation/src/DD_ONLINE/prog/aBase.cpp`)
+- `aGame::load` (`recompilation/src/DD_ONLINE/prog/aGame.cpp`)
 - `aInit::final` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
+- `aInit::load` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
 - `aLobby::final` (`recompilation/src/DD_ONLINE/prog/aLobby.cpp`)
+- `aLogo::final` (`recompilation/src/DD_ONLINE/prog/aLogo.cpp`)
+- `aLogo::load` (`recompilation/src/DD_ONLINE/prog/aLogo.cpp`)
+- `aMenu::load` (`recompilation/src/DD_ONLINE/prog/aMenu.cpp`)
+- `aTitle::final` (`recompilation/src/DD_ONLINE/prog/aTitle.cpp`)
+- `aTitle::load` (`recompilation/src/DD_ONLINE/prog/aTitle.cpp`)
 - `cAcquirement::cSkillDataBase::load` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
 - `cAcquirement::cSkillDataBase::release` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
 - `cAcquirement::cSkillDataBase::updateLoad` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
 - `cAsyncArc::cancelArc` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
+- `cAsyncArc::releaseArc` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
 - `cGUIClanExecutor::start` (`recompilation/src/DD_ONLINE/prog/cGUIClanExecutor.cpp`)
 - `cGUIClanExecutor::~cGUIClanExecutor` (`recompilation/src/DD_ONLINE/prog/cGUIClanExecutor.cpp`)
 - `cGUIContentsExecutor::release` (`recompilation/src/DD_ONLINE/prog/cGUIContentsExecutor.cpp`)
@@ -48,22 +56,14 @@ The reconstruction's own `load` ran over 3 files of the resource classes that ho
 - `cMenuAreaMaster::~cMenuAreaMaster` (`recompilation/src/DD_ONLINE/prog/cMenuBase.cpp`)
 - `cQuestResourceManager::cQuestContentResource::~cQuestContentResource` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `cQuestResourceManager::cQuestResource::~cQuestResource` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
-- `cpTalkPawn::loadMsgArcStage` (`recompilation/src/DD_ONLINE/prog/cpTalkPawn.cpp`)
-- `cpTalkPawn::~cpTalkPawn` (`recompilation/src/DD_ONLINE/prog/cpTalkPawn.cpp`)
-- `sArchiveManager::IssueTicket` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
-- `sArchiveManager::addArcLoader` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
-- `sArchiveManager::addTagEx` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
-- `sArchiveManager::annulmentTicketArchive` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
-- `sArchiveManager::attestationTicket` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
-- `sArchiveManager::eraseArcLoader` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
-- `sArchiveManager::isTicketLoadFinish` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
-- `sArchiveManager::moveArcLoaderErase` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
-- and 37 more
+- `cTagArcLoad::setupArcLoad` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
+- `cTalkStateClanBaseManage::finalize` (`recompilation/src/DD_ONLINE/prog/cTalkStateClanBaseManage.cpp`)
+- and 52 more
 
 ## Related
 
 - Base: `MtObject`
-- The resource classes: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+- The resource classes: [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md), [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md)
 
 <!-- data-model:generated end -->
 

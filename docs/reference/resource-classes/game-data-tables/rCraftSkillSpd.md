@@ -96,6 +96,7 @@ No data members.
 - `cCraftSkill::getSpdRate` (`recompilation/src/DD_ONLINE/prog/cCraftSkill.cpp`)
 - `cCraftSkill::getSpdResource` (`recompilation/src/DD_ONLINE/prog/cCraftSkill.cpp`)
 - `cCraftSkill::setSpdResource` (`recompilation/src/DD_ONLINE/prog/cCraftSkill.cpp`)
+- `sCraftManager::loadCraftResource` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftSkillSpd`, which the export leaves out
 
 <!-- data-model:generated end -->

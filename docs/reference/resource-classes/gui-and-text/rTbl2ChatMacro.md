@@ -78,6 +78,7 @@ No data members.
 
 ### Readers
 
+- `sGUIExt::cChatMacro::analyzeCmdPart` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rTbl2ChatMacro`, which the export leaves out
 
 <!-- data-model:generated end -->

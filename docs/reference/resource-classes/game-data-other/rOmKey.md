@@ -116,7 +116,7 @@ No data members.
 
 ### Readers
 
-No function outside these classes' own methods names them.
+- `sOmManager::loadCommonRes` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 
 <!-- data-model:generated end -->
 

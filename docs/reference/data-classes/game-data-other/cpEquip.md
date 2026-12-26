@@ -8,7 +8,7 @@
 | Base chain | `cpEquip : cpComponent : MtObject` |
 | Size | 2536 bytes (0x9e8), a class |
 | Header | `recompilation/src/DD_ONLINE/prog/cpEquip.h` |
-| Reached from | [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
+| Reached from | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
 
 ## Fields
 
@@ -48,23 +48,29 @@
 
 ## Values
 
-The reconstruction's own `load` ran over 3 files of the resource classes that hold `cpEquip`; no value of `cpEquip` is recorded from them. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,041 files of the resource classes that hold `cpEquip`; no value of `cpEquip` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
+- `cOcdLanthanumHuman::move` (`recompilation/src/DD_ONLINE/prog/cOcdGoodStatusHuman.cpp`)
+- `cpBakeJointHuman::setRenewalEnvelope` (`recompilation/src/DD_ONLINE/prog/cpBakeJointHuman.cpp`)
 - `cpDDMrlMgr::getTargetModelArray` (`recompilation/src/DD_ONLINE/prog/cpDDMrlMgr.cpp`)
+- `cpEfcWeaponAfterimage::callbackSequenceTrigger` (`recompilation/src/DD_ONLINE/prog/cpEfcWeaponAfterimage.cpp`)
+- `rDDOModelMontage::applyCoreParts` (`recompilation/src/DD_ONLINE/prog/rDDOModelMontage.cpp`)
 - `rEquipPartsInfo::setEquipPartsDispFlag` (`recompilation/src/DD_ONLINE/prog/rEquipPartsInfo.cpp`)
 - `rPlPartsInfo::setParts` (`recompilation/src/DD_ONLINE/prog/rPlPartsInfo.cpp`)
 - `rPlPartsInfo::setScar` (`recompilation/src/DD_ONLINE/prog/rPlPartsInfo.cpp`)
+- `uControlNpc::updateDispWeapon` (`recompilation/src/DD_ONLINE/prog/uControlNpc.cpp`)
 - `uDDOActorModelPl::createComponent` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
 - `uDDOActorModelPl::setWeaponDisp` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
+- `uDDOActorModelPl::uDDOActorModelPl` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
 - `uDDOModel::setupComponentPtr` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
 - `uMockUpModel::setupComponentPtr` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
 
 ## Related
 
 - Base: [`cpComponent`](cpComponent.md)
-- The resource classes: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+- The resource classes: [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->
 

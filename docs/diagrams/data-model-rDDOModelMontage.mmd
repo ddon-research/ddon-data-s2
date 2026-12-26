@@ -1,40 +1,241 @@
 classDiagram
     direction BT
     class n0["rDDOModelMontage"]
-    class n1["cBakeModel"]
-    class n2["rDDOModelMontage::BODY_INFO"]
-    class n3["rDDOModelMontage::COLOR_INFO"]
-    class n4["rDDOModelMontage::EXPRESSION_INFO"]
-    class n5["rDDOModelMontage::HEADER"]
-    class n6["rDDOModelMontage::HIDE_INFO"]
-    class n7["rDDOModelMontage::MONTAGE"]
-    class n8["rDDOModelMontage::MyDTI"]
-    class n9["rDDOModelMontage::OTHER_INFO"]
-    class n10["rDDOModelMontage::PARTS"]
-    class n11["rDDOModelMontage::SE_INFO"]
-    class n12["rModel::BOUNDARY_INFO"]
-    class n13["rModel::PRIMITIVE_INFO"]
-    class n14["MtDTI"]
-    class n15["MtObject"]
-    class n16["rModel"]
-    n0 ..> n1 : creates
-    n0 ..> n3 : creates
-    n0 --> n5 : mpHeader
-    n0 ..> n7 : creates
-    n0 ..> n8 : creates
-    n1 --> n13 : mpPrimitiveInfo
-    n1 --|> n15
-    n1 --> n16 : mpModel
-    n5 --> n2 : body
-    n5 --> n3 : color
-    n5 --> n4 : expression
-    n5 --> n6 : hide
-    n5 --> n7 : mindex, montage
-    n5 *-- n9 : other
-    n5 --> n10 : parts
-    n5 --> n11 : se
-    n8 --|> n14
-    n13 --> n12 : boundary
-    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13" application
-    cssClass "n14,n15" framework
-    cssClass "n16" data
+    class n1["cArcLoaderBase"]
+    class n2["cBakeModel"]
+    class n3["cDDMaterialCtrl"]
+    class n4["cDDMaterialCtrl::cShaderData"]
+    class n5["cDDMaterialCtrl::cShaderDataAnimation"]
+    class n6["cDDMaterialCtrl::cShaderDataAnimation::cAnimData"]
+    class n7["cDDMaterialCtrl::cShaderDataAnimationToDefault"]
+    class n8["cDDMaterialCtrl::cShaderDataBloodStain"]
+    class n9["cDDMaterialCtrl::cShaderDataConstantMaterialColor"]
+    class n10["cDDMaterialCtrl::cShaderDataDamage"]
+    class n11["cDDMaterialCtrl::cShaderDataDamageDrawOn"]
+    class n12["cDDMaterialCtrl::cShaderDataDead"]
+    class n13["cDDMaterialCtrl::cShaderDataEmission"]
+    class n14["cDDMaterialCtrl::cShaderDataEmissionEye"]
+    class n15["cDDMaterialCtrl::cShaderDataErosion"]
+    class n16["cDDMaterialCtrl::cShaderDataFire"]
+    class n17["cDDMaterialCtrl::cShaderDataFireDamage"]
+    class n18["cDDMaterialCtrl::cShaderDataFreeze"]
+    class n19["cDDMaterialCtrl::cShaderDataGeneral"]
+    class n20["cDDMaterialCtrl::cShaderDataGold"]
+    class n21["cDDMaterialCtrl::cShaderDataHakuryuStone"]
+    class n22["cDDMaterialCtrl::cShaderDataMaterial"]
+    class n23["cDDMaterialCtrl::cShaderDataMaterialAlchemyShell"]
+    class n24["cDDMaterialCtrl::cShaderDataMaterialColor"]
+    class n25["cDDMaterialCtrl::cShaderDataMaterialDead"]
+    class n26["cDDMaterialCtrl::cShaderDataMaterialElementEnemy"]
+    class n27["cDDMaterialCtrl::cShaderDataMaterialElementEnemyDark"]
+    class n28["cDDMaterialCtrl::cShaderDataMaterialElementEnemyFire"]
+    class n29["cDDMaterialCtrl::cShaderDataMaterialElementEnemyHoly"]
+    class n30["cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce"]
+    class n31["cDDMaterialCtrl::cShaderDataMaterialElementEnemyThunder"]
+    class n32["cDDMaterialCtrl::cShaderDataMaterialEnchant"]
+    class n33["cDDMaterialCtrl::cShaderDataMaterialEnchantCraft"]
+    class n34["cDDMaterialCtrl::cShaderDataMaterialEnchantCraftDark"]
+    class n35["cDDMaterialCtrl::cShaderDataMaterialEnchantCraftFire"]
+    class n36["cDDMaterialCtrl::cShaderDataMaterialEnchantCraftHoly"]
+    class n37["cDDMaterialCtrl::cShaderDataMaterialEnchantCraftIce"]
+    class n38["cDDMaterialCtrl::cShaderDataMaterialEnchantCraftThunder"]
+    class n39["cDDMaterialCtrl::cShaderDataMaterialEnchantDark"]
+    class n40["cDDMaterialCtrl::cShaderDataMaterialEnchantFire"]
+    class n41["cDDMaterialCtrl::cShaderDataMaterialEnchantHoly"]
+    class n42["cDDMaterialCtrl::cShaderDataMaterialEnchantIce"]
+    class n43["cDDMaterialCtrl::cShaderDataMaterialEnchantThunder"]
+    class n44["cDDMaterialCtrl::cShaderDataMaterialOldData"]
+    class n45["cDDMaterialCtrl::cShaderDataMaterialOmBlink"]
+    class n46["cDDMaterialCtrl::cShaderDataMaterialToDefaultColor"]
+    class n47["cDDMaterialCtrl::cShaderDataOutline"]
+    class n48["cDDMaterialCtrl::cShaderDataOutlineOn"]
+    class n49["cDDMaterialCtrl::cShaderDataSdl"]
+    class n50["cDDMaterialCtrl::cShaderDataSdlData"]
+    class n51["cDDMaterialCtrl::cShaderDataStatusAilments"]
+    class n52["cDDMaterialCtrl::cShaderDataStone"]
+    class n53["cDDMaterialCtrl::cShaderDataWaterColor"]
+    class n54["cDDMaterialCtrl::cShaderDataWetOil"]
+    class n55["cWeaponResTable"]
+    class n56["cpComponent"]
+    class n57["cpEquip"]
+    class n58["cpEquip::cEquipInfo"]
+    class n59["cpEquip::stItemData"]
+    class n60["cpEquip::stRequestArc"]
+    class n61["rDDOModelMontage::BODY_INFO"]
+    class n62["rDDOModelMontage::COLOR_INFO"]
+    class n63["rDDOModelMontage::EXPRESSION_INFO"]
+    class n64["rDDOModelMontage::HEADER"]
+    class n65["rDDOModelMontage::HIDE_INFO"]
+    class n66["rDDOModelMontage::MONTAGE"]
+    class n67["rDDOModelMontage::MyDTI"]
+    class n68["rDDOModelMontage::OTHER_INFO"]
+    class n69["rDDOModelMontage::PARTS"]
+    class n70["rDDOModelMontage::SE_INFO"]
+    class n71["rModel::BOUNDARY_INFO"]
+    class n72["rModel::PRIMITIVE_INFO"]
+    class n73["sEffectExt::cStatusAilmentsTexture"]
+    class n74["MtDTI"]
+    class n75["MtObject"]
+    class n76["rArchive"]
+    class n77["rDeformWeightMap"]
+    class n78["rEffectProvider"]
+    class n79["rEquipPartsInfo"]
+    class n80["rEquipPreset"]
+    class n81["rItemList"]
+    class n82["rModel"]
+    class n83["rPlPartsInfo"]
+    class n84["rSoundRequest"]
+    class n85["rTexture"]
+    class n86["rWeaponResTable"]
+    n0 ..> n2 : creates
+    n0 ..> n57 : creates
+    n0 ..> n62 : creates
+    n0 --> n64 : mpHeader
+    n0 ..> n66 : creates
+    n0 ..> n67 : creates
+    n1 --|> n75
+    n1 --> n76 : mppArc
+    n2 --> n72 : mpPrimitiveInfo
+    n2 --|> n75
+    n2 --> n82 : mpModel
+    n3 --> n2 : mpBakeModel
+    n3 *-- n4 : mClipData, mTexBlendData
+    n3 *-- n5 : mAnimAdvData, mAnimAdvDataElement
+    n3 *-- n7 : mAnimRetData, mAnimRetDataElement
+    n3 *-- n8 : mBaseShaderMode_BloodStain
+    n3 *-- n9 : mMaterialMode_ConstantColor
+    n3 *-- n10 : mBaseShaderData, mBaseShaderMode_DefaultDrawOff
+    n3 *-- n11 : mBaseShaderMode_DefaultDrawOn
+    n3 *-- n12 : mBaseShaderMode_BurnEM
+    n3 *-- n13 : mEmissionData, mEmissionMode_None
+    n3 *-- n14 : mEmissionMode_Eye
+    n3 *-- n15 : mShaderMode_ModeErosion
+    n3 *-- n16 : mShaderMode_ModeFire
+    n3 *-- n17 : mBaseShaderMode_FireDamage
+    n3 *-- n18 : mShaderMode_ModeFreeze
+    n3 *-- n19 : mShaderMode_ModeGeneral
+    n3 *-- n20 : mShaderMode_ModeGold
+    n3 *-- n21 : mBaseShaderMode_HakuryuStone
+    n3 *-- n22 : mMaterialData, mMaterialMode_NoUse_Animation, mMaterialMode_NoUse_AnimDefault
+    n3 *-- n23 : mMaterialMode_AlchemyShell
+    n3 *-- n24 : mMaterialMode_Color
+    n3 *-- n25 : mMaterialMode_Dead
+    n3 *-- n27 : mMaterialMode_ElementEmDark
+    n3 *-- n28 : mMaterialMode_ElementEmFire
+    n3 *-- n29 : mMaterialMode_ElementEmHoly
+    n3 *-- n30 : mMaterialMode_ElementEmIce
+    n3 *-- n31 : mMaterialMode_ElementEmThunder
+    n3 *-- n34 : mMaterialMode_EnchantCraftDark
+    n3 *-- n35 : mMaterialMode_EnchantCraftFire
+    n3 *-- n36 : mMaterialMode_EnchantCraftHoly
+    n3 *-- n37 : mMaterialMode_EnchantCraftIce
+    n3 *-- n38 : mMaterialMode_EnchantCraftThunder
+    n3 *-- n39 : mMaterialMode_EnchantDark
+    n3 *-- n40 : mMaterialMode_EnchantFire
+    n3 *-- n41 : mMaterialMode_EnchantHoly
+    n3 *-- n42 : mMaterialMode_EnchantIce
+    n3 *-- n43 : mMaterialMode_EnchantThunder
+    n3 *-- n44 : mOldData, mOldDataElement
+    n3 *-- n45 : mMaterialMode_OmBlink
+    n3 *-- n46 : mMaterialMode_Default
+    n3 *-- n47 : mOutlineData, mOutlineMode_None
+    n3 *-- n48 : mOutlineMode_Default, mOutlineMode_Event
+    n3 *-- n49 : mMaterialMode_SDL
+    n3 *-- n51 : mShaderData, mShaderMode_ModeDefault
+    n3 *-- n52 : mShaderMode_ModeStone
+    n3 *-- n53 : mMaterialMode_WaterColor
+    n3 *-- n54 : mShaderMode_ModeWetOil
+    n3 --|> n75
+    n4 --> n2 : mpBakeModel
+    n4 --> n3 : mpMaterialCtrl
+    n4 --|> n75
+    n5 *-- n6 : mAnimData
+    n5 --|> n22
+    n6 --|> n75
+    n7 --|> n5
+    n8 --|> n10
+    n9 --|> n24
+    n10 --|> n4
+    n11 --|> n10
+    n12 --|> n10
+    n13 --|> n4
+    n14 --|> n13
+    n15 --|> n51
+    n16 --|> n51
+    n17 --|> n10
+    n18 --|> n51
+    n19 --|> n18
+    n20 --|> n52
+    n21 --|> n8
+    n22 --|> n4
+    n23 --|> n22
+    n24 --|> n22
+    n25 --|> n22
+    n26 --|> n22
+    n27 --|> n26
+    n28 --|> n26
+    n29 --|> n26
+    n30 --|> n26
+    n31 --|> n26
+    n32 --|> n22
+    n33 --|> n22
+    n34 --|> n33
+    n35 --|> n33
+    n36 --|> n33
+    n37 --|> n33
+    n38 --|> n33
+    n39 --|> n32
+    n40 --|> n32
+    n41 --|> n32
+    n42 --|> n32
+    n43 --|> n32
+    n44 --|> n22
+    n45 --|> n22
+    n46 --|> n22
+    n47 --|> n4
+    n48 --|> n47
+    n49 --|> n22
+    n49 *-- n50 : mSdlData
+    n50 --|> n75
+    n51 --|> n4
+    n51 --> n73 : mpTexture
+    n52 --|> n51
+    n53 --|> n22
+    n54 --|> n51
+    n55 *-- n0 : mpMontageRes, mpMontageRes2
+    n55 --|> n75
+    n55 *-- n77 : mpDeformWeightMapRes
+    n55 *-- n78 : mpEffRes
+    n55 *-- n82 : mpModelRes, mpModelRes2
+    n55 *-- n84 : mpSndRes
+    n56 --> n56 : mpParent, mpChildTop, mpChildBottom +3
+    n56 --|> n75
+    n57 --|> n56
+    n57 *-- n58 : mWeapon, mArmor, mHair +6
+    n57 *-- n60 : mReqestArc
+    n57 --> n79 : mpEquipPartsInfo
+    n57 --> n80 : mpEquipPresetRes
+    n57 --> n81 : mpItemList
+    n57 --> n83 : mpPartsInfo
+    n57 --> n86 : mpWeaponResTable
+    n58 --> n0 : mpMontage
+    n58 --> n3 : mpDDMrlCtrl
+    n58 --> n55 : mpWepResData
+    n58 --|> n75
+    n58 --> n82 : mpModelRes
+    n60 *-- n1 : mTicket
+    n60 *-- n59 : mNowItem, mLoadingItem, mNextItem
+    n64 --> n61 : body
+    n64 --> n62 : color
+    n64 --> n63 : expression
+    n64 --> n65 : hide
+    n64 --> n66 : mindex, montage
+    n64 *-- n68 : other
+    n64 --> n69 : parts
+    n64 --> n70 : se
+    n67 --|> n74
+    n72 --> n71 : boundary
+    n73 --> n85 : mpAlbedoMap, mpNormalMap, mpSpecularMap
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15,n16,n17,n18,n19,n20,n21,n22,n23,n24,n25,n26,n27,n28,n29,n30,n31,n32,n33,n34,n35,n36,n37,n38,n39,n40,n41,n42,n43,n44,n45,n46,n47,n48,n49,n50,n51,n52,n53,n54,n55,n56,n57,n58,n59,n60,n61,n62,n63,n64,n65,n66,n67,n68,n69,n70,n71,n72,n73" application
+    cssClass "n74,n75" framework
+    cssClass "n76,n77,n78,n79,n80,n81,n82,n83,n84,n85,n86" data

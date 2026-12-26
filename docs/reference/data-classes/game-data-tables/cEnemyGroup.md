@@ -36,6 +36,7 @@ The names come from the game's message files (`enemy_name.gmd`), joined to the i
 - `rEnemyGroup::loadData` (`recompilation/src/DD_ONLINE/prog/rEnemyGroup.cpp`)
 - `rTbl2<cEnemyGroup>::deleteData` (`recompilation/src/DD_ONLINE/prog/rEnemyGroup.cpp`)
 - `sEnemyManager::getEnemyGroupId` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- `sEnemyManager::getMsgIndexFromEnemyGroup` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - `sEnemyManager::getMsgIndexFromEnemyId` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyGroup`, which the export leaves out
 

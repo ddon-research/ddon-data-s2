@@ -106,6 +106,9 @@ No data members.
 
 ### Readers
 
+- `cpPartnerPawn::checkActionCancel` (`recompilation/src/DD_ONLINE/prog/cpPartnerPawn.cpp`)
+- `cpPartnerPawn::checkMotionCancel` (`recompilation/src/DD_ONLINE/prog/cpPartnerPawn.cpp`)
+- `cpPartnerPawn::selectAction` (`recompilation/src/DD_ONLINE/prog/cpPartnerPawn.cpp`)
 - `rTbl2<cMyRoomActParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rMyRoomActParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMyRoomActParam`, which the export leaves out
 

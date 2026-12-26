@@ -38,12 +38,16 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 ## Where the code reads it
 
 - `cZoneListener::registerTargetZoneLayout` (`recompilation/src/XFramework/cZoneListener.cpp`)
+- `cZoneMultiStackNode::setZone` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
 - `nSoundZone::getContentsFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
 - `nSoundZone::getLayoutInfoFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
 - `nSoundZone::getShapeFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
 - `nZone::cLayoutElement::copyFromSystem` (`recompilation/src/XFramework/nZone.cpp`)
+- `sZone::addListener` (`recompilation/src/XFramework/sZone.cpp`)
 - `sZone::addZoneLayout` (`recompilation/src/XFramework/sZone.cpp`)
 - `sZone::applyWorldOffset` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::callbackHitFoundBroadPhaseMain` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::callbackHitFoundStaticShapeByGrid` (`recompilation/src/XFramework/sZone.cpp`)
 - `sZone::createZoneLayout` (`recompilation/src/XFramework/sZone.cpp`)
 - `sZone::move` (`recompilation/src/XFramework/sZone.cpp`)
 - `sZone::moveListenerMainForGlobal` (`recompilation/src/XFramework/sZone.cpp`)
@@ -58,11 +62,7 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 - `uSoundOcclusion::cBoundingBox::calcSetAABB` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
 - `uSoundOcclusion::cBoundingBox::createAllBoundingBox` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
 - `uSoundOcclusion::cBoundingBox::createBoundingBox` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
-- `uSoundOcclusion::cBoundingBox::createPairWork` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
-- `uSoundOcclusion::checkHitHollow` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
-- `uSoundOcclusion::errorCheckZoneLayout` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
-- `uSoundTrigger::clearZoneHit` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
-- and 8 more
+- and 14 more
 
 ## Related
 

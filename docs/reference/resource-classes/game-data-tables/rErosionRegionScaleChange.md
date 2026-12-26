@@ -91,6 +91,7 @@ No data members.
 
 ### Readers
 
+- `cErosionRegion::regenerateErosion` (`recompilation/src/DD_ONLINE/prog/cErosionRegion.cpp`)
 - `cpErosionEnemy::setErosionScaleChangeRes` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemy.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rErosionRegionScaleChange`, which the export leaves out
 

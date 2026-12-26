@@ -44,6 +44,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 - `rVfxLightInfluence::loadData` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rVfxLightInfluence`, which the export leaves out
+- `uEffectExt::setupLightInf` (`recompilation/src/DD_ONLINE/prog/uEffectExt.cpp`)
 
 ## Related
 

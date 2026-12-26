@@ -40,7 +40,9 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 - `rCraftElementExp::loadData` (`recompilation/src/DD_ONLINE/prog/rCraftElementExp.cpp`)
 - `sCraftManager::getCraftColorExpData` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- `sCraftManager::getCraftColorGold` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - `sCraftManager::getCraftElementExpData` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- `sCraftManager::getCraftElementGold` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - `sCraftManager::getPawnCraftNextExp` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftElementExp`, which the export leaves out
 

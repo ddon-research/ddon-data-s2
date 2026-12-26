@@ -111,6 +111,8 @@ No data members.
 
 - `rWeatherStageInfo::load` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
 - `uSky::setResource` (`recompilation/src/XFramework/uSky.cpp`)
+- `uSkyExt::drawMoon` (`recompilation/src/DD_ONLINE/prog/uSkyExt.cpp`)
+- `uSkyExt::move` (`recompilation/src/DD_ONLINE/prog/uSkyExt.cpp`)
 
 <!-- data-model:generated end -->
 

@@ -84,6 +84,7 @@ No data members.
 - `AreaHitShape::getZone` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
 - `AreaHitShape::setZone` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
 - `cSoundLayoutInfo::getOriginalShape` (`recompilation/src/DD_ONLINE/prog/uSoundZoneBase.cpp`)
+- `cZoneLayout::cDynamicBVHMaster::update` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `cZoneMultiStack::isContactShape` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
 - `nSoundZone::getShapeFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
 - `nZone::ShapeInfoAABB::copy` (`recompilation/src/XFramework/nZone.cpp`)
@@ -105,8 +106,7 @@ No data members.
 - `nZone::ShapeInfoCylinder::copy` (`recompilation/src/XFramework/nZone.cpp`)
 - `nZone::ShapeInfoCylinder::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
 - `nZone::ShapeInfoCylinder::mulMatrix` (`recompilation/src/XFramework/nZone.cpp`)
-- `nZone::ShapeInfoCylinder::rotation` (`recompilation/src/XFramework/nZone.cpp`)
-- and 29 more
+- and 35 more
 
 <!-- data-model:generated end -->
 

@@ -25,6 +25,7 @@ The reconstruction's own `load` ran over 6,491 files of the resource classes tha
 ## Where the code reads it
 
 - `cGridCollision::getGridStaticInfoLeafIndex` (`recompilation/src/XFramework/cGridCollision.cpp`)
+- `rCollisionHeightField::getGridInCellGroupIndex` (`recompilation/src/XFramework/rCollisionHeightField.cpp`)
 
 ## Related
 

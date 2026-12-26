@@ -96,6 +96,7 @@ No data members.
 - `cCraftSkill::getCostRate` (`recompilation/src/DD_ONLINE/prog/cCraftSkill.cpp`)
 - `cCraftSkill::getCostResource` (`recompilation/src/DD_ONLINE/prog/cCraftSkill.cpp`)
 - `cCraftSkill::setCostResource` (`recompilation/src/DD_ONLINE/prog/cCraftSkill.cpp`)
+- `sCraftManager::loadCraftResource` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftSkillCost`, which the export leaves out
 
 <!-- data-model:generated end -->

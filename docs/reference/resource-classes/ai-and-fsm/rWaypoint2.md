@@ -105,6 +105,7 @@ No data members.
 
 ### Readers
 
+- `cpWaypoint::checkGoal` (`recompilation/src/DD_ONLINE/prog/cpWaypoint.cpp`)
 - `cpWaypoint::getNextPoint` (`recompilation/src/DD_ONLINE/prog/cpWaypoint.cpp`)
 
 <!-- data-model:generated end -->

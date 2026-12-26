@@ -59,6 +59,7 @@ The reconstruction's own `load` ran over 438 files of the resource classes that 
 ## Where the code reads it
 
 - `sAI::entryBackgroundTask` (`recompilation/src/XFramework/sAI.cpp`)
+- `sAI::move` (`recompilation/src/XFramework/sAI.cpp`)
 - `sAI::removeBackgroundTask` (`recompilation/src/XFramework/sAI.cpp`)
 
 ## Related

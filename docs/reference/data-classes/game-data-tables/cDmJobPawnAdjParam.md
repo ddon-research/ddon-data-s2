@@ -42,6 +42,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpHpDamageCtrl::makePawnGuardAdj` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `rDmJobPawnAdjParam::loadData` (`recompilation/src/DD_ONLINE/prog/rCalcDamage.cpp`)
 - `sObjCollision::getDmJobPawnAdjParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rDmJobPawnAdjParam`, which the export leaves out

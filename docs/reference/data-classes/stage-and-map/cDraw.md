@@ -85,6 +85,13 @@ The reconstruction's own `load` ran over 429 files of the resource classes that 
 - `cBakeModelEx::resetSoftBodyStream` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
 - `cBakeModelEx::setTransparencySortPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
 - `cConeVolume::draw` (`recompilation/src/XFramework/cLightVolume.cpp`)
+- `cGUIFontFilterGradationOverlay::beginDraw` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
+- `cGUIFontFilterGradationOverlay::executeDrawLine` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
+- `cGUIFontFilterTextureBlend::beginDraw` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
+- `cGUIFontFilterTextureBlend::executeDrawLine` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
+- `cGUIInstMessage::executeDraw` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
+- `cGUIObjMessage::executeDraw` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `cGUIObjTextureSet::draw` (`recompilation/src/XFramework/cGUIObject.cpp`)
 - `cInstancingCulling::begin` (`recompilation/src/XFramework/cInstancing.cpp`)
 - `cInstancingCulling::beginRecord` (`recompilation/src/XFramework/cInstancing.cpp`)
 - `cInstancingCulling::culling` (`recompilation/src/XFramework/cInstancing.cpp`)
@@ -92,14 +99,7 @@ The reconstruction's own `load` ran over 429 files of the resource classes that 
 - `cInstancingCulling::drawInstance` (`recompilation/src/XFramework/cInstancing.cpp`)
 - `cInstancingCulling::end` (`recompilation/src/XFramework/cInstancing.cpp`)
 - `cInstancingCulling::endRecord` (`recompilation/src/XFramework/cInstancing.cpp`)
-- `cInstancingDynamic::culling` (`recompilation/src/XFramework/cInstancing.cpp`)
-- `cInstancingDynamic::getInstancingSize` (`recompilation/src/XFramework/cInstancing.cpp`)
-- `cLightVolume::draw` (`recompilation/src/XFramework/cLightVolume.cpp`)
-- `cLightVolume::isCulling` (`recompilation/src/XFramework/cLightVolume.cpp`)
-- `cParticle2DGenerator::draw` (`recompilation/src/XFramework/cParticle2D.cpp`)
-- `cParticle2DGenerator::drawParticleLineLoop` (`recompilation/src/XFramework/cParticle2D.cpp`)
-- `cParticle2DGenerator::drawParticleModelLoop` (`recompilation/src/XFramework/cParticle2D.cpp`)
-- and 454 more
+- and 666 more
 
 ## Related
 

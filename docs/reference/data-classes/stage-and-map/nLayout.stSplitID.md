@@ -27,7 +27,10 @@ The reconstruction's own `load` ran over 15,702 files of the resource classes th
 
 ## Where the code reads it
 
+- `cOmControl::InputLot::InputLot` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cpLayout::cpLayout` (`recompilation/src/DD_ONLINE/prog/cpLayout.cpp`)
 - `rLayout::filePath2SplitID` (`recompilation/src/DD_ONLINE/prog/rLayout.cpp`)
+- `sControlManager::applyHumanEnemyInfo` (`recompilation/src/DD_ONLINE/prog/sControlManager.cpp`)
 - `sSetManager::registerEmData` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
 - `sSetManager::releaseSplitPartsSet` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
 - `uDDOModel::setSplitId` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)

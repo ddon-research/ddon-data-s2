@@ -46,6 +46,10 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpCatchCtrl::getActNoRelease` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
+- `cpCatchCtrl::getCatchLoopTimer` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
+- `cpCatchCtrl::setCancel` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
+- `cpCatchCtrl::setLeverGachaPoint` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
 - `rCatchInfoParam::loadData` (`recompilation/src/DD_ONLINE/prog/rCatchInfoParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCatchInfoParam`, which the export leaves out
 

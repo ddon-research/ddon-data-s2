@@ -108,12 +108,15 @@ No data members.
 
 ### Readers
 
+- `cCamImpMot::moveSub` (`recompilation/src/DD_ONLINE/prog/cCameraGameMot.cpp`)
 - `nMotion::setupCurveParam` (`recompilation/src/XFramework/nMotion.cpp`)
 - `nMotion::setupParam` (`recompilation/src/XFramework/nMotion.cpp`)
 - `rCameraParamList::load` (`recompilation/src/DD_ONLINE/prog/rCameraParamList.cpp`)
 - `rMotionList::load` (`recompilation/src/XFramework/rMotionList.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCameraList`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionList`, which the export leaves out
+- `uModel::setupMotionParam` (`recompilation/src/XFramework/uModelMotion.cpp`)
+- `uMotionCamera::getFrameMax` (`recompilation/src/XFramework/uMotionCamera.cpp`)
 - `uMotionCamera::setCameraList` (`recompilation/src/XFramework/uMotionCamera.cpp`)
 
 <!-- data-model:generated end -->

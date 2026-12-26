@@ -92,6 +92,8 @@ No data members.
 
 - `cContextPlayerInfo::applyAbility` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
 - `cContextPlayerInfo::checkOwnerAbility` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::getAbilityParamNum` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::getAbilityParamType` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
 - `sGame::createHumanParam` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 - `sGame::getAbilityData` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 

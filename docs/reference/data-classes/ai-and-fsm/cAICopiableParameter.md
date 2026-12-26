@@ -22,6 +22,7 @@ The reconstruction's own `load` ran over 1,826 files of the resource classes tha
 ## Where the code reads it
 
 - `cAIFSM::Core::ClearTransitionFromAllOnceParam::copy` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSMNodeProcess::copy` (`recompilation/src/XFramework/rAIFSM.cpp`)
 - `cFSMOrderParamCallEvent::copy` (`recompilation/src/DD_ONLINE/prog/cFSMOrderParam.cpp`)
 - `cFSMOrderParamSetEnemy::copy` (`recompilation/src/DD_ONLINE/prog/cFSMOrderParam.cpp`)
 

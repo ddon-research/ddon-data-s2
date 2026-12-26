@@ -95,6 +95,8 @@ No data members.
 ### Readers
 
 - `sNpcManager::getMeetingPlace` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sQuestManagerExt::getCycleContentEntryStage` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
+- `sQuestManagerExt::getCycleContentEntryStartPos` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
 - `sQuestManagerExt::getEndContentEntryStage` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
 - `sQuestManagerExt::getEndContentEntryStartPos` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcMeetingPlace`, which the export leaves out

@@ -40,7 +40,7 @@ The parameters of shells (projectiles and attack bodies) for one enemy or job: g
 The projectiles (shells, `shl`) of one user, a weapon, a skill or an enemy: 329 files, each a list of `cShlParamBase`, one per projectile kind. A kind says how the projectile moves and how long it lives, what it hits and how often, what it turns into when it dies or breaks, and which effects, sounds and pad vibrations it plays at each moment. The meanings below rest on the members' names: no load of these XFS lists is examined field by field.
 
 <!-- data-model:generated begin -->
-The classes `rShlParamList` holds its data in: 3 types with 88 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rShlParamList` holds its data in: 3 types with 88 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rShlParamList.mmd"
@@ -52,6 +52,7 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
+| [`cShlGroupParam`](../../data-classes/game-data-other/cShlGroupParam.md) |  | `MtObject` | 8 |
 | [`cShlParamBase`](../../data-classes/game-data-other/cShlParamBase.md) | One projectile (shell, `shl`) kind: how it flies, hits, dies, and which effects and sounds it plays. 329 files, one per user (weapon, skill, enemy). | `MtObject` | 80 |
 | `rShlParamList::MyDTI` | The run-time type record of the class; no data. | `MtDTI` | 0 |
 
@@ -248,6 +249,7 @@ No data members.
 
 ### Readers
 
+- `cHumanActEm011041Magic::init` (`recompilation/src/DD_ONLINE/prog/cHumanEnemyAction.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::DTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI::MyDTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
@@ -258,7 +260,7 @@ No data members.
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::getDTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::getShlDTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::operator delete` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
-- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::operator new` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlEnchant>, cShlParamEnchant>::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemy::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemy.cpp`)
 - `cShlParamAlchemyCS03::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemy.cpp`)
 - `cShlParamAlchemyObj::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemyObj.cpp`)
@@ -272,8 +274,7 @@ No data members.
 - `cShlParamComponentCtrl::copy` (`recompilation/src/DD_ONLINE/prog/uShlComponentCtrl.cpp`)
 - `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::DTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
 - `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI::MyDTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
-- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
-- and 99 more
+- and 101 more
 
 <!-- data-model:generated end -->
 

@@ -38,11 +38,18 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `CustomPredicate` (`recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.cpp`)
+- `GroupPredicate` (`recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.cpp`)
+- `nKeyConfigTextTable::CustomPredicate` (`recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.cpp`)
+- `nKeyConfigTextTable::GroupPredicate` (`recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.cpp`)
 - `nMenuKeyConfig::KeyListItems::getDetail` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
 - `nMenuKeyConfig::KeyListItems::getGroupId` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
 - `nMenuKeyConfig::KeyListItems::getKeyCustom` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
 - `nMenuKeyConfig::KeyListItems::getKeyCustomData` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
+- `nMenuKeyConfig::KeyListItems::getOption` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
+- `nMenuKeyConfig::KeyListItems::getOverlapSerialNumber` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
 - `nMenuKeyConfig::KeyListItems::getSerialNumber` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
+- `nMenuKeyConfig::KeyListItems::getState` (`recompilation/src/DD_ONLINE/prog/nMenuKeyConfig.cpp`)
 - `rKeyConfigTextTable::getSortedData` (`recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.cpp`)
 - `rKeyConfigTextTable::loadData` (`recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.cpp`)
 - `rKeyConfigTextTable::setCustomSortNo` (`recompilation/src/DD_ONLINE/prog/rKeyConfigTextTable.cpp`)

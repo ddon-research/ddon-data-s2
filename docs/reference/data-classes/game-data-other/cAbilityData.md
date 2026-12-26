@@ -23,6 +23,8 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 
 ## Where the code reads it
 
+- `cContextPlayerInfo::getAbilityParamNum` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
+- `cContextPlayerInfo::getAbilityParamType` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
 - `rAbilityList::getData` (`recompilation/src/DD_ONLINE/prog/rAbilityList.cpp`)
 - `rAbilityList::load` (`recompilation/src/DD_ONLINE/prog/rAbilityList.cpp`)
 - `rAbilityList::save` (`recompilation/src/DD_ONLINE/prog/rAbilityList.cpp`)

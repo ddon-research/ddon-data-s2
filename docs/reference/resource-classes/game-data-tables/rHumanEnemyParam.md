@@ -98,13 +98,23 @@ No data members.
 - `cContextPlayerInfo::calcBadStatus` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
 - `cContextPlayerInfo::calcGoodStatus` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
 - `cNetGameServer::copyJobData` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cNetGameServer::updatePawnLvup` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_LEARN_ABILITY_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_LEARN_NORMAL_SKILL_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_LEARN_PAWN_ABILITY_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_LEARN_PAWN_NORMAL_SKILL_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_LEARN_PAWN_SKILL_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_LEARN_SKILL_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `rJobBaseParam::loadData` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
 - `sNpcManager::calcJobParam` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rHumanEnemyParam`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rJobBaseParam`, which the export leaves out
 - `uGUIArisenCard::initStatus` (`recompilation/src/DD_ONLINE/prog/uGUIArisenCard.cpp`)
 - `uGUIBase::setExpGauge` (`recompilation/src/DD_ONLINE/prog/uGUIBase.cpp`)
+- `uGUICharacter::setupAbilityInfo` (`recompilation/src/DD_ONLINE/prog/uGUICharacter.cpp`)
+- `uGUICharacter::setupSkillInfo` (`recompilation/src/DD_ONLINE/prog/uGUICharacter.cpp`)
 - `uGUIPresetEquip::isEnableItem` (`recompilation/src/DD_ONLINE/prog/uGUIPresetEquip.cpp`)
+- `uHumanEnemy::registResourceCore` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

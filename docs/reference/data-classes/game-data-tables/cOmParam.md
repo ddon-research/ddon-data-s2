@@ -8,7 +8,8 @@
 | Base chain | `cOmParam : MtObject` |
 | Size | 416 bytes (0x1a0), a class |
 | Header | `recompilation/src/DD_ONLINE/prog/rOmParam.h` |
-| Reached from | [`rOmParam`](../../resource-classes/game-data-tables/rOmParam.md) |
+| Held by | `cOmTreeControl::mpOmParam` |
+| Reached from | [`rOmParam`](../../resource-classes/game-data-tables/rOmParam.md), [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 
 ## Fields
 
@@ -72,25 +73,41 @@
 
 ## Values
 
-The reconstruction's own `load` ran over 2 files of the resource classes that hold `cOmParam`; no value of `cOmParam` is recorded from them. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 48 files of the resource classes that hold `cOmParam`; no value of `cOmParam` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
+- `cFurniture::Info::createUnit` (`recompilation/src/DD_ONLINE/prog/cFurniture.cpp`)
+- `cLayoutSetOm::createUnitOm` (`recompilation/src/DD_ONLINE/prog/cLayoutSetOm.cpp`)
 - `cOmComponent::initMotionSe` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
+- `cOmComponent::initObjCollision` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
+- `cOmComponent::setEffect` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
 - `cOmControl::getOmParam` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
 - `cOmControl::initLot` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cOmControl::moveCtrlEmKill` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cOmControl::moveMapIcon` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cOmControl::moveSbc` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cOmTreeControl::initSbc` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
 - `cpOmDoor::setTouchCol` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
+- `cpOmMoveFloor::move` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
 - `rOmParam::loadData` (`recompilation/src/DD_ONLINE/prog/rOmParam.cpp`)
 - `rOmParam::saveData` (`recompilation/src/DD_ONLINE/prog/rOmParam.cpp`)
+- `sOmManager::applyWorldOffset` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::createOmCtrl` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::createOmInsUnit` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::createTreeInsCtrl` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::createTreeInsUnit` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sOmManager::findOmParam` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sOmManager::getGatherGrp` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::isBreakable` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sOmManager::isInAtkOm` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
-- `uOmModel::getOmParam` (`recompilation/src/DD_ONLINE/prog/uOmModel.cpp`)
+- `sOmManager::releaseOmCtrl` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- and 4 more
 
 ## Related
 
 - Base: `MtObject`
-- The resource class: [`rOmParam`](../../resource-classes/game-data-tables/rOmParam.md)
+- The resource classes: [`rOmParam`](../../resource-classes/game-data-tables/rOmParam.md), [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md)
 
 <!-- data-model:generated end -->
 

@@ -198,19 +198,31 @@ No data members.
 ### Readers
 
 - `cAIAStar::createJobList` (`recompilation/src/XFramework/cAI.cpp`)
+- `cAIFieldPathTrace::createJobList` (`recompilation/src/XFramework/cAIPathTrace.cpp`)
+- `cAINavMultiPathTrace::createJobList` (`recompilation/src/XFramework/cAIPathTrace.cpp`)
 - `cAINavPathTrace::createJobList` (`recompilation/src/XFramework/cAIPathTrace.cpp`)
+- `cAISvNavPathFinding::getAroundNode` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
+- `cAISvNavPathFinding::getNodeCore` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
+- `cAISvNavPathFinding::getNodeToAABB` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
 - `cAISvNavPathFinding::setNavCell` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
 - `cAISvNavPathFinding::setNavigationMesh` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
 - `cAISvNavPathFinding::setTree` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
+- `cAISvWayPathFinding::setTree` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
+- `cAIWayGraphTrace::createJobList` (`recompilation/src/XFramework/cAIPathTrace.cpp`)
+- `cAIWayPathTrace::createJobList` (`recompilation/src/XFramework/cAIPathTrace.cpp`)
 - `rStageInfo::setNaviMesh` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
+- `sAI::createTaskPerformanceInfoList` (`recompilation/src/XFramework/sAI.cpp`)
 - `sAI::entryBackgroundTask` (`recompilation/src/XFramework/sAI.cpp`)
 - `sAI::getTaskPerformanceInfo` (`recompilation/src/XFramework/sAI.cpp`)
+- `sAI::move` (`recompilation/src/XFramework/sAI.cpp`)
 - `sAI::removeBackgroundTask` (`recompilation/src/XFramework/sAI.cpp`)
 - `sAI::searchTaskPerformanceInfo` (`recompilation/src/XFramework/sAI.cpp`)
 - `sAI::setTaskPerformanceInfo` (`recompilation/src/XFramework/sAI.cpp`)
+- `sAIExt::deleteSvNav` (`recompilation/src/DD_ONLINE/prog/sAIExt.cpp`)
+- `sAIExt::resetNavigationMesh` (`recompilation/src/DD_ONLINE/prog/sAIExt.cpp`)
+- `sAIExt::resetNavigationMeshAll` (`recompilation/src/DD_ONLINE/prog/sAIExt.cpp`)
 - `sAIExt::setNavigationMesh` (`recompilation/src/DD_ONLINE/prog/sAIExt.cpp`)
-- `uStageJointCtrl::uStageJointCtrl` (`recompilation/src/DD_ONLINE/prog/uStageJoint.cpp`)
-- `uStagePartsCtrl::getPartsIndexNo` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- and 3 more
 
 <!-- data-model:generated end -->
 

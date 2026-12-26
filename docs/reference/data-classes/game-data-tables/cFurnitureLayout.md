@@ -36,6 +36,8 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cFurniture::change` (`recompilation/src/DD_ONLINE/prog/cFurniture.cpp`)
+- `nFurnitureMenuFlow::cFurnitureListItems::getItemId` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
 - `nFurnitureMenuFlow::cFurnitureListItems::getItemListSize` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
 - `rFurnitureLayout::loadData` (`recompilation/src/DD_ONLINE/prog/rFurnitureItem.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rFurnitureLayout`, which the export leaves out

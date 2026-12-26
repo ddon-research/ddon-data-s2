@@ -36,7 +36,10 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 - `rMotionParam::loadData` (`recompilation/src/DD_ONLINE/prog/rMotionParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionParam`, which the export leaves out
+- `uCharacter::getMotionInterFrame` (`recompilation/src/DD_ONLINE/prog/uCharacter.cpp`)
+- `uEnemy::updateMatrix` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uHuman::callbackPreSetMotion` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::updateArmIK` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 ## Related
 

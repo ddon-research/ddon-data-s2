@@ -107,7 +107,9 @@ No data members.
 - `cpReaction::checkCondDamageAng` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
 - `cpReaction::checkCondition` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
 - `cpReaction::isTriggerCheck` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
+- `cpReaction::move` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
 - `cpReaction::setResource` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
+- `cpReaction::setTriggerFlag` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
 - `rTbl2<cReaction>::allocData` (`recompilation/src/DD_ONLINE/prog/rReaction.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rReaction`, which the export leaves out
 

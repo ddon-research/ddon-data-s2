@@ -104,7 +104,6 @@ No data members.
 
 ### Readers
 
-- `cKeyCustom::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/cKeyCustom.cpp`)
 - `cKeyCustom::cKeyCustom` (`recompilation/src/DD_ONLINE/prog/cKeyCustom.cpp`)
 - `cKeyCustomManager::setResourceKeyCustomParam` (`recompilation/src/DD_ONLINE/prog/cKeyCustom.cpp`)
 - `sInputManager::loadResource` (`recompilation/src/DD_ONLINE/prog/sInputManager.cpp`)

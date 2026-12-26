@@ -93,6 +93,7 @@ No data members.
 ### Readers
 
 - `sCraftManager::getCraftUpGradeExpMax` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- `sCraftManager::loadCraftResource` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftUpGradeExp`, which the export leaves out
 
 <!-- data-model:generated end -->

@@ -65,6 +65,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Where the code reads it
 
 - `cpStatusChange::repeat_ExecFunc` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
+- `cpStatusChange::setGroup_SubGroup` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
 - `rEnemyStatusChange::loadData` (`recompilation/src/DD_ONLINE/prog/rEnemyStatusChange.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyStatusChange`, which the export leaves out
 

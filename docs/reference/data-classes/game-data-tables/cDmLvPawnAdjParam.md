@@ -40,6 +40,10 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cStaminaCtrl::decreaseStamina` (`recompilation/src/DD_ONLINE/prog/cStaminaCtrl.cpp`)
+- `cpHpDamageCtrl::makePawnGuardAdj` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::makePawnHealAdj` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::makePawnShrinkBlowAdj` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `rDmLvPawnAdjParam::loadData` (`recompilation/src/DD_ONLINE/prog/rCalcDamage.cpp`)
 - `sObjCollision::getDmLvPawnAdjParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rDmLvPawnAdjParam`, which the export leaves out

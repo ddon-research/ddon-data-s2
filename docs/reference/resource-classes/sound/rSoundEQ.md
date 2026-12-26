@@ -110,6 +110,7 @@ No data members.
 - `sSound::NativeSystemPS4::EQResourceWorkPS4::move` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::setEQ` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::setEQId` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSoundExt::loadCommonData` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 - `sSoundExt::releaseCommonData` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rSoundEQ`, which the export leaves out
 

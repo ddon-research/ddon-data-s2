@@ -27,6 +27,9 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 ## Where the code reads it
 
 - `cAIPawnSkillParamNode::calcSkillRange` (`recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.cpp`)
+- `cPawnActInterActChant::initInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterMove::initInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `isInSkilRange` (`recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.cpp`)
 
 ## Related
 

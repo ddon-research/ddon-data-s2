@@ -88,6 +88,7 @@ No data members.
 ### Readers
 
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rQuestHistoryData`, which the export leaves out
+- `uGUIQuestHistory::updateLoadWait` (`recompilation/src/DD_ONLINE/prog/uGUIQuestHistory.cpp`)
 
 <!-- data-model:generated end -->
 

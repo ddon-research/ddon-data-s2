@@ -81,7 +81,6 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
-- `cKeyCustom::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/cKeyCustom.cpp`)
 - `cKeyCustom::cKeyCustom` (`recompilation/src/DD_ONLINE/prog/cKeyCustom.cpp`)
 - `rKeyCustomParam::loadData` (`recompilation/src/DD_ONLINE/prog/rKeyCustomParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rKeyCustomParam`, which the export leaves out

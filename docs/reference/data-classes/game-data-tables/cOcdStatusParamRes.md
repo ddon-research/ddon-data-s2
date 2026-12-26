@@ -58,6 +58,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `cOcdInfo::setStatusParamRes` (`recompilation/src/DD_ONLINE/prog/cOcdInfo.cpp`)
 - `cOcdStatusParam::setParamFromRes` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
 - `cpOcdCtrl::getOcdStatusParamResData` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- `cpOcdCtrl::setupStatusParam` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
 - `rOcdStatusParamRes::loadData` (`recompilation/src/DD_ONLINE/prog/rOcdParam.cpp`)
 - `sPlayerManager::getOcdStatusParamRes` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rOcdStatusParamRes`, which the export leaves out

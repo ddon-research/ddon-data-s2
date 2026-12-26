@@ -97,6 +97,7 @@ No data members.
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditTexturePalette`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditVoicePalette`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEquipPresetPalette`, which the export leaves out
+- `uCharacterEdit::moveLoadUnit` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 
 <!-- data-model:generated end -->
 

@@ -91,6 +91,8 @@ No data members.
 
 - `rTbl2<cAreaMasterSpotDetailData>::allocData` (`recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAreaMasterSpotDetailData`, which the export leaves out
+- `uGUIAreaMaster::createSpotList` (`recompilation/src/DD_ONLINE/prog/uGUIAreaMaster.cpp`)
+- `uGUIAreaMaster::loadResource` (`recompilation/src/DD_ONLINE/prog/uGUIAreaMaster.cpp`)
 
 <!-- data-model:generated end -->
 

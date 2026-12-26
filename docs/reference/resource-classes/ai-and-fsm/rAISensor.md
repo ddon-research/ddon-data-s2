@@ -104,6 +104,7 @@ No data members.
 - `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`recompilation/src/XFramework/cAIFSM.cpp`)
 - `cpAISensor::setSensorRes` (`recompilation/src/DD_ONLINE/prog/cpAISensor.cpp`)
 - `rWeatherInfoTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `sFlag::resetSystemFlagStage` (`recompilation/src/DD_ONLINE/prog/sFlag.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAISensor`, which the export leaves out
 - `uEffectExt::setWeatherOnFlag` (`recompilation/src/DD_ONLINE/prog/uEffectExt.cpp`)
 

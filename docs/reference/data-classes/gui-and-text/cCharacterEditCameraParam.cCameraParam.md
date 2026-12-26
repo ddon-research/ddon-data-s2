@@ -27,6 +27,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 ## Where the code reads it
 
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditCameraParam`, which the export leaves out
+- `uCharacterEditCameraBase::updateCameraData` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 
 ## Related
 

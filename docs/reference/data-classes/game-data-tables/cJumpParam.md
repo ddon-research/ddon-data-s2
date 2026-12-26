@@ -41,6 +41,8 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cJumpParamCtrl::initialize` (`recompilation/src/DD_ONLINE/prog/cJumpParamCtrl.cpp`)
+- `cJumpParamCtrl::initializeMoveRad` (`recompilation/src/DD_ONLINE/prog/cJumpParamCtrl.cpp`)
 - `rJumpParamTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rJumpParamTbl.cpp`)
 - `rTbl2<cJumpParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rJumpParamTbl.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rJumpParamTbl`, which the export leaves out

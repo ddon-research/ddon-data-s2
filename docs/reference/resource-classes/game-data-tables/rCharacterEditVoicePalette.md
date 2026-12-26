@@ -96,6 +96,7 @@ No data members.
 
 ### Readers
 
+- `cpCharacterEdit::findVoicePalette` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::getVoicePalette` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `rTbl2<cCharacterEditVoicePalette>::allocData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditVoicePalette.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditModelPalette`, which the export leaves out

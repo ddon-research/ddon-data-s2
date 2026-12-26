@@ -26,8 +26,13 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 
 ## Where the code reads it
 
+- `cZoneListenerEffectEFL::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerEffect.cpp`)
 - `nZone::cContentsPool::loadBeforeAllocateAlign4` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::cLayoutElement::copyContents` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::cLayoutElement::getContents` (`recompilation/src/XFramework/nZone.cpp`)
 - `nZone::cLayoutElement::getContentsList` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::cLayoutElement::getContentsNum` (`recompilation/src/XFramework/nZone.cpp`)
+- `nZone::cLayoutElement::setContentsPoolGroupIDForUI` (`recompilation/src/XFramework/nZone.cpp`)
 
 ## Related
 

@@ -99,6 +99,7 @@ No data members.
 
 ### Readers
 
+- `cpShlShotCtrl::requestShotShellFromResource` (`recompilation/src/DD_ONLINE/prog/cpShlShotCtrl.cpp`)
 - `cpShlShotCtrl::setShotReqInfo` (`recompilation/src/DD_ONLINE/prog/cpShlShotCtrl.cpp`)
 - `rTbl2<cShotReqInfo>::allocData` (`recompilation/src/DD_ONLINE/prog/rShotReqInfo.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rShotReqInfo`, which the export leaves out

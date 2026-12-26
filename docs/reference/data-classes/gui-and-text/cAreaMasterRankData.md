@@ -34,6 +34,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 - `rAreaMasterRankData::loadData` (`recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAreaMasterRankData`, which the export leaves out
+- `uGUIAreaMaster::createHistoryList` (`recompilation/src/DD_ONLINE/prog/uGUIAreaMaster.cpp`)
 
 ## Related
 

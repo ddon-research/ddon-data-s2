@@ -109,8 +109,10 @@ A struct of 48 bytes (0x30); no base.
 - `sArchiveManager::createRes` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
 - `sArchiveManager::getArchiveListNodeOnTag` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
 - `sArchiveManager::getArchivePath` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sArchiveManager::getTagLoadState` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
 - `sArchiveManager::isEnableArcRes` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
 - `sArchiveManager::isEnableArcTag` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sArchiveManager::loadAlaFile` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rArchiveListArray`, which the export leaves out
 
 <!-- data-model:generated end -->

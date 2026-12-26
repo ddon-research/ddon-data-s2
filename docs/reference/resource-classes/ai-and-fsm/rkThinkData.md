@@ -80,6 +80,12 @@ No data members.
 
 ### Readers
 
+- `cEnemyThinkName::cEnemyThink::castUserFunc` (`recompilation/src/DD_ONLINE/prog/cEnemyThink.cpp`)
+- `cEnemyThinkName::cEnemyThink::castUserFuncExec` (`recompilation/src/DD_ONLINE/prog/cEnemyThink.cpp`)
+- `cThinkMgrName::cThinkMgr::rndIdxCnt` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkMgr::setMainThinkTbl` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkMgr::setResetThinkTbl` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkMgr::setThinkTbl` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
 - `cThinkMgrName::cThinkMgr::thinkCheck` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
 - `cThinkMgrName::cThinkMgr::thinkScriptFlgCheck_Sub` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
 - `cThinkMgrName::cThinkMgr::thinkScriptSet` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
@@ -90,6 +96,8 @@ No data members.
 - `cpPawnThink::setModePartyNpc` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::setTargetThinkMgr` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `sNpcManager::getThinkData` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `uHumanEnemy::registResourceCore` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
+- `uNpc::changeThinkToPlayer` (`recompilation/src/DD_ONLINE/prog/uNpc.cpp`)
 
 <!-- data-model:generated end -->
 

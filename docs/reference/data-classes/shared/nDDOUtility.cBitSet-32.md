@@ -24,6 +24,7 @@ The reconstruction's own `load` ran over 2,256 files of the resource classes tha
 ## Where the code reads it
 
 - `rWeatherInfoTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `sFlag::resetSystemFlagStage` (`recompilation/src/DD_ONLINE/prog/sFlag.cpp`)
 - `uEffectExt::setWeatherOnFlag` (`recompilation/src/DD_ONLINE/prog/uEffectExt.cpp`)
 
 ## Related

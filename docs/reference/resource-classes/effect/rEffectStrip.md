@@ -43,7 +43,7 @@ A strip (ribbon) effect's geometry: parts, joints, vertices and indices in one p
 A strip is the geometry of a ribbon effect: parts, joints, and vertices with up to four joint weights each, so the strip bends with a model. Effect lists use a strip as the range their particles are set along or a path they move along. 72 files.
 
 <!-- data-model:generated begin -->
-The classes `rEffectStrip` holds its data in: 2 types with 16 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rEffectStrip` holds its data in: 3 types with 18 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rEffectStrip.mmd"
@@ -56,6 +56,7 @@ Green: game classes, the resource class and the classes its data is held in; blu
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
 | `rEffectStrip::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
+| `rEffectStrip::PARTS_PARAM` |  |  | 2 |
 | `rEffectStrip::VERTEX_PARAM` | One vertex of the strip: its position, normal and up to four joints with their weights. |  | 16 |
 
 ### Fields of `rEffectStrip`
@@ -76,6 +77,15 @@ Green: game classes, the resource class and the classes its data is held in; blu
 A class of 56 bytes (0x38); bases `MtDTI`.
 
 No data members.
+
+#### `rEffectStrip::PARTS_PARAM`
+
+A struct of 8 bytes (0x8); no base.
+
+| Offset | Field | Type | Size | Meaning |
+| --- | --- | --- | --- | --- |
+| 0x0 | `VertexNum` | `u32` |  |  |
+| 0x4 | `IndexNum` | `u32` |  |  |
 
 #### `rEffectStrip::VERTEX_PARAM`
 
@@ -116,6 +126,12 @@ A struct of 32 bytes (0x20); no base.
 
 ### Readers
 
+- `cParticleGenerator::calcRangeStripOfsPathHermite` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
+- `cParticleGenerator::calcRangeStripOfsPathLinear` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
+- `cParticleGenerator::calcRangeStripOfsPathSpline` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
+- `cParticleGenerator::calcRangeStripOfsVertex` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
+- `cParticleGenerator::initRangeStripOfsModel` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
+- `cParticleGenerator::initRangeStripOfsVertex` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
 - `cParticleGenerator::updateParticleMovePathStripDistance` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
 - `rEffectList::ResourceInfo::createGeneratorResources` (`recompilation/src/XFramework/rEffectList.cpp`)
 - `rEffectList::ResourceInfo::createMoveResources` (`recompilation/src/XFramework/rEffectList.cpp`)

@@ -29,6 +29,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpCharacterEdit::findPresetPalette` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `rCharacterEditPresetPalette::loadCore` (`recompilation/src/DD_ONLINE/prog/rCharacterEditPresetPalette.cpp`)
 - `rCharacterEditPresetPalette::loadData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditPresetPalette.cpp`)
 - `rTbl2<cCharacterEditPresetPalette>::allocData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditPresetPalette.cpp`)

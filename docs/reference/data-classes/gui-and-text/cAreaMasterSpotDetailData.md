@@ -35,6 +35,7 @@ The names come from the game's message files (`spot_name.gmd`), joined to the id
 - `rAreaMasterSpotDetailData::loadData` (`recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.cpp`)
 - `rTbl2<cAreaMasterSpotDetailData>::allocData` (`recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAreaMasterSpotDetailData`, which the export leaves out
+- `uGUIAreaMaster::createSpotList` (`recompilation/src/DD_ONLINE/prog/uGUIAreaMaster.cpp`)
 
 ## Related
 

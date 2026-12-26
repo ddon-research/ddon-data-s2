@@ -40,6 +40,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `rCalcDamageLvAdj::loadData` (`recompilation/src/DD_ONLINE/prog/rCalcDamage.cpp`)
 - `sObjCollision::getLvAdjData` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCalcDamageLvAdj`, which the export leaves out
+- `uHuman::calcStaminaDamage` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 ## Related
 

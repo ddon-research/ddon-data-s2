@@ -30,6 +30,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cQuestResourceManager::getQuestSequence` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `rQuestSequenceList::loadData` (`recompilation/src/DD_ONLINE/prog/rQuestSequenceList.cpp`)
 - `rQuestSequenceList::saveData` (`recompilation/src/DD_ONLINE/prog/rQuestSequenceList.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rQuestSequenceList`, which the export leaves out

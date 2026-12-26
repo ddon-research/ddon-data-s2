@@ -96,6 +96,7 @@ No data members.
 - `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - `sObjCollision::getLvAdjData` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCalcDamageLvAdj`, which the export leaves out
+- `uHuman::calcStaminaDamage` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 <!-- data-model:generated end -->
 

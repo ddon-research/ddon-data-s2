@@ -128,8 +128,11 @@ No data members.
 - `rStageJoint::Info::hasInfo` (`recompilation/src/DD_ONLINE/prog/rStageJoint.cpp`)
 - `uStagePartsCtrl::getAreaSize` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 - `uStagePartsCtrl::getMdlSdlPath` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsCtrl::getPartsEdgePos` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 - `uStagePartsCtrl::getPartsGroupNo` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 - `uStagePartsCtrl::getSplitBgmInfo` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsCtrl::getStartPos` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
+- `uStagePartsCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 
 <!-- data-model:generated end -->
 

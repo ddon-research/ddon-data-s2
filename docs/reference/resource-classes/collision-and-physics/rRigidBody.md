@@ -139,6 +139,7 @@ A struct of 184 bytes (0xb8); no base.
 ### Readers
 
 - `cpRigidBody::setRigidBody` (`recompilation/src/DD_ONLINE/prog/cpRigidBody.cpp`)
+- `uRigidBody::processSoundCallback` (`recompilation/src/XFramework/uRigidBody.cpp`)
 - `uRigidBody::setLinearVelocity` (`recompilation/src/XFramework/uRigidBody.cpp`)
 - `uRigidBody::setRigidBodyResource` (`recompilation/src/XFramework/uRigidBody.cpp`)
 

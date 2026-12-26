@@ -131,6 +131,8 @@ No data members.
 
 - `cQuestMarkerManager::callbackChangeFieldArea` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
 - `sGUIExt::cMap::getStageNoDisplayedMap` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
+- `sMarker::changeFieldAreaResource` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
+- `sMarker::changeFieldAreaResourceFromStageNo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 - `sMarker::getFieldAreaInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 - `sMarker::getFieldAreaName` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 - `sMarker::initGame` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)

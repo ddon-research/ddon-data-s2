@@ -78,9 +78,11 @@ No data members.
 
 ### Readers
 
+- `aStage::loadScenarioResource` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `sScenario::addResource` (`recompilation/src/DD_ONLINE/prog/sScenario.cpp`)
 - `sScenario::addResourceField` (`recompilation/src/DD_ONLINE/prog/sScenario.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rScenario`, which the export leaves out
+- `uStageJointMdl::loadResource` (`recompilation/src/DD_ONLINE/prog/uStageJoint.cpp`)
 
 <!-- data-model:generated end -->
 

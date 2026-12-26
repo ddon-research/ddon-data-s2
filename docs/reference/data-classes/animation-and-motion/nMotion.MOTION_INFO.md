@@ -58,12 +58,13 @@ The reconstruction's own `load` ran over 1,818 files of the resource classes tha
 
 ## Where the code reads it
 
+- `cPlActWpnBow::setLowerWaitMotion` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
 - `rMotionList::getMotionInfo` (`recompilation/src/XFramework/rMotionList.cpp`)
 - `rMotionList::load` (`recompilation/src/XFramework/rMotionList.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionList`, which the export leaves out
 - `uDDOModel::getMotionInfo` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
 - `uMockUpModel::getMotionMaxFrame` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
-- `uModel::setupMotionParam` (`recompilation/src/XFramework/uModel.cpp`)
+- `uModel::setupMotionParam` (`recompilation/src/XFramework/uModelMotion.cpp`)
 
 ## Related
 

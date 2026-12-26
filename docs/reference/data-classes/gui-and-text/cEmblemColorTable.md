@@ -30,6 +30,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Where the code reads it
 
 - `rEmblemColorTable::loadData` (`recompilation/src/DD_ONLINE/prog/rEmblemColorTable.cpp`)
+- `sGUIExt::getClanEmblemColor` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmblemColorTable`, which the export leaves out
 
 ## Related

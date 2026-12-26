@@ -111,11 +111,14 @@ No data members.
 - `cpOcdCtrl::getOcdStatusParamResData` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
 - `cpOcdCtrl::setStatusCommonParamRes` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
 - `cpOcdCtrl::setStatusParamRes` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
+- `cpOcdCtrl::setupStatusParam` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
 - `sObjCondition::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)
 - `sObjCondition::getOcdStatusCommonRes` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)
 - `sPlayerManager::getOcdStatusParamRes` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
 - `sPlayerManager::loadResource` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rOcdStatusParamRes`, which the export leaves out
+- `uHumanEnemy::registResourceCore` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
+- `uHumanEnemy::setupBeforeContext` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

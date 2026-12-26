@@ -32,6 +32,7 @@ The reconstruction's own `load` ran over 1,818 files of the resource classes tha
 
 - `rMotionList::load` (`recompilation/src/XFramework/rMotionList.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionList`, which the export leaves out
+- `uModel::Motion::calcKeyFrame` (`recompilation/src/XFramework/uModelMotion.cpp`)
 
 ## Related
 

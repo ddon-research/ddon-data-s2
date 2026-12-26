@@ -88,6 +88,8 @@ No data members.
 - `cPawnActInterface::addPawnActInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterface::addPawnActInterPre` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterface::getActiveActInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterface::reqBreakActInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterface::updateActInterfacePre` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPrioThkCmd::addEnableActID` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmd::calcDoAction` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmd::getProperTarget` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
@@ -98,18 +100,16 @@ No data members.
 - `cPrioThkCmd::isEnableActInterSupportPre` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmd::isEnableActInterSupportSameElemWithOrder` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdRetActInter::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
-- `cPrioThkCmdRetOrder::findPawnAIAction` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
-- `cpPawnThink::addResActInterTable` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetCure` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetEnchant` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetOn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetPowerDn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetPowerDnOcd` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
-- `cpPawnThink::isPawnOrderTargetPowerUp` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
-- `rAIPawnEmParam::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.cpp`)
-- `rAIPawnOrder::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.cpp`)
-- `rTbl2<cPawnAIAction>::allocData` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
-- and 1 more
+- `cPrioThkCmdRetCureAct::checkCureArrow` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetCureAct::checkCureSpot` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetCureAct::checkJob10AreaSupport` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetHealAct::checkHealArrow` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetHealAct::checkHealArrow2` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetHealAct::checkHealArrowCS13` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetHealAct::checkHealingMe` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetHealAct::checkHealingPointMiddle` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetHealAct::checkHealingSpiritAreaMiddle` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- and 21 more
 
 <!-- data-model:generated end -->
 

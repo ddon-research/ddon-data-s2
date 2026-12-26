@@ -98,6 +98,7 @@ No data members.
 
 ### Readers
 
+- `aStage::setBlockArcLoad` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `rStageInfo::setStartPos` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
 
 <!-- data-model:generated end -->

@@ -909,8 +909,12 @@ A class of 120 bytes (0x78); no base.
 
 ### Readers
 
+- `cEffectUnitGenerator::constructParam` (`recompilation/src/XFramework/cEffectUnitGenerator.cpp`)
+- `cParticleGenerator::constructParam` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
+- `cParticleGenerator::isSynchroBoundary` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
 - `cParticleGenerator::setCollEffect` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
-- `cParticleGeneratorPolyline::constructParam` (`recompilation/src/XFramework/cParticleGeneratorPolyline.cpp`)
+- `cParticleManager::constructParam` (`recompilation/src/XFramework/cParticleManager.cpp`)
+- `cParticleNode::constructParam` (`recompilation/src/XFramework/cParticleNode.cpp`)
 - `rEffectProvider::EffectElement::setEffectList` (`recompilation/src/DD_ONLINE/prog/rEffectProvider.cpp`)
 - `rEffectProvider::load` (`recompilation/src/DD_ONLINE/prog/rEffectProvider.cpp`)
 - `rEffectProvider::save` (`recompilation/src/DD_ONLINE/prog/rEffectProvider.cpp`)
@@ -921,6 +925,7 @@ A class of 120 bytes (0x78); no base.
 - `uBaseEffect::getName` (`recompilation/src/XFramework/uBaseEffect.cpp`)
 - `uBaseEffect::getPrimAttribute` (`recompilation/src/XFramework/uBaseEffect.cpp`)
 - `uBaseEffect::setEffectList` (`recompilation/src/XFramework/uBaseEffect.cpp`)
+- `uEffect::checkEffectList` (`recompilation/src/XFramework/uEffect.cpp`)
 - `uEffect::setEffectList` (`recompilation/src/XFramework/uEffect.cpp`)
 - `uEffect::setParam` (`recompilation/src/XFramework/uEffect.cpp`)
 - `uEffect::setResourceParam` (`recompilation/src/XFramework/uEffect.cpp`)

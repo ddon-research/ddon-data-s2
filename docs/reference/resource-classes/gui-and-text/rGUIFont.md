@@ -196,20 +196,31 @@ A struct of 12 bytes (0xc); no base.
 ### Readers
 
 - `GetFitStringWidth` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
+- `cGUIFontFilterGradationOverlay::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
+- `cGUIFontFilterShadow::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
+- `cGUIFontFilterTextureBlend::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
 - `cGUIInstMessage::getFont` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
+- `cGUIInstMessage::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
+- `cGUIMessageAnalyzer::addTagChar` (`recompilation/src/XFramework/cGUIMessageAnalyzer.cpp`)
+- `cGUIMessageAnalyzer::addTagFont` (`recompilation/src/XFramework/cGUIMessageAnalyzer.cpp`)
+- `cGUIMessageAnalyzer::addTagIcon` (`recompilation/src/XFramework/cGUIMessageAnalyzer.cpp`)
+- `cGUIMessageAnalyzer::analyzeTagFont` (`recompilation/src/XFramework/cGUIMessageAnalyzer.cpp`)
+- `cGUIMessageAnalyzer::analyzeTagRubyRT` (`recompilation/src/XFramework/cGUIMessageAnalyzer.cpp`)
 - `cGUIMessageAnalyzer::pushTagFont` (`recompilation/src/XFramework/cGUIMessageAnalyzer.cpp`)
 - `cGUIObjMessage::getFont` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `cGUIObjMessage::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `cGUIObjText::executeMTag` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `cGUIUtility::GetStringWidth` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
+- `cGUIUtility::SetFitString` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
 - `rGUI::clear` (`recompilation/src/XFramework/rGUI.cpp`)
 - `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
+- `sBrowser::loadFontData` (`recompilation/src/DD_ONLINE/prog/sBrowser.cpp`)
 - `sGUI::callbackInvalidCharacter` (`recompilation/src/XFramework/sGUI.cpp`)
 - `sGUI::getFont` (`recompilation/src/XFramework/sGUI.cpp`)
 - `sGUI::setFont` (`recompilation/src/XFramework/sGUI.cpp`)
 - `sGUI::setIconFont` (`recompilation/src/XFramework/sGUI.cpp`)
 - `sGUI::setRubyFont` (`recompilation/src/XFramework/sGUI.cpp`)
-- `sGUI::updateDynamicFont` (`recompilation/src/XFramework/sGUI.cpp`)
-- `sGUIExt::callbackInvalidCharacter` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
-- `sGUIExt::setupIconFont` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
-- `uGUIBase::autoWrapMessage` (`recompilation/src/DD_ONLINE/prog/uGUIBase.cpp`)
+- and 4 more
 
 <!-- data-model:generated end -->
 

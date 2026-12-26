@@ -33,6 +33,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpWallMaria::setResource` (`recompilation/src/DD_ONLINE/prog/cpWallMaria.cpp`)
 - `rEmWeakSafe::loadData` (`recompilation/src/DD_ONLINE/prog/rEmWeakSafe.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmWeakSafe`, which the export leaves out
 

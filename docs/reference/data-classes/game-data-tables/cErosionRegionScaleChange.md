@@ -29,6 +29,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cErosionRegion::regenerateErosion` (`recompilation/src/DD_ONLINE/prog/cErosionRegion.cpp`)
 - `rErosionRegionScaleChange::loadData` (`recompilation/src/DD_ONLINE/prog/rErosionRegionScaleChange.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rErosionRegionScaleChange`, which the export leaves out
 

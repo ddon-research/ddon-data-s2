@@ -25,6 +25,8 @@ The reconstruction's own `load` ran over 2 files of the resource classes that ho
 
 - `cPawnAIAction::isEnableActInterPre` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
 - `cPawnAIAction::load` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `cpPawnThink::updateEnableActInterface` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `updatePawnAIActComCheckFlag` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
 
 ## Related
 

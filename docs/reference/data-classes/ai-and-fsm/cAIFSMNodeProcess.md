@@ -30,6 +30,7 @@ The reconstruction's own `load` ran over 1,826 files of the resource classes tha
 ## Where the code reads it
 
 - `cAIFSM::Core::setStatus` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSMNode::copy` (`recompilation/src/XFramework/rAIFSM.cpp`)
 - `cAIFSMNode::createProcessList` (`recompilation/src/XFramework/rAIFSM.cpp`)
 - `cAIFSMNode::getProcess` (`recompilation/src/XFramework/rAIFSM.cpp`)
 - `cAIFSMNode::setProcess` (`recompilation/src/XFramework/rAIFSM.cpp`)

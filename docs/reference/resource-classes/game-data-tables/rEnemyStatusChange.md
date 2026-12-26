@@ -105,6 +105,7 @@ No data members.
 
 - `cpStatusChange::repeat_ExecFunc` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
 - `cpStatusChange::setEnemyStatusChangeRes` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
+- `cpStatusChange::setGroup_SubGroup` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyStatusChange`, which the export leaves out
 
 <!-- data-model:generated end -->

@@ -31,6 +31,7 @@ The reconstruction's own `load` ran over 256 files of the resource classes that 
 - `rArchiveListArray::load` (`recompilation/src/DD_ONLINE/prog/rArchiveListArray.cpp`)
 - `rArchiveListArray::searchListTag` (`recompilation/src/DD_ONLINE/prog/rArchiveListArray.cpp`)
 - `sArchiveManager::getArchivePath` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sArchiveManager::getTagLoadState` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
 - `sArchiveManager::isEnableArcTag` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rArchiveListArray`, which the export leaves out
 

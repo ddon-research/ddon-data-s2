@@ -32,6 +32,7 @@ The reconstruction's own `load` ran over 412 files of the resource classes that 
 ## Where the code reads it
 
 - `cEffectCorrectParam::lerpEffectColorParam` (`recompilation/src/DD_ONLINE/prog/rWeatherEffectParam.cpp`)
+- `defaultEffectColorParam` (`recompilation/src/DD_ONLINE/prog/rWeatherEffectParam.cpp`)
 - `rWeatherEffectParam::calcEffectColorParam` (`recompilation/src/DD_ONLINE/prog/rWeatherEffectParam.cpp`)
 
 ## Related

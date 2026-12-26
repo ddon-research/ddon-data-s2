@@ -142,7 +142,7 @@ No data members.
 
 ### Readers
 
-No function outside these classes' own methods names them.
+- `sMarker::getStageAdjoinMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 
 <!-- data-model:generated end -->
 

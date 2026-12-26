@@ -72,6 +72,11 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `rTbl2<cDmJobAdjParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rCalcDamage.cpp`)
 - `sObjCollision::getDmJobAdjParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rDmJobAdjParam`, which the export leaves out
+- `uDDOModel::calcGuard` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
+- `uHuman::calcStaminaDamage` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::callbackDamageAfter_calcEnd` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHumanEnemy::makeOcdAttackInfo` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
+- `uHumanEnemy::makeOcdAttackInfoShl` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 
 ## Related
 

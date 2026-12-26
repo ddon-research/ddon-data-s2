@@ -108,12 +108,16 @@ A struct of 64 bytes (0x40); no base.
 
 ### Readers
 
+- `cSwingModel::apply` (`recompilation/src/XFramework/cSwing.cpp`)
+- `cSwingModel::applyWind` (`recompilation/src/XFramework/cSwing.cpp`)
 - `cSwingModel::getAfterSwing` (`recompilation/src/XFramework/cSwing.cpp`)
 - `cSwingModel::getSwing` (`recompilation/src/XFramework/cSwing.cpp`)
 - `cSwingModel::initContext` (`recompilation/src/XFramework/cSwing.cpp`)
 - `cSwingModel::setAfterSwing` (`recompilation/src/XFramework/cSwing.cpp`)
 - `cSwingModel::setSwing` (`recompilation/src/XFramework/cSwing.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rSwingModel`, which the export leaves out
+- `uOmSwingModel::setup` (`recompilation/src/DD_ONLINE/prog/uOmSwingModel.cpp`)
+- `uOmSwingModelInstancing::drawModel` (`recompilation/src/DD_ONLINE/prog/uOmInstancing.cpp`)
 
 <!-- data-model:generated end -->
 

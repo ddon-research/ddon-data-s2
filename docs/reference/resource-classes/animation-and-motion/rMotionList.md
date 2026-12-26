@@ -96,7 +96,10 @@ No data members.
 
 ### Readers
 
+- `cPlActWpnBow::setLowerWaitMotion` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
 - `cStaminaCtrl::stProcParam::convertFromSequence` (`recompilation/src/DD_ONLINE/prog/cStaminaCtrl.cpp`)
+- `cpBakeJointHuman::setBakeMotion` (`recompilation/src/DD_ONLINE/prog/cpBakeJointHuman.cpp`)
+- `cpJob03::callbackUpdateAfter` (`recompilation/src/DD_ONLINE/prog/cpJob03.cpp`)
 - `cpJobBase::setJobMotion` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
 - `nMotion::setupParam` (`recompilation/src/XFramework/nMotion.cpp`)
 - `rCameraList::load` (`recompilation/src/XFramework/rCameraList.cpp`)
@@ -106,15 +109,19 @@ No data members.
 - `uCharacterSelect::moveLoadUnit` (`recompilation/src/DD_ONLINE/prog/uCharacterSelect.cpp`)
 - `uCharacterSelect::updateModel` (`recompilation/src/DD_ONLINE/prog/uCharacterSelect.cpp`)
 - `uDDOModel::getMotionInfo` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
+- `uHuman::setCustomSkillData` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHumanEnemy::registResourceCore` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 - `uMockUpModel::getMotionMaxFrame` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
 - `uMockUpModel::setEmotionList` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
+- `uModel::Motion::calcKeyFrame` (`recompilation/src/XFramework/uModelMotion.cpp`)
+- `uModel::Motion::calcSequence` (`recompilation/src/XFramework/uModelMotion.cpp`)
 - `uModel::getMotionListProp` (`recompilation/src/XFramework/uModel.cpp`)
-- `uModel::setMotionList` (`recompilation/src/XFramework/uModel.cpp`)
-- `uModel::setupMotionParam` (`recompilation/src/XFramework/uModel.cpp`)
+- `uModel::setMotionList` (`recompilation/src/XFramework/uModelMotion.cpp`)
+- `uModel::setupMotionParam` (`recompilation/src/XFramework/uModelMotion.cpp`)
 - `uUIMockUp::setupFromSaveData` (`recompilation/src/DD_ONLINE/prog/uUIMockUp.cpp`)
 - `uUIMockUp::setupModelContext` (`recompilation/src/DD_ONLINE/prog/uUIMockUp.cpp`)
 - `uUIMockUp::setupMyPlayerModel` (`recompilation/src/DD_ONLINE/prog/uUIMockUp.cpp`)
-- `uUIMockUp::setupPawnModel` (`recompilation/src/DD_ONLINE/prog/uUIMockUp.cpp`)
+- and 1 more
 
 <!-- data-model:generated end -->
 

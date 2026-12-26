@@ -24,6 +24,8 @@ The reconstruction's own `load` ran over 484 files of the resource classes that 
 
 ## Where the code reads it
 
+- `cGUIInstMessage::checkFontFilter` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
+- `cGUIObjMessage::checkFontFilter` (`recompilation/src/XFramework/cGUIObject.cpp`)
 - `rGUI::createFontFilter` (`recompilation/src/XFramework/rGUI.cpp`)
 - `rGUI::getFontFilterFromId` (`recompilation/src/XFramework/rGUI.cpp`)
 - `sGUI::getFontFilter` (`recompilation/src/XFramework/sGUI.cpp`)

@@ -45,6 +45,7 @@ The reconstruction's own `load` ran over 484 files of the resource classes that 
 - `uGUI::getFlow` (`recompilation/src/XFramework/uGUI.cpp`)
 - `uGUI::getPlayingFlow` (`recompilation/src/XFramework/uGUI.cpp`)
 - `uGUI::getProcessEndCondition` (`recompilation/src/XFramework/uGUI.cpp`)
+- `uGUI::isEndFlowAnimation` (`recompilation/src/XFramework/uGUI.cpp`)
 - `uGUI::moveFlowEnd` (`recompilation/src/XFramework/uGUI.cpp`)
 - `uGUI::moveFlowFunction` (`recompilation/src/XFramework/uGUI.cpp`)
 - `uGUI::moveFlowInput` (`recompilation/src/XFramework/uGUI.cpp`)
@@ -56,12 +57,13 @@ The reconstruction's own `load` ran over 484 files of the resource classes that 
 - `uGUICharacterEdit::isFlowAnimEnd` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
 - `uGUIEngageInfo::updateWait` (`recompilation/src/DD_ONLINE/prog/uGUIEngageInfo.cpp`)
 - `uGUIGachaAnnounce::evCtrlDecide` (`recompilation/src/DD_ONLINE/prog/uGUIGachaAnnounce.cpp`)
+- `uGUIGachaAnnounce::evDecide` (`recompilation/src/DD_ONLINE/prog/uGUIGachaAnnounce.cpp`)
+- `uGUIGachaAnnounce::moveAfter` (`recompilation/src/DD_ONLINE/prog/uGUIGachaAnnounce.cpp`)
 - `uGUIGainInfo::isEndAnimation` (`recompilation/src/DD_ONLINE/prog/uGUIGainInfo.cpp`)
 - `uGUIGainInfo::updateIn` (`recompilation/src/DD_ONLINE/prog/uGUIGainInfo.cpp`)
+- `uGUIItemAppraise::setProcess` (`recompilation/src/DD_ONLINE/prog/uGUIItemAppraise.cpp`)
 - `uGUIJobSelect::moveInput` (`recompilation/src/DD_ONLINE/prog/uGUIJobSelect.cpp`)
-- `uGUIRetrySelect::updateFinish` (`recompilation/src/DD_ONLINE/prog/uGUIRetrySelect.cpp`)
-- `uGUISkillLvUp::evChangeFlow` (`recompilation/src/DD_ONLINE/prog/uGUISkillLvUp.cpp`)
-- `uGUISkillLvUp::updateMove` (`recompilation/src/DD_ONLINE/prog/uGUISkillLvUp.cpp`)
+- and 6 more
 
 ## Related
 

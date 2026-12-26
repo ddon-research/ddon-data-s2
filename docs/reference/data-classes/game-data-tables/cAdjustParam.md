@@ -40,9 +40,11 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `sPlayerManager::getWeightMax` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAdjustParam`, which the export leaves out
 - `uHuman::callbackDamageAfter` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::callbackDamageAfter_calcEnd` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHuman::getComAdjustParam` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHuman::getJobAdjustParam` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHuman::isCanCsChangeAction` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uOfsMotionCamera::cAdjustParam::~cAdjustParam` (`recompilation/src/DD_ONLINE/prog/uOfsMotionCamera.cpp`)
 
 ## Related
 

@@ -105,6 +105,11 @@ No data members.
 - `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - `sObjCollision::getDmJobAdjParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rDmJobAdjParam`, which the export leaves out
+- `uDDOModel::calcGuard` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
+- `uHuman::calcStaminaDamage` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::callbackDamageAfter_calcEnd` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHumanEnemy::makeOcdAttackInfo` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
+- `uHumanEnemy::makeOcdAttackInfoShl` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

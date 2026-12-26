@@ -91,6 +91,8 @@ No data members.
 
 ### Readers
 
+- `cpStatusChange::setChangeStatusBit` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
+- `cpStatusChange::setEnemyStatusChange` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
 - `cpStatusChange::setScaleTable` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmScaleTable`, which the export leaves out
 

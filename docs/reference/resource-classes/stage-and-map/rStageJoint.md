@@ -161,6 +161,8 @@ No data members.
 ### Readers
 
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rStageJoint`, which the export leaves out
+- `uStageJointCtrl::getJointAreaList` (`recompilation/src/DD_ONLINE/prog/uStageJoint.cpp`)
+- `uStageJointCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/uStageJoint.cpp`)
 - `uStageJointCtrl::uStageJointCtrl` (`recompilation/src/DD_ONLINE/prog/uStageJoint.cpp`)
 
 <!-- data-model:generated end -->

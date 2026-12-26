@@ -90,6 +90,12 @@ No data members.
 - `cpCharacterEdit::getOrgJointPresetRes` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::setFacialEditJointPresetRes` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::setOrgJointPresetRes` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setupBakeingEyePreset` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setupBakeingMouthPreset` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setupBakeingNosePreset` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setupEyePreset` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setupMouthPreset` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setupNosePreset` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `rTbl2<cFacialEditJointPreset>::allocData` (`recompilation/src/DD_ONLINE/prog/rFacialEditJointPreset.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditPresetPalette`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rFacialEditJointPreset`, which the export leaves out

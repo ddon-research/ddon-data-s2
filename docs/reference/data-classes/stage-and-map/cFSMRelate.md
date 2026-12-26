@@ -24,7 +24,7 @@ The reconstruction's own `load` ran over 13,648 files of the resource classes th
 
 ## Where the code reads it
 
-No function outside the class's own methods names it.
+- `cScenarioArg_BootFSM::operator=` (`recompilation/src/DD_ONLINE/prog/cScenarioElement.cpp`)
 
 ## Related
 

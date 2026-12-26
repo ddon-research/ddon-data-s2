@@ -101,7 +101,11 @@ No data members.
 
 ### Readers
 
+- `aStage::getSoundAttributeRequest` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `aStage::getStageAreaInfo` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `aStage::loadResStageWeather` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `cTalkStateInn::routineDisp` (`recompilation/src/DD_ONLINE/prog/cTalkStateInn.cpp`)
+- `cTalkStateRecoverWeak::routineDisp` (`recompilation/src/DD_ONLINE/prog/cTalkStateRecoverWeak.cpp`)
 - `sSoundExt::getSAR` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 - `sSoundExt::getSoundAreaInfo` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 - `sSoundExt::getSoundAreaInfoToInn` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
@@ -110,6 +114,8 @@ No data members.
 - `sSoundManager::getSAR` (`recompilation/src/DD_ONLINE/prog/sSoundManager.cpp`)
 - `sSoundManager::getStageBgmReqNo` (`recompilation/src/DD_ONLINE/prog/sSoundManager.cpp`)
 - `sSoundManager::getStgState` (`recompilation/src/DD_ONLINE/prog/sSoundManager.cpp`)
+- `sSoundManager::updateStgBGMTemp` (`recompilation/src/DD_ONLINE/prog/sSoundManager.cpp`)
+- `uStageJointMdl::loadResource` (`recompilation/src/DD_ONLINE/prog/uStageJoint.cpp`)
 
 <!-- data-model:generated end -->
 

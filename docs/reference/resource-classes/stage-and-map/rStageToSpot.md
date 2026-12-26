@@ -86,6 +86,9 @@ No data members.
 
 ### Readers
 
+- `cpOmWarp::getStageName` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
+- `cpOmWarp::setup` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
+- `sAreaExt::getRecommendLevel` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
 - `sGame::getStageToSpot` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 - `sGame::loadCommonData` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rStageToSpot`, which the export leaves out

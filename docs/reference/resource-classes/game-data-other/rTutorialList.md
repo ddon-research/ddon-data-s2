@@ -100,6 +100,7 @@ No data members.
 ### Readers
 
 - `sTutorialGuide::createResouce` (`recompilation/src/DD_ONLINE/prog/sTutorialGuide.cpp`)
+- `sTutorialGuide::getGuideName` (`recompilation/src/DD_ONLINE/prog/sTutorialGuide.cpp`)
 
 <!-- data-model:generated end -->
 

@@ -45,6 +45,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Where the code reads it
 
 - `cpShakeCtrl::findNearestCnsShakeCtrl` (`recompilation/src/DD_ONLINE/prog/cpShakeCtrl.cpp`)
+- `cpShakeCtrl::initShakeCtrl` (`recompilation/src/DD_ONLINE/prog/cpShakeCtrl.cpp`)
 - `cpShakeCtrl::updateShakeCtrl` (`recompilation/src/DD_ONLINE/prog/cpShakeCtrl.cpp`)
 - `rShakeCtrl::loadCore` (`recompilation/src/DD_ONLINE/prog/rShakeCtrl.cpp`)
 - `rShakeCtrl::loadData` (`recompilation/src/DD_ONLINE/prog/rShakeCtrl.cpp`)

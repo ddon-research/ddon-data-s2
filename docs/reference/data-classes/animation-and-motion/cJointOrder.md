@@ -32,9 +32,10 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `rJointOrder::loadCore` (`recompilation/src/DD_ONLINE/prog/rJointOrder.cpp`)
 - `rJointOrder::loadData` (`recompilation/src/DD_ONLINE/prog/rJointOrder.cpp`)
 - `rTbl2<cJointOrder>::allocData` (`recompilation/src/DD_ONLINE/prog/rJointOrder.cpp`)
-- `rTbl2<cJointOrder>::deleteData` (`recompilation/src/DD_ONLINE/prog/rTbl2.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rJointOrder`, which the export leaves out
 - `uDDOActorModelPl::updateWorldMatrix` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
+- `uEnemy::calcWorldMatrix` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uHuman::calcWorldMatrix` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 ## Related
 

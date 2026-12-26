@@ -96,6 +96,9 @@ No data members.
 ### Readers
 
 - `rTbl2<cWeatherInfo>::allocData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
+- `sFlag::resetSystemFlagStage` (`recompilation/src/DD_ONLINE/prog/sFlag.cpp`)
+- `sWeatherManager::loadWeatherInfoTbl` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
+- `sWeatherManager::releaseWeatherInfoTbl` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherInfoTbl`, which the export leaves out
 - `uEffectExt::setWeatherOnFlag` (`recompilation/src/DD_ONLINE/prog/uEffectExt.cpp`)
 

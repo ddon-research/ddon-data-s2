@@ -166,6 +166,8 @@ No data members.
 
 ### Readers
 
+- `aStage::loadResStageEffect` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `aStage::loadResStageWeather` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `aStage::loadResUnitCtrl` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 
 <!-- data-model:generated end -->

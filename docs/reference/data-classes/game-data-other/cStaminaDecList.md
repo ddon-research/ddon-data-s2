@@ -55,6 +55,7 @@ The reconstruction's own `load` ran over 11 files of the resource classes that h
 - `rStaminaDecTbl::load` (`recompilation/src/DD_ONLINE/prog/rStaminaDecTbl.cpp`)
 - `rStaminaDecTbl::save` (`recompilation/src/DD_ONLINE/prog/rStaminaDecTbl.cpp`)
 - `uHuman::getStaminaDecList` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::requestStaminaUpdate` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 ## Related
 

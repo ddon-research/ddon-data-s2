@@ -116,7 +116,10 @@ No data members.
 
 ### Readers
 
+- `aStage::loadWaypoint` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `cpWaypoint::checkGoal` (`recompilation/src/DD_ONLINE/prog/cpWaypoint.cpp`)
 - `cpWaypoint::getNextPoint` (`recompilation/src/DD_ONLINE/prog/cpWaypoint.cpp`)
+- `cpWaypoint::setGoalPointNo` (`recompilation/src/DD_ONLINE/prog/cpWaypoint.cpp`)
 - `rWaypoint2::save` (`recompilation/src/DD_ONLINE/prog/rWaypoint2.cpp`)
 
 <!-- data-model:generated end -->

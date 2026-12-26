@@ -355,6 +355,8 @@ A class of 48 bytes (0x30); no base.
 
 ### Readers
 
+- `cParticle2DGenerator::initParticleModelTexScroll` (`recompilation/src/XFramework/cParticle2D.cpp`)
+- `cParticle2DGenerator::moveParticleModelTexScroll` (`recompilation/src/XFramework/cParticle2D.cpp`)
 - `rEffectProvider::load` (`recompilation/src/DD_ONLINE/prog/rEffectProvider.cpp`)
 - `rEffectProvider::save` (`recompilation/src/DD_ONLINE/prog/rEffectProvider.cpp`)
 - `uEffect2D::getName` (`recompilation/src/XFramework/uEffect2D.cpp`)

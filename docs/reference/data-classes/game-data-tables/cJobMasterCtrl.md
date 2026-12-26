@@ -45,8 +45,10 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Where the code reads it
 
 - `cQuestResourceManager::getJobMasterCtrlData` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `cTalkStateJobMaster::update` (`recompilation/src/DD_ONLINE/prog/cTalkStateJobMaster.cpp`)
 - `rJobMasterCtrl::loadData` (`recompilation/src/DD_ONLINE/prog/rJobMasterCtrl.cpp`)
 - `rJobMasterCtrl::saveData` (`recompilation/src/DD_ONLINE/prog/rJobMasterCtrl.cpp`)
+- `sNpcManager::getJobMasterState` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sQuestManagerExt::getJobMasterCtrlData` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rJobMasterCtrl`, which the export leaves out
 

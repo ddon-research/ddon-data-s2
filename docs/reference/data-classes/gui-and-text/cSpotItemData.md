@@ -26,6 +26,7 @@ The reconstruction's own `load` ran over 17 files of the resource classes that h
 ## Where the code reads it
 
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAreaMasterSpotDetailData`, which the export leaves out
+- `uGUIAreaMaster::createSpotList` (`recompilation/src/DD_ONLINE/prog/uGUIAreaMaster.cpp`)
 
 ## Related
 

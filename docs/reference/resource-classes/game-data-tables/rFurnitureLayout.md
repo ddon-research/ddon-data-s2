@@ -96,8 +96,11 @@ No data members.
 
 ### Readers
 
+- `cFurniture::change` (`recompilation/src/DD_ONLINE/prog/cFurniture.cpp`)
+- `cFurniture::init` (`recompilation/src/DD_ONLINE/prog/cFurniture.cpp`)
 - `cFurnitureMenuFlow::start` (`recompilation/src/DD_ONLINE/prog/cFurnitureMenuFlow.cpp`)
 - `nFurnitureMenuFlow::cFurnitureGroupListItems::init` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
+- `nFurnitureMenuFlow::cFurnitureListItems::getItemId` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
 - `nFurnitureMenuFlow::cFurnitureListItems::getItemListSize` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
 - `nFurnitureMenuFlow::cFurnitureListItems::init` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rFurnitureLayout`, which the export leaves out

@@ -55,7 +55,7 @@ The game cannot write these files: the class inherits `cResource::save`.
 Stage connect describes the points where a stage's parts meet and the paths between them: connectors, each a typed point in a part and map group, and connections from one connector to another through up to six on the way. 46 files in the client *(inferred: the members' names)*.
 
 <!-- data-model:generated begin -->
-The classes `rStageConnect` holds its data in: 6 types with 12 fields; of the types, its own code names 6 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rStageConnect` holds its data in: 24 types with 277 fields; of the types, its own code names 7 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rStageConnect.mmd"
@@ -67,6 +67,7 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
+| [`aStage`](../../data-classes/stage-and-map/aStage.md) |  | `cArea` | 97 |
 | [`nMarker::cMarkerInfo`](../../data-classes/stage-and-map/nMarker.cMarkerInfo.md) | A marker list: positions with control flags in one stage. | `MtObject` | 4 |
 | `rStageConnect::Connect` | A connection from one connector to another through up to six others. | `MtObject` | 4 |
 | `rStageConnect::Connect::MyDTI` | No file data: the class's run-time type descriptor (`MtDTI`), which creates and names its instances. | `MtDTI` | 0 |
@@ -129,21 +130,81 @@ No data members.
 
 | Type | Fields | Size | Page |
 | --- | --- | --- | --- |
+| `aStage` | 97 | 976 | [`aStage`](../../data-classes/stage-and-map/aStage.md) |
+| `aStage::GuardData` | 3 | 12 | [`aStage::GuardData`](../../data-classes/stage-and-map/aStage.GuardData.md) |
+| `cArcLoaderBase` | 11 | 48 | [`cArcLoaderBase`](../../data-classes/game-data-other/cArcLoaderBase.md) |
+| `cArea` | 12 | 48 | [`cArea`](../../data-classes/stage-and-map/cArea.md) |
+| `cEfcHandle` | 12 | 136 | [`cEfcHandle`](../../data-classes/stage-and-map/cEfcHandle.md) |
+| `cFSMTaskCtrl` | 4 | 56 | [`cFSMTaskCtrl`](../../data-classes/stage-and-map/cFSMTaskCtrl.md) |
+| `cOmParam` | 55 | 416 | [`cOmParam`](../../data-classes/game-data-tables/cOmParam.md) |
+| `cOmTreeControl` | 15 | 192 | [`cOmTreeControl`](../../data-classes/stage-and-map/cOmTreeControl.md) |
+| `cPlDeadFlow` | 7 | 48 | [`cPlDeadFlow`](../../data-classes/stage-and-map/cPlDeadFlow.md) |
+| `cStageEpvCtrl` | 6 | 176 | [`cStageEpvCtrl`](../../data-classes/stage-and-map/cStageEpvCtrl.md) |
+| `cTalkMsgData` | 7 | 80 | [`cTalkMsgData`](../../data-classes/stage-and-map/cTalkMsgData.md) |
+| `cVoiceReqTbl` | 2 | 24 | [`cVoiceReqTbl`](../../data-classes/stage-and-map/cVoiceReqTbl.md) |
+| `cZoneUnitCtrl` | 6 | 32 | [`cZoneUnitCtrl`](../../data-classes/stage-and-map/cZoneUnitCtrl.md) |
+| `cZoneUnitCtrl::unZoneGroup` | 4 | 2 | [`cZoneUnitCtrl::unZoneGroup`](../../data-classes/stage-and-map/cZoneUnitCtrl.unZoneGroup.md) |
+| `nDDOUtility::cArray<cZoneUnitCtrl::unZoneGroup, 8>` | 1 | 16 | [`nDDOUtility::cArray<cZoneUnitCtrl::unZoneGroup, 8>`](../../data-classes/stage-and-map/nDDOUtility.cArray-cZoneUnitCtrl.unZoneGroup-8.md) |
+| `nDDOUtility::cBitSet<128>` | 1 | 16 | [`nDDOUtility::cBitSet<128>`](../../data-classes/ai-and-fsm/nDDOUtility.cBitSet-128.md) |
 | `nMarker::cMarkerInfo` | 4 | 80 | [`nMarker::cMarkerInfo`](../../data-classes/stage-and-map/nMarker.cMarkerInfo.md) |
+| `nStage::stEventParam` | 6 | 10 | [`nStage::stEventParam`](../../data-classes/stage-and-map/nStage.stEventParam.md) |
+| `sItemManager::stRequest` | 16 | 152 | [`sItemManager::stRequest`](../../data-classes/stage-and-map/sItemManager.stRequest.md) |
+
+### Other resources it names
+
+- [`rArchive`](../archive-and-container/rArchive.md)
+- [`rCaughtInfoParam`](../game-data-other/rCaughtInfoParam.md)
+- [`rCollision`](../collision-and-physics/rCollision.md)
+- [`rDeformWeightMap`](../model-and-mesh/rDeformWeightMap.md)
+- [`rEffectProvider`](../effect/rEffectProvider.md)
+- [`rGUIMessage`](../gui-and-text/rGUIMessage.md)
+- [`rJointInfo`](../animation-and-motion/rJointInfo.md)
+- [`rModel`](../model-and-mesh/rModel.md)
+- [`rMotionList`](../animation-and-motion/rMotionList.md)
+- [`rMsgSet`](../gui-and-text/rMsgSet.md)
+- [`rObjCollision`](../collision-and-physics/rObjCollision.md)
+- [`rOccluderEx`](rOccluderEx.md)
+- [`rRigidBody`](../collision-and-physics/rRigidBody.md)
+- [`rSituationMsgCtrl`](../gui-and-text/rSituationMsgCtrl.md)
+- [`rSoundAttributeSe`](../sound/rSoundAttributeSe.md)
+- [`rSoundMotionSe`](../sound/rSoundMotionSe.md)
+- [`rSoundRequest`](../sound/rSoundRequest.md)
+- [`rSoundStreamRequest`](../sound/rSoundStreamRequest.md)
+- `rStageConnect`
+- [`rStageInfo`](rStageInfo.md)
+- [`rStartPos`](rStartPos.md)
+- [`rSwingModel`](../model-and-mesh/rSwingModel.md)
+- [`rWaypoint`](../ai-and-fsm/rWaypoint.md)
+- [`rZone`](rZone.md)
 
 ### Readers
 
-- `nQuest::cQuestMarker::getMarkerInfo` (`recompilation/src/DD_ONLINE/prog/nQuest.cpp`)
-- `nQuest::cQuestMarker::getMarkerInfoPtr` (`recompilation/src/DD_ONLINE/prog/nQuest.cpp`)
-- `sMarker::getFieldAreaAdjoinMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
-- `sMarker::getFieldAreaAdjoinMarkerInfoFromCache` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
-- `sMarker::getMarkerInfoFieldArea` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
-- `sMarker::getMarkerInfoStage` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
-- `sMarker::getMarkerInfoStageWarp` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
-- `sMarker::getStageAdjoinMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
-- `sMarker::getStageWarpAdjoinMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
-- the reconstruction's [derived save](../../glossary.md#derived-save) of `rStageConnect`, which the export leaves out
-- `uGUIMap::getNearPlayerPosCalc` (`recompilation/src/DD_ONLINE/prog/uGUIMap.cpp`)
+- `aBase::final` (`recompilation/src/DD_ONLINE/prog/aBase.cpp`)
+- `aGame::load` (`recompilation/src/DD_ONLINE/prog/aGame.cpp`)
+- `aInit::final` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
+- `aInit::load` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
+- `aLobby::final` (`recompilation/src/DD_ONLINE/prog/aLobby.cpp`)
+- `aLogo::final` (`recompilation/src/DD_ONLINE/prog/aLogo.cpp`)
+- `aLogo::load` (`recompilation/src/DD_ONLINE/prog/aLogo.cpp`)
+- `aMenu::load` (`recompilation/src/DD_ONLINE/prog/aMenu.cpp`)
+- `aTitle::final` (`recompilation/src/DD_ONLINE/prog/aTitle.cpp`)
+- `aTitle::load` (`recompilation/src/DD_ONLINE/prog/aTitle.cpp`)
+- `cAcquirement::cSkillDataBase::load` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
+- `cAcquirement::cSkillDataBase::release` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
+- `cAcquirement::cSkillDataBase::updateLoad` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
+- `cAsyncArc::cancelArc` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
+- `cAsyncArc::releaseArc` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
+- `cCamImpAnim::initSub` (`recompilation/src/DD_ONLINE/prog/cCameraGameAnim.cpp`)
+- `cCamImpNml::initSub` (`recompilation/src/DD_ONLINE/prog/cCameraGameNml.cpp`)
+- `cCycleQuestManagerBase::moveWaitResult` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestManagerBase::routineDemo` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
+- `cCycleQuestManagerBase::routineResult` (`recompilation/src/DD_ONLINE/prog/cCycleQuestManagerBase.cpp`)
+- `cFSMBase::isMessageEnded` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
+- `cFSMBase::stateCallMessage` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
+- `cFSMBase::stateCallMessageFortDef_BattleStart` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
+- `cFSMBase::stateCallMessageFortDef_Common` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
+- `cFSMBase::stateUpdateCallAnnounce` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
+- and 492 more
 
 <!-- data-model:generated end -->
 

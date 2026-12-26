@@ -29,6 +29,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Where the code reads it
 
 - `rCaughtDamageRateRefTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rCaughtDamageRateRefTbl.cpp`)
+- `sObjCollision::getCaughtDamageRate` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCaughtDamageRateRefTbl`, which the export leaves out
 
 ## Related

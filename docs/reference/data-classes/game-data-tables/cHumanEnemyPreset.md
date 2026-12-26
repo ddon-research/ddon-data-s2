@@ -42,7 +42,11 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 - `rHumanEnemyPreset::loadData` (`recompilation/src/DD_ONLINE/prog/rHumanEnemyPreset.cpp`)
 - `sEnemyManager::getHumanEnemyCustomSkill` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- `sEnemyManager::getHumanEnemyEditType` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - `sEnemyManager::getHumanEnemyEquipData` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- `sEnemyManager::isHumanEnemyBeginBattleVoice` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- `sEnemyManager::isHumanEnemyMontageRandom` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- `sEnemyManager::isHumanEnemyOriginalCsArc` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rHumanEnemyPreset`, which the export leaves out
 
 ## Related

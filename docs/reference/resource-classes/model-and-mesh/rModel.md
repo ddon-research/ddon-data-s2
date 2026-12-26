@@ -258,9 +258,11 @@ A struct of 40 bytes (0x28); no base.
 
 - `cBakeModel::buildJointIndexTable` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
 - `cBakeModel::drawIndexedPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModel::setConvertJointTable` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
 - `cBakeModel::setModel` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
 - `cBakeModel::setTransparencySortPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
 - `cBakeModelEx::drawIndexedPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cBakeModelEx::issueBakedSoftModel` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
 - `cBakeModelEx::setTransparencySortPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
 - `cDDMaterialCtrl::cShaderData::isSetCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 - `cDDMaterialCtrl::cShaderDataAnimation::getEndValueFloat` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
@@ -279,9 +281,7 @@ A struct of 40 bytes (0x28); no base.
 - `cDDMaterialCtrl::cShaderDataDead::setCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 - `cDDMaterialCtrl::cShaderDataEmissionEye::isSetCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 - `cDDMaterialCtrl::cShaderDataEmissionEye::setCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataFire::setCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
-- `cDDMaterialCtrl::cShaderDataFireDamage::isSetCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
-- and 80 more
+- and 106 more
 
 <!-- data-model:generated end -->
 

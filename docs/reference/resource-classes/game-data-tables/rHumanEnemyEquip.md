@@ -100,6 +100,7 @@ No data members.
 ### Readers
 
 - `cEquipData::setHumanEnemyEquip` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
+- `sEnemyManager::createResource` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - `sEnemyManager::getHumanEnemyEquipData` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rHumanEnemyEquip`, which the export leaves out
 

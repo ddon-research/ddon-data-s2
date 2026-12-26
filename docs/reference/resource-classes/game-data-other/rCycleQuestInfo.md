@@ -127,6 +127,7 @@ No data members.
 
 ### Readers
 
+- `cQuestResourceManager::getCycleContentsGatherStageNo` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `cQuestResourceManager::getCycleContentsInfo` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `cQuestResourceManager::getCycleContentsName` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `cQuestResourceManager::getCycleContentsOrderPlace` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)

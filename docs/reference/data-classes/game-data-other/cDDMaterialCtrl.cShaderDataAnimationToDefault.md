@@ -9,7 +9,7 @@
 | Size | 72 bytes (0x48), a class |
 | Header | `recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.h` |
 | Held by | `cDDMaterialCtrl::mAnimRetData`, `cDDMaterialCtrl::mAnimRetDataElement` |
-| Reached from | [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
+| Reached from | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
 
 ## Fields
 
@@ -17,7 +17,7 @@ No data members.
 
 ## Values
 
-The reconstruction's own `load` ran over 3 files of the resource classes that hold `cDDMaterialCtrl::cShaderDataAnimationToDefault`; no value of `cDDMaterialCtrl::cShaderDataAnimationToDefault` is recorded from them. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,041 files of the resource classes that hold `cDDMaterialCtrl::cShaderDataAnimationToDefault`; no value of `cDDMaterialCtrl::cShaderDataAnimationToDefault` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
@@ -26,7 +26,7 @@ No function outside the class's own methods names it.
 ## Related
 
 - Base: [`cDDMaterialCtrl::cShaderDataAnimation`](cDDMaterialCtrl.cShaderDataAnimation.md)
-- The resource classes: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+- The resource classes: [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->
 

@@ -94,6 +94,7 @@ No data members.
 
 ### Readers
 
+- `__asm__` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - `aTitle::loadResTitleWeather` (`recompilation/src/DD_ONLINE/prog/aTitle.cpp`)
 - `rTbl2<cWeatherParamEfcInfo>::allocData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
 - `sWeatherManager::setWeatherParamEfcInfo` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)

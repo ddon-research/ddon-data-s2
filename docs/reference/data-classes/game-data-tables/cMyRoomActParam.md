@@ -69,6 +69,9 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpPartnerPawn::checkActionCancel` (`recompilation/src/DD_ONLINE/prog/cpPartnerPawn.cpp`)
+- `cpPartnerPawn::checkMotionCancel` (`recompilation/src/DD_ONLINE/prog/cpPartnerPawn.cpp`)
+- `cpPartnerPawn::selectAction` (`recompilation/src/DD_ONLINE/prog/cpPartnerPawn.cpp`)
 - `rMyRoomActParam::loadData` (`recompilation/src/DD_ONLINE/prog/rMyRoomActParam.cpp`)
 - `rTbl2<cMyRoomActParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rMyRoomActParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMyRoomActParam`, which the export leaves out

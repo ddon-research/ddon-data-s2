@@ -120,6 +120,7 @@ No data members.
 
 - `aTitle::loadResTitleWeather` (`recompilation/src/DD_ONLINE/prog/aTitle.cpp`)
 - `sWeatherManager::loadResStageWeatherSkyStar` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
+- `sWeatherManager::releaseWeatherStageInfo` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - `sWeatherManager::setWeatherStageInfo` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 
 <!-- data-model:generated end -->

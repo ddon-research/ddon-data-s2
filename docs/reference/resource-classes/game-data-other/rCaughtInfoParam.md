@@ -84,9 +84,11 @@ No data members.
 
 ### Readers
 
+- `cpCatchCtrl::isCatch` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
 - `cpCatchCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
 - `rTbl2<cCaughtInfoParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rCaughtInfoParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCaughtInfoParam`, which the export leaves out
+- `uHumanEnemy::registResourceCore` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

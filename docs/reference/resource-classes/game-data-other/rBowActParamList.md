@@ -103,8 +103,11 @@ No data members.
 
 ### Readers
 
+- `cPlActWpnBow::checkUp_Change` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
+- `cPlActWpnBow::moveUp_Change` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
 - `cPlActWpnBow::searchBowActParam` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
 - `cPlActWpnBow::setUpperShotMotion` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
+- `sPlayerManager::createBowActParamList` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
 - `sPlayerManager::getBowActParam` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
 
 <!-- data-model:generated end -->

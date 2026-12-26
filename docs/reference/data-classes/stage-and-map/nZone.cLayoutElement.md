@@ -46,6 +46,7 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 - `cSoundTriggerLayoutInfo::setContentsIndex` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
 - `cSoundTriggerListener::notified` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
 - `cZoneLayout::cDynamicBVHMaster::requestUpdateDBVT` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::cDynamicBVHMaster::update` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `cZoneLayout::cInGameGroupManager::getGroupLayoutElementFromIndex` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `cZoneLayout::cInGameGroupManager::requestUpdateDBVT` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `cZoneLayout::getGlobalLayoutElement` (`recompilation/src/XFramework/cZoneLayout.cpp`)
@@ -54,16 +55,15 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 - `cZoneLayout::getLayoutElement` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `cZoneLayout::getLayoutElementFromUniqueID` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `cZoneLayout::requestUpdateDBVT` (`recompilation/src/XFramework/cZoneLayout.cpp`)
+- `cZoneLayout::setLayoutEnableByGroupIndex` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `cZoneListenerEffectColor::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerEffect.cpp`)
 - `cZoneListenerEffectEFL::getLayoutElement` (`recompilation/src/DD_ONLINE/prog/cZoneListenerEffect.cpp`)
 - `cZoneListenerEffectEFL::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerEffect.cpp`)
+- `cZoneListenerEx::getLayoutElement` (`recompilation/src/XFramework/cZoneListener.cpp`)
+- `cZoneListenerEx::notified` (`recompilation/src/XFramework/cZoneListener.cpp`)
+- `cZoneListenerEx::registerLayoutContents` (`recompilation/src/XFramework/cZoneListener.cpp`)
 - `cZoneListenerLight::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerLight.cpp`)
-- `cZoneMultiListener::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
-- `cZoneMultiStack::createZoneContactInfo` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
-- `cZoneUnitCtrl::callbackNotified` (`recompilation/src/DD_ONLINE/prog/cZoneUnitCtrl.cpp`)
-- `nSoundZone::getContentsFromLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
-- `nSoundZone::getLayoutInfoFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
-- and 21 more
+- and 41 more
 
 ## Related
 

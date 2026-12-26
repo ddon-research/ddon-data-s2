@@ -93,6 +93,7 @@ No data members.
 ### Readers
 
 - `cpJobBase::setJobParam` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
+- `sEnemyManager::createResource` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - `sEnemyManager::getEmAdjustParam` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - `sEnemyManager::getShakeChanceAdjust` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - `sGame::createHumanParam` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
@@ -107,10 +108,12 @@ No data members.
 - `sPlayerManager::loadResource` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAdjustParam`, which the export leaves out
 - `uHuman::callbackDamageAfter` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::callbackDamageAfter_calcEnd` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHuman::getComAdjustParam` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHuman::getJobAdjustParam` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHuman::isCanCsChangeAction` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHuman::setJobParam` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uOfsMotionCamera::cAdjustParam::~cAdjustParam` (`recompilation/src/DD_ONLINE/prog/uOfsMotionCamera.cpp`)
 
 <!-- data-model:generated end -->
 

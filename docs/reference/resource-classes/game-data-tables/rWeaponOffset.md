@@ -100,6 +100,7 @@ No data members.
 ### Readers
 
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeaponOffset`, which the export leaves out
+- `uWeapon::createWeaponModelCore` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)
 
 <!-- data-model:generated end -->
 

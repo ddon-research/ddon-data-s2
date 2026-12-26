@@ -93,6 +93,7 @@ No data members.
 
 ### Readers
 
+- `cQuestResourceManager::getQuestSequence` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `cQuestResourceManager::initGame` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rQuestSequenceList`, which the export leaves out
 

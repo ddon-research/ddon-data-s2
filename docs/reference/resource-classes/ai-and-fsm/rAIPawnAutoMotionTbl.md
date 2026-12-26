@@ -96,11 +96,13 @@ No data members.
 - `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`recompilation/src/XFramework/cAIFSM.cpp`)
 - `cPawnAIAction::isEnableActInterPre` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
 - `cPawnAIAction::load` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
+- `cpPawnThink::updateEnableActInterface` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `sAIPawnTalkMgr::lotAIPawnTalkMotioin` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
 - `sAIPawnTalkMgr::lotAIPawnTalkWaitFrame` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
 - `sAIPawnTalkMgr::lotPawnTalkMotNode` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
 - `sAIPawnTalkMgr::searchAIPawnTalkMotion` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnAutoMotionTbl`, which the export leaves out
+- `updatePawnAIActComCheckFlag` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
 
 <!-- data-model:generated end -->
 

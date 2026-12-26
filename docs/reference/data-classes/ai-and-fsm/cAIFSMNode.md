@@ -54,12 +54,17 @@ The reconstruction's own `load` ran over 1,826 files of the resource classes tha
 
 ## Where the code reads it
 
+- `cAIFSM::Core::checkNodeTransition` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSM::Core::checkTransition` (`recompilation/src/XFramework/cAIFSM.cpp`)
 - `cAIFSM::Core::setStatus` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSM::Core::updateNodeInClusterStack` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSMCluster::copy` (`recompilation/src/XFramework/rAIFSM.cpp`)
 - `cAIFSMCluster::createNodeList` (`recompilation/src/XFramework/rAIFSM.cpp`)
 - `cAIFSMCluster::getNode` (`recompilation/src/XFramework/rAIFSM.cpp`)
 - `cAIFSMCluster::searchNode` (`recompilation/src/XFramework/rAIFSM.cpp`)
 - `cAIFSMCluster::setNode` (`recompilation/src/XFramework/rAIFSM.cpp`)
 - `cAIFSMCluster::~cAIFSMCluster` (`recompilation/src/XFramework/rAIFSM.cpp`)
+- `rAIFSM::getHierarchyDepth` (`recompilation/src/XFramework/rAIFSM.cpp`)
 
 ## Related
 

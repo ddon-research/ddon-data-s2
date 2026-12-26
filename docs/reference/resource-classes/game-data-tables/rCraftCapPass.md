@@ -100,8 +100,10 @@ No data members.
 - `cCraftRecipe::getCapRecipeFromCapLv` (`recompilation/src/DD_ONLINE/prog/cCraftRecipe.cpp`)
 - `cCraftRecipe::getCapRecipeFromLimit` (`recompilation/src/DD_ONLINE/prog/cCraftRecipe.cpp`)
 - `sCraftManager::getCapPassNum` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- `sCraftManager::getCapRecipeToPawnId` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - `sCraftManager::getCraftCapDataFromCapLv` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - `sCraftManager::getCraftCapDataFromStartLv` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
+- `sCraftManager::loadCraftResource` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftCapPass`, which the export leaves out
 
 <!-- data-model:generated end -->

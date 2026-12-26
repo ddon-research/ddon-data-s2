@@ -95,8 +95,12 @@ No data members.
 - `cpAltitudeFallCtrl::setCharParamEnemy` (`recompilation/src/DD_ONLINE/prog/cpAltitudeFallCtrl.cpp`)
 - `cpEmParamCtrl::update` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
 - `cpFlightCtrl::setCharParamEnemyFly` (`recompilation/src/DD_ONLINE/prog/cpFlightCtrl.cpp`)
+- `cpHpDamageCtrl::calcFinalAttack` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `cpJob02::checkReplaceInfo` (`recompilation/src/DD_ONLINE/prog/cpJob02.cpp`)
 - `uEnemy::callbackAttackBefore` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::callbackChanceDown` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uEnemy::getCharaParamEnemyObj` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
+- `uEnemy::getEnemyGuiDispRate` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uEnemy::setEmParamFromResToContext` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 <!-- data-model:generated end -->

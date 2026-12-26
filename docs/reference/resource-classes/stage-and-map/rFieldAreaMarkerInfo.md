@@ -118,6 +118,8 @@ No data members.
 
 ### Readers
 
+- `cQuestMarkerManager::cMarkerData::setupMarkerAtEnemyEncountArea` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
+- `cQuestMarkerManager::cMarkerData::setupMarkerAtLayoutNpc` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
 - `sMarker::getFieldAreaMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 
 <!-- data-model:generated end -->

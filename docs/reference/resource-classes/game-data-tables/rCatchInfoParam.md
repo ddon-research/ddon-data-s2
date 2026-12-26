@@ -104,8 +104,13 @@ No data members.
 
 ### Readers
 
+- `cpCatchCtrl::getActNoRelease` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
+- `cpCatchCtrl::getCatchLoopTimer` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
+- `cpCatchCtrl::setCancel` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
+- `cpCatchCtrl::setLeverGachaPoint` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
 - `cpCatchCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCatchInfoParam`, which the export leaves out
+- `uHumanEnemy::registResourceCore` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

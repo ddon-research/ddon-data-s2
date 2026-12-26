@@ -54,6 +54,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 - `rWeaponOffset::loadData` (`recompilation/src/DD_ONLINE/prog/rWeaponOffset.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeaponOffset`, which the export leaves out
+- `uWeapon::createWeaponModelCore` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)
 
 ## Related
 

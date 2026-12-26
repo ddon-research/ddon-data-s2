@@ -37,6 +37,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Where the code reads it
 
 - `cEvaluationName::cEvaluation::getCategoryData` (`recompilation/src/DD_ONLINE/prog/cEvaluation.cpp`)
+- `cEvaluationName::cEvaluation::getCategoryMax` (`recompilation/src/DD_ONLINE/prog/cEvaluation.cpp`)
 - `rEvaluationTable::loadData` (`recompilation/src/DD_ONLINE/prog/rEvaluationTable.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEvaluationTable`, which the export leaves out
 

@@ -97,6 +97,8 @@ No data members.
 
 ### Readers
 
+- `cJumpParamCtrl::initialize` (`recompilation/src/DD_ONLINE/prog/cJumpParamCtrl.cpp`)
+- `cJumpParamCtrl::initializeMoveRad` (`recompilation/src/DD_ONLINE/prog/cJumpParamCtrl.cpp`)
 - `cpJobBase::setJumpParam` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
 - `rTbl2<cJumpParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rJumpParamTbl.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rJumpParamTbl`, which the export leaves out

@@ -32,6 +32,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpCharacterEdit::findVoicePalette` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `rCharacterEditVoicePalette::loadCore` (`recompilation/src/DD_ONLINE/prog/rCharacterEditVoicePalette.cpp`)
 - `rCharacterEditVoicePalette::loadData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditVoicePalette.cpp`)
 - `rTbl2<cCharacterEditVoicePalette>::allocData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditVoicePalette.cpp`)

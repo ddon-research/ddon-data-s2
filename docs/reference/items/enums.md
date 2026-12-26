@@ -22,24 +22,24 @@ Generated from the client's files; do not edit by hand.
 
 ### `rItemList::USE_CATEGORY`
 
-10 enumerators, 1 named by a rendered body; header `rItemList.h`.
+10 enumerators, 6 named by a rendered body; header `rItemList.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `USE_CATEGORY_DUMMY` | 0 | 0 |  |
+| `USE_CATEGORY_DUMMY` | 0 | 1 | `rItemList::rItemParam::getUseType` |
 | `USE_CATEGORY_NONE` | 1 | 0 |  |
-| `USE_CATEGORY_THROW` | 2 | 1 | `nGUIItem::cItem::isThrowItem` |
-| `USE_CATEGORY_MINE` | 3 | 0 |  |
-| `USE_CATEGORY_LUMBER` | 4 | 0 |  |
-| `USE_CATEGORY_KEY` | 5 | 0 |  |
+| `USE_CATEGORY_THROW` | 2 | 2 | `nGUIItem::cItem::isThrowItem`, `uGUICraft::checkUseItemCategory` |
+| `USE_CATEGORY_MINE` | 3 | 1 | `uGUICraft::checkUseItemCategory` |
+| `USE_CATEGORY_LUMBER` | 4 | 1 | `uGUICraft::checkUseItemCategory` |
+| `USE_CATEGORY_KEY` | 5 | 1 | `uGUICraft::checkUseItemCategory` |
 | `USE_CATEGORY_JOBITEM` | 6 | 0 |  |
 | `USE_CATEGORY_UNUSE` | 7 | 0 |  |
-| `USE_CATEGORY_DOOR_KEY` | 8 | 0 |  |
+| `USE_CATEGORY_DOOR_KEY` | 8 | 1 | `uGUICraft::checkUseItemCategory` |
 | `USE_CATEGORY_NUM` | 9 | 0 |  |
 
 ### `rItemList::MATERIAL_CATEGORY`
 
-33 enumerators, 1 named by a rendered body; header `rItemList.h`.
+33 enumerators, 5 named by a rendered body; header `rItemList.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -68,11 +68,11 @@ Generated from the client's files; do not edit by hand.
 | `MATERIAL_CATEGORY_ALCHE` | 21 | 0 |  |
 | `MATERIAL_CATEGORY_MEAT` | 22 | 0 |  |
 | `MATERIAL_CATEGORY_OTHER` | 23 | 0 |  |
-| `MATERIAL_CATEGORY_ELEMENT_WEP` | 24 | 0 |  |
-| `MATERIAL_CATEGORY_ELEMENT_ARMOR` | 25 | 0 |  |
-| `MATERIAL_CATEGORY_SPECIAL_WEP` | 26 | 0 |  |
-| `MATERIAL_CATEGORY_SPECIAL_ARMOR` | 27 | 0 |  |
-| `MATERIAL_CATEGORY_COLOR` | 28 | 1 | `sCraftManager::createColorItemList` |
+| `MATERIAL_CATEGORY_ELEMENT_WEP` | 24 | 3 | `cGUIUtility::getCrestIconFrame`, `sCraftManager::reqBaggageMaterialInfo`, `uGUIPopDetail01::createPartsCrest` |
+| `MATERIAL_CATEGORY_ELEMENT_ARMOR` | 25 | 3 | `cGUIUtility::getCrestIconFrame`, `sCraftManager::reqBaggageMaterialInfo`, `uGUIPopDetail01::createPartsCrest` |
+| `MATERIAL_CATEGORY_SPECIAL_WEP` | 26 | 1 | `sCraftManager::reqBaggageMaterialInfo` |
+| `MATERIAL_CATEGORY_SPECIAL_ARMOR` | 27 | 1 | `sCraftManager::reqBaggageMaterialInfo` |
+| `MATERIAL_CATEGORY_COLOR` | 28 | 2 | `sCraftManager::createColorItemList`, `sCraftManager::reqBaggageMaterialInfo` |
 | `MATERIAL_CATEGORY_APPRAISAL` | 29 | 0 |  |
 | `MATERIAL_CATEGORY_SPECIALTY_GOODS` | 30 | 0 |  |
 | `MATERIAL_CATEGORY_NUM` | 31 | 0 |  |
@@ -159,19 +159,19 @@ Generated from the client's files; do not edit by hand.
 
 ### `rItemList::ITEM_CATEGORY`
 
-9 enumerators, 4 named by a rendered body; header `rItemList.h`.
+9 enumerators, 9 named by a rendered body; header `rItemList.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CATEGORY_NONE` | 0 | 1 | `nGUIItem::cItem::getCategory` |
-| `CATEGORY_USE_ITEM` | 1 | 1 | `cCraftRecipe::convIndexToCategory` |
-| `CATEGORY_MATERIAL_ITEM` | 2 | 0 |  |
-| `CATEGORY_ARMS` | 3 | 1 | `uUIMockUp::changeEquip` |
-| `CATEGORY_KEY_ITEM` | 4 | 0 |  |
-| `CATEGORY_JOB_ITEM` | 5 | 1 | `uGUIPresetEquip::isEnableItem` |
-| `CATEGORY_FURNITURE` | 6 | 0 |  |
-| `CATEGORY_CRAFT_RECIPE` | 7 | 0 |  |
-| `CATEGORY_NUM` | 8 | 0 |  |
+| `CATEGORY_NONE` | 0 | 2 | `cItemParam::getItemCategory`, `nGUIItem::cItem::getCategory` |
+| `CATEGORY_USE_ITEM` | 1 | 7 | `cCraftRecipe::convIndexToCategory`, `cCraftRecipe::getCreateRecipeList`, `rItemList::rItemParam::getUseType` |
+| `CATEGORY_MATERIAL_ITEM` | 2 | 6 | `cCraftRecipe::getCreateRecipeList`, `cGUIUtility::getCrestIconFrame`, `sItemManager::cItemBag::getStorageCategotyToItemCategory` |
+| `CATEGORY_ARMS` | 3 | 14 | `cGUIUtility::makeItemName`, `cGUIUtility::makeItemNameWithGrade`, `cGUIUtility::setupGradeIcon` |
+| `CATEGORY_KEY_ITEM` | 4 | 2 | `sItemManager::cItemBag::getStorageCategotyToItemCategory`, `sItemManager::getItemNetStorageType` |
+| `CATEGORY_JOB_ITEM` | 5 | 7 | `cCraftRecipe::getCreateRecipeList`, `cpJob09::makeOcdAttackInfoShl`, `sItemManager::cItemBag::getStorageCategotyToItemCategory` |
+| `CATEGORY_FURNITURE` | 6 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CATEGORY_CRAFT_RECIPE` | 7 | 2 | `sCraftManager::isDesignateListToCategory`, `sCraftManager::noticeRecipeUpData` |
+| `CATEGORY_NUM` | 8 | 4 | `sItemManager::cItemBag::getStorageCategotyToItemCategory`, `uGUIGameMenu::uGUIGameMenu`, `uGUIGameMenu::updateMoveContents` |
 
 ### `rItemList::SEX_TYPE`
 
@@ -181,81 +181,81 @@ Generated from the client's files; do not edit by hand.
 | --- | --- | --- | --- |
 | `SEX_TYPE_NONE` | 0 | 0 |  |
 | `SEX_TYPE_BOTH` | 1 | 1 | `uGUIPresetEquip::isEnableItem` |
-| `SEX_TYPE_MAN` | 2 | 1 | `uGUIPresetEquip::isEnableItem` |
-| `SEX_TYPE_WOMAN` | 3 | 1 | `uGUIPresetEquip::isEnableItem` |
+| `SEX_TYPE_MAN` | 2 | 2 | `uGUIPopDetail01::createPartsJob`, `uGUIPresetEquip::isEnableItem` |
+| `SEX_TYPE_WOMAN` | 3 | 2 | `uGUIPopDetail01::createPartsJob`, `uGUIPresetEquip::isEnableItem` |
 | `SEX_TYPE_NUM` | 4 | 0 |  |
 
 ### `rItemList::rParam::PARAM_KIND`
 
-61 enumerators, 1 named by a rendered body; header `rItemList.h`.
+61 enumerators, 51 named by a rendered body; header `rItemList.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `KIND_NONE` | 0 | 0 |  |
-| `HP_RECOVER` | 1 | 0 |  |
-| `ST_RECOVER` | 2 | 0 |  |
-| `POISON_CLEAR` | 3 | 0 |  |
-| `SlOW_CLEAR` | 4 | 0 |  |
-| `SLEEP_CLEAR` | 5 | 0 |  |
-| `STAN_CLEAR` | 6 | 0 |  |
-| `WATER_CLEAR` | 7 | 0 |  |
-| `OIL_CLEAR` | 8 | 0 |  |
-| `SEAL_CLEAR` | 9 | 0 |  |
-| `SOFTBODY_CLEAR` | 10 | 0 |  |
-| `STONE_CLEAR` | 11 | 0 |  |
-| `GOLD_CLEAR` | 12 | 0 |  |
-| `SPREAD_CLEAR` | 13 | 0 |  |
-| `FREEZE_CLEAR` | 14 | 0 |  |
-| `FALLFIRE_CLEAR` | 15 | 0 |  |
-| `FALLICE_CLEAR` | 16 | 0 |  |
-| `FALLTHUNDER_CLEAR` | 17 | 0 |  |
-| `FALLSAINT_CLEAR` | 18 | 0 |  |
-| `FALLBLIND_CLEAR` | 19 | 0 |  |
-| `FALLATTACK_CLEAR` | 20 | 0 |  |
-| `FALLDEF_CLEAR` | 21 | 0 |  |
-| `FALLMAGIC_CLEAR` | 22 | 0 |  |
-| `FALLMAGICDEF_CLEAR` | 23 | 0 |  |
-| `ATTACK_UP` | 24 | 0 |  |
-| `DEFENCE_UP` | 25 | 0 |  |
-| `MAGICATTACK_UP` | 26 | 0 |  |
-| `MAGICDEFENSE_UP` | 27 | 0 |  |
-| `POWERREV_UP` | 28 | 0 |  |
-| `DURABILITY_UP` | 29 | 0 |  |
-| `SPIRIT_UP` | 30 | 0 |  |
-| `HP_UP` | 31 | 0 |  |
-| `ENDURANCE_UP` | 32 | 0 |  |
-| `BLIND_CLEAR` | 33 | 0 |  |
+| `HP_RECOVER` | 1 | 1 | `uGUICraft::checkUseItemCategory` |
+| `ST_RECOVER` | 2 | 1 | `uGUICraft::checkUseItemCategory` |
+| `POISON_CLEAR` | 3 | 1 | `uGUICraft::checkUseItemCategory` |
+| `SlOW_CLEAR` | 4 | 1 | `uGUICraft::checkUseItemCategory` |
+| `SLEEP_CLEAR` | 5 | 1 | `uGUICraft::checkUseItemCategory` |
+| `STAN_CLEAR` | 6 | 1 | `uGUICraft::checkUseItemCategory` |
+| `WATER_CLEAR` | 7 | 1 | `uGUICraft::checkUseItemCategory` |
+| `OIL_CLEAR` | 8 | 1 | `uGUICraft::checkUseItemCategory` |
+| `SEAL_CLEAR` | 9 | 1 | `uGUICraft::checkUseItemCategory` |
+| `SOFTBODY_CLEAR` | 10 | 1 | `uGUICraft::checkUseItemCategory` |
+| `STONE_CLEAR` | 11 | 1 | `uGUICraft::checkUseItemCategory` |
+| `GOLD_CLEAR` | 12 | 1 | `uGUICraft::checkUseItemCategory` |
+| `SPREAD_CLEAR` | 13 | 1 | `uGUICraft::checkUseItemCategory` |
+| `FREEZE_CLEAR` | 14 | 1 | `uGUICraft::checkUseItemCategory` |
+| `FALLFIRE_CLEAR` | 15 | 1 | `uGUICraft::checkUseItemCategory` |
+| `FALLICE_CLEAR` | 16 | 1 | `uGUICraft::checkUseItemCategory` |
+| `FALLTHUNDER_CLEAR` | 17 | 1 | `uGUICraft::checkUseItemCategory` |
+| `FALLSAINT_CLEAR` | 18 | 1 | `uGUICraft::checkUseItemCategory` |
+| `FALLBLIND_CLEAR` | 19 | 1 | `uGUICraft::checkUseItemCategory` |
+| `FALLATTACK_CLEAR` | 20 | 1 | `uGUICraft::checkUseItemCategory` |
+| `FALLDEF_CLEAR` | 21 | 1 | `uGUICraft::checkUseItemCategory` |
+| `FALLMAGIC_CLEAR` | 22 | 1 | `uGUICraft::checkUseItemCategory` |
+| `FALLMAGICDEF_CLEAR` | 23 | 1 | `uGUICraft::checkUseItemCategory` |
+| `ATTACK_UP` | 24 | 1 | `uGUICraft::checkUseItemCategory` |
+| `DEFENCE_UP` | 25 | 1 | `uGUICraft::checkUseItemCategory` |
+| `MAGICATTACK_UP` | 26 | 1 | `uGUICraft::checkUseItemCategory` |
+| `MAGICDEFENSE_UP` | 27 | 1 | `uGUICraft::checkUseItemCategory` |
+| `POWERREV_UP` | 28 | 1 | `uGUICraft::checkUseItemCategory` |
+| `DURABILITY_UP` | 29 | 1 | `uGUICraft::checkUseItemCategory` |
+| `SPIRIT_UP` | 30 | 1 | `uGUICraft::checkUseItemCategory` |
+| `HP_UP` | 31 | 1 | `uGUICraft::checkUseItemCategory` |
+| `ENDURANCE_UP` | 32 | 1 | `uGUICraft::checkUseItemCategory` |
+| `BLIND_CLEAR` | 33 | 1 | `uGUICraft::checkUseItemCategory` |
 | `REVIVAL_ONE` | 34 | 0 |  |
 | `REVIVAL_THREE` | 35 | 0 |  |
-| `LANTERN_ON` | 36 | 0 |  |
-| `GOLD_CHANGE` | 110 | 0 |  |
+| `LANTERN_ON` | 36 | 2 | `sGUIExt::useItemReflection`, `uGUICraft::checkUseItemCategory` |
+| `GOLD_CHANGE` | 110 | 1 | `sGUIExt::useItemReflection` |
 | `RIM_CHANGE` | 111 | 0 |  |
 | `DOGMA_CHANGE` | 112 | 0 |  |
-| `MEDAL_POISON` | 113 | 0 |  |
-| `MEDAL_SLEEP` | 114 | 0 |  |
-| `MEDAL_STAN` | 115 | 0 |  |
-| `MEDAL_FALLFIRE` | 116 | 0 |  |
-| `MEDAL_FALLICE` | 117 | 0 |  |
-| `MEDAL_FALLTHUNDER` | 118 | 0 |  |
-| `MEDAL_FALLSAINT` | 119 | 0 |  |
-| `MEDAL_FALLBLIND` | 120 | 0 |  |
-| `MEDAL_SEAL` | 121 | 0 |  |
-| `MEDAL_STONE` | 122 | 0 |  |
-| `MEDAL_GOLD` | 123 | 0 |  |
+| `MEDAL_POISON` | 113 | 1 | `cpJob09::makeOcdAttackInfoShl` |
+| `MEDAL_SLEEP` | 114 | 1 | `cpJob09::makeOcdAttackInfoShl` |
+| `MEDAL_STAN` | 115 | 1 | `cpJob09::makeOcdAttackInfoShl` |
+| `MEDAL_FALLFIRE` | 116 | 1 | `cpJob09::makeOcdAttackInfoShl` |
+| `MEDAL_FALLICE` | 117 | 1 | `cpJob09::makeOcdAttackInfoShl` |
+| `MEDAL_FALLTHUNDER` | 118 | 1 | `cpJob09::makeOcdAttackInfoShl` |
+| `MEDAL_FALLSAINT` | 119 | 1 | `cpJob09::makeOcdAttackInfoShl` |
+| `MEDAL_FALLBLIND` | 120 | 1 | `cpJob09::makeOcdAttackInfoShl` |
+| `MEDAL_SEAL` | 121 | 1 | `cpJob09::makeOcdAttackInfoShl` |
+| `MEDAL_STONE` | 122 | 1 | `cpJob09::makeOcdAttackInfoShl` |
+| `MEDAL_GOLD` | 123 | 1 | `cpJob09::makeOcdAttackInfoShl` |
 | `CURRENCY` | 124 | 1 | `sItemManager::getWalletItemToPoint` |
-| `THUNDER_CLEAR` | 125 | 0 |  |
-| `EROSION_CLEAR` | 126 | 0 |  |
-| `EROSION_GUARD_UP` | 127 | 0 |  |
+| `THUNDER_CLEAR` | 125 | 1 | `uGUICraft::checkUseItemCategory` |
+| `EROSION_CLEAR` | 126 | 1 | `uGUICraft::checkUseItemCategory` |
+| `EROSION_GUARD_UP` | 127 | 1 | `uGUICraft::checkUseItemCategory` |
 | `JOB_POINT` | 128 | 0 |  |
 | `AREA_POINT` | 129 | 0 |  |
 | `SKILL_LEARN` | 130 | 0 |  |
 | `ABILITY_LEARN` | 131 | 0 |  |
 | `PAWN_USE` | 132 | 0 |  |
-| `KIND_NUM` | 133 | 0 |  |
+| `KIND_NUM` | 133 | 2 | `uDDOModel::callDamageAfterFuncs`, `uDDOModel::callDamageFuncs` |
 
 ### `rItemList::rParam::ELEMENT_PARAM_KIND`
 
-90 enumerators, 0 named by a rendered body; header `rItemList.h`.
+90 enumerators, 1 named by a rendered body; header `rItemList.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -348,7 +348,7 @@ Generated from the client's files; do not edit by hand.
 | `LOW_LV_EXP_UP` | 86 | 0 |  |
 | `ABILITY` | 87 | 0 |  |
 | `VsEm15_UP_ELEMENT` | 88 | 0 |  |
-| `ELEMENT_PARAM_KIND_NUM` | 89 | 0 |  |
+| `ELEMENT_PARAM_KIND_NUM` | 89 | 1 | `cGUIUtility::getCrestElementParamMsg` |
 
 ### `rItemList::rVsEnemyParam::EM_PHYLOGENY_KIND`
 
@@ -377,16 +377,16 @@ Generated from the client's files; do not edit by hand.
 
 ### `rItemList::rItemParam::EQUIP_SUB_CATEGORY`
 
-8 enumerators, 1 named by a rendered body; header `rItemList.h`.
+8 enumerators, 5 named by a rendered body; header `rItemList.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EQUIP_SUB_CATEGORY_NONE` | 0 | 1 | `rItemList::rItemParam::getEquipSubCategory` |
+| `EQUIP_SUB_CATEGORY_NONE` | 0 | 2 | `cEquipData::getJewelryKindNum`, `rItemList::rItemParam::getEquipSubCategory` |
 | `EQUIP_SUB_CATEGORY_TOP` | 1 | 0 |  |
-| `EQUIP_SUB_CATEGORY_JEWELRY_COMMON` | 1 | 0 |  |
-| `EQUIP_SUB_CATEGORY_JEWELRY_RING` | 2 | 0 |  |
-| `EQUIP_SUB_CATEGORY_JEWELRY_BRACELET` | 3 | 0 |  |
-| `EQUIP_SUB_CATEGORY_JEWELRY_PIERCE` | 4 | 0 |  |
+| `EQUIP_SUB_CATEGORY_JEWELRY_COMMON` | 1 | 2 | `cEquipData::getJewelryKindNum`, `sItemManager::getJewelryEquipLimit` |
+| `EQUIP_SUB_CATEGORY_JEWELRY_RING` | 2 | 3 | `cEquipData::getJewelryKindNum`, `cGUIUtility::GetItemEquipCategoryName`, `sItemManager::getJewelryEquipLimit` |
+| `EQUIP_SUB_CATEGORY_JEWELRY_BRACELET` | 3 | 3 | `cEquipData::getJewelryKindNum`, `cGUIUtility::GetItemEquipCategoryName`, `sItemManager::getJewelryEquipLimit` |
+| `EQUIP_SUB_CATEGORY_JEWELRY_PIERCE` | 4 | 3 | `cEquipData::getJewelryKindNum`, `cGUIUtility::GetItemEquipCategoryName`, `sItemManager::getJewelryEquipLimit` |
 | `EQUIP_SUB_CATEGORY_MAX` | 5 | 0 |  |
 | `EQUIP_SUB_CATEGORY_NUM` | 4 | 0 |  |
 
@@ -426,17 +426,17 @@ Generated from the client's files; do not edit by hand.
 
 ### `rItemList::rItemParam::ELEMENT_TYPE`
 
-7 enumerators, 4 named by a rendered body; header `rItemList.h`.
+7 enumerators, 6 named by a rendered body; header `rItemList.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `ELEMENT_TYPE_NONE` | 0 | 0 |  |
-| `ELEMENT_TYPE_FIRE` | 1 | 5 | `cShlParamElemntCover::createPropertyEffect`, `cShlParamElemntCover::createPropertySE`, `cpJob05::getEnchantType` |
-| `ELEMENT_TYPE_ICE` | 2 | 5 | `cShlParamElemntCover::createPropertyEffect`, `cShlParamElemntCover::createPropertySE`, `cpJob05::getEnchantType` |
-| `ELEMENT_TYPE_THUNDER` | 3 | 5 | `cShlParamElemntCover::createPropertyEffect`, `cShlParamElemntCover::createPropertySE`, `cpJob05::getEnchantType` |
+| `ELEMENT_TYPE_NONE` | 0 | 4 | `cOcdEnchant::setupEnchantBakeWep`, `cpHpDamageCtrl::calcFinalAttack`, `cpOcdCtrl::calcOcdDamage` |
+| `ELEMENT_TYPE_FIRE` | 1 | 11 | `cJob09Custom05Finish::createShl`, `cShlParamElemntCover::createPropertyEffect`, `cShlParamElemntCover::createPropertySE` |
+| `ELEMENT_TYPE_ICE` | 2 | 16 | `cJob09Custom05Finish::createShl`, `cOcdWet::callbackDamage`, `cShlParamElemntCover::createPropertyEffect` |
+| `ELEMENT_TYPE_THUNDER` | 3 | 16 | `cJob09Custom05Finish::createShl`, `cOcdWet::callbackDamage`, `cShlParamElemntCover::createPropertyEffect` |
 | `ELEMENT_TYPE_SAINT` | 4 | 0 |  |
-| `ELEMENT_TYPE_DARK` | 5 | 5 | `cShlParamElemntCover::createPropertyEffect`, `cShlParamElemntCover::createPropertySE`, `cpJob05::getEnchantType` |
-| `ELEMENT_TYPE_NUM` | 6 | 0 |  |
+| `ELEMENT_TYPE_DARK` | 5 | 15 | `cJob09Custom05Finish::createShl`, `cPawnActInterActEnchant::isEnableActInterPre`, `cShlParamElemntCover::createPropertyEffect` |
+| `ELEMENT_TYPE_NUM` | 6 | 1 | `cpOcdCtrl::calcOcdDamage` |
 
 ### `sItemManager::SortType`
 
@@ -451,21 +451,21 @@ Generated from the client's files; do not edit by hand.
 
 ### `sItemManager::STORAGE_FILLTER_TYPE`
 
-11 enumerators, 2 named by a rendered body; header `sItemManager.h`.
+11 enumerators, 5 named by a rendered body; header `sItemManager.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `STORAGE_FILLTER_TYPE_ALL` | 0 | 1 | `uGUICraft::setupUpGradeResult` |
-| `STORAGE_FILLTER_TYPE_CRAFT` | 1 | 0 |  |
-| `STORAGE_FILLTER_TYPE_DELIVER` | 2 | 1 | `cQuestTask::cQuestProcess::checkHaveItemAllBag` |
+| `STORAGE_FILLTER_TYPE_CRAFT` | 1 | 4 | `sCraftManager::cCraftPawnCtrl::getColorEfcName`, `sCraftManager::cCraftPawnCtrl::getElementItemId`, `sCraftManager::cCraftPawnCtrl::getToppingItemName` |
+| `STORAGE_FILLTER_TYPE_DELIVER` | 2 | 2 | `cQuestTask::cQuestProcess::checkHaveItemAllBag`, `nQuest::cGUIDeliveryData::isPreWaitDeliver` |
 | `STORAGE_FILLTER_TYPE_SHOP` | 3 | 0 |  |
 | `SOTRAGE_FILLTER_TYPE_EQUIP` | 4 | 0 |  |
 | `STORAGE_FILLTER_TYPE_POST` | 5 | 0 |  |
 | `STORAGE_FILLTER_TYPE_BAGGAGE_FREE` | 6 | 0 |  |
 | `STORAGE_FILLTER_TYPE_BAGGAGE` | 7 | 0 |  |
 | `STORAGE_FILLTER_TYPE_ITEM_LIST` | 8 | 0 |  |
-| `STORAGE_FILLTER_TYPE_LOGIN_LIST` | 9 | 0 |  |
-| `STORAGE_FILLTER_TYPE_NUM` | 10 | 0 |  |
+| `STORAGE_FILLTER_TYPE_LOGIN_LIST` | 9 | 1 | `cMenuGetItemListToServer::initGetItemListToServer` |
+| `STORAGE_FILLTER_TYPE_NUM` | 10 | 2 | `sItemManager::getFillterStorageList`, `sItemManager::sItemManager` |
 
 ### `sItemManager::LIMIT_TYPE`
 
@@ -474,7 +474,7 @@ Generated from the client's files; do not edit by hand.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `LIMIT_TYPE_NONE` | 0 | 0 |  |
-| `LIMIT_TYPE_OUT` | 1 | 1 | `sItemManager::isInGameLimitBagType` |
+| `LIMIT_TYPE_OUT` | 1 | 3 | `sCraftManager::cCraftPawnCtrl::getElementItemId`, `sCraftManager::getProcessItemToSlotParam`, `sItemManager::isInGameLimitBagType` |
 | `LIMIT_TYPE_IN` | 2 | 1 | `sItemManager::isInGameLimitBagType` |
 
 ### `sItemManager::GET_LIST_RESULT`
@@ -546,12 +546,12 @@ Generated from the client's files; do not edit by hand.
 
 ### `sItemManager::cShop::ShopType`
 
-8 enumerators, 0 named by a rendered body; header `sItemManager.h`.
+8 enumerators, 1 named by a rendered body; header `sItemManager.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `SHOP_TYPE_ITEM` | 0 | 0 |  |
-| `SHOP_TYPE_ARMS` | 1 | 0 |  |
+| `SHOP_TYPE_ARMS` | 1 | 2 | `uGUIShop::endSellCallBack`, `uGUIShop::evCtrlStartMockUp` |
 | `SHOP_TYPE_MATERIAL` | 2 | 0 |  |
 | `SHOP_TYPE_GENERAL` | 3 | 0 |  |
 | `SHOP_TYPE_DOGMA01` | 4 | 0 |  |
@@ -584,24 +584,24 @@ Generated from the client's files; do not edit by hand.
 | --- | --- | --- | --- |
 | `SORT_DIR_NONE` | 0 | 0 |  |
 | `SORT_DIR_DEC` | 1 | 0 |  |
-| `SORT_DIR_INC` | 2 | 4 | `uGUIItemBase01::evSortBest`, `uGUIItemBase01::evSortMaterialPri`, `uGUIItemBase01::evSortSellName` |
+| `SORT_DIR_INC` | 2 | 13 | `sItemManager::cSortParam::sortByArmsItemCategory`, `sItemManager::cSortParam::sortByCustomSort`, `sItemManager::cSortParam::sortByGrade` |
 | `SORT_DIR_NUM` | 3 | 0 |  |
 
 ### `sItemManager::cItemBag::ITEM_CATEGORY`
 
-9 enumerators, 7 named by a rendered body; header `sItemManager.h`.
+9 enumerators, 9 named by a rendered body; header `sItemManager.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `ITEM_CATEGORY_NONE` | 0 | 0 |  |
-| `ITEM_CATEGORY_USE_ITEM` | 1 | 1 | `sItemManager::createItemSlot` |
-| `ITEM_CATEGORY_MATERIAL_ITEM` | 2 | 3 | `sItemManager::createItemSlot`, `uGUIBazaarItem::getTab2Category`, `uGUIBazaarItem::loadItem` |
-| `ITEM_CATEGORY_ARMS_ITEM` | 3 | 2 | `sItemManager::createItemSlot`, `uGUIPopItemSelect::getStorageEmptyNum` |
-| `ITEM_CATEGORY_KEY_ITEM` | 4 | 1 | `sItemManager::createItemSlot` |
-| `ITEM_CATEGORY_JOB_ITEM` | 5 | 1 | `sItemManager::createItemSlot` |
-| `ITEM_CATEGORY_EQUIP_ITEM` | 8 | 1 | `sItemManager::createItemSlot` |
-| `ITEM_CATEGORY_ALL_ITEM` | 9 | 9 | `sItemManager::createItemSlot`, `uGUIBazaarItem::getTab2Category`, `uGUIBazaarItem::loadItem` |
-| `ITEM_CATEGORY_NONE_ITEM` | -1 | 0 |  |
+| `ITEM_CATEGORY_NONE` | 0 | 4 | `nGUIItem::getCategoryStartIndex`, `sItemManager::cItemBag::convServerSlotType`, `sItemManager::cItemBag::getStorageCategotyToItemCategory` |
+| `ITEM_CATEGORY_USE_ITEM` | 1 | 7 | `sItemManager::cItemBag::convServerSlotType`, `sItemManager::cItemBag::getEmptySlotNum`, `sItemManager::cItemBag::getStorageCategotyToItemCategory` |
+| `ITEM_CATEGORY_MATERIAL_ITEM` | 2 | 9 | `sItemManager::cItemBag::convServerSlotType`, `sItemManager::cItemBag::getEmptySlotNum`, `sItemManager::cItemBag::getStorageCategotyToItemCategory` |
+| `ITEM_CATEGORY_ARMS_ITEM` | 3 | 8 | `sItemManager::cItemBag::convServerSlotType`, `sItemManager::cItemBag::getEmptySlotNum`, `sItemManager::cItemBag::getStorageCategotyToItemCategory` |
+| `ITEM_CATEGORY_KEY_ITEM` | 4 | 8 | `sItemManager::cItemBag::convServerSlotType`, `sItemManager::cItemBag::getEmptySlotNum`, `sItemManager::cItemBag::getStorageCategotyToItemCategory` |
+| `ITEM_CATEGORY_JOB_ITEM` | 5 | 7 | `sItemManager::cItemBag::convServerSlotType`, `sItemManager::cItemBag::getEmptySlotNum`, `sItemManager::cItemBag::getStorageCategotyToItemCategory` |
+| `ITEM_CATEGORY_EQUIP_ITEM` | 8 | 2 | `sItemManager::cItemBag::getStorageCategotyToItemCategory`, `sItemManager::createItemSlot` |
+| `ITEM_CATEGORY_ALL_ITEM` | 9 | 16 | `nGUIItem::cItemList::loadList`, `sItemManager::cItemBag::convServerSlotType`, `sItemManager::cItemBag::getEmptySlotNum` |
+| `ITEM_CATEGORY_NONE_ITEM` | -1 | 1 | `sItemManager::cItemBag::getEmptySlotNumWhenItemAdd` |
 
 ### `sItemManager::cItemBag::UPGRADE_RESULT`
 
@@ -620,28 +620,28 @@ Generated from the client's files; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `RESULT_NONE` | 0 | 13 | `cEditChargeInfoUpdator::cEditChargeInfoUpdator`, `cEditChargeInfoUpdator::init`, `cEditChargeInfoUpdator::isEnd` |
+| `RESULT_NONE` | 0 | 17 | `cEditChargeInfoUpdator::cEditChargeInfoUpdator`, `cEditChargeInfoUpdator::init`, `cEditChargeInfoUpdator::isEnd` |
 | `RESULT_MOVE` | 1 | 0 |  |
-| `RESULT_EXIT` | 2 | 49 | `aStage::isEndCreditGUI`, `cCycleQuestManagerBase::drawResult`, `cMenuCancelClanScoutEntry::moveCancelClanScoutEntry` |
+| `RESULT_EXIT` | 2 | 101 | `aLogo::move`, `aStage::isEndCreditGUI`, `cCycleQuestManagerBase::drawResult` |
 
 ### `sCraftManager::RESULT`
 
-4 enumerators, 2 named by a rendered body; header `sCraftManager.h`.
+4 enumerators, 3 named by a rendered body; header `sCraftManager.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `RESULT_WAIT` | 0 | 2 | `cSystemCheck::cSystemCheck`, `cSystemCheck::init` |
-| `RESULT_SUCCESS` | 1 | 0 |  |
+| `RESULT_WAIT` | 0 | 3 | `cSystemCheck::cSystemCheck`, `cSystemCheck::init`, `sCraftManager::sCraftManager` |
+| `RESULT_SUCCESS` | 1 | 1 | `aInit::move` |
 | `RESULT_SERVER_ERROR` | 2 | 1 | `uGUIServerSelectBase::updateWaitServer` |
 | `RESULT_REQ_ERROR` | 3 | 0 |  |
 
 ### `sCraftManager::MENU_TYPE`
 
-8 enumerators, 2 named by a rendered body; header `sCraftManager.h`.
+8 enumerators, 3 named by a rendered body; header `sCraftManager.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `MENU_TYPE_NONE` | 0 | 0 |  |
+| `MENU_TYPE_NONE` | 0 | 1 | `sCraftManager::sCraftManager` |
 | `MENU_TYPE_CREATE` | 1 | 0 |  |
 | `MENU_TYPE_UPGRADE` | 2 | 0 |  |
 | `MENU_TYPE_ELEMENT` | 3 | 1 | `sCraftManager::cCraftPawnCtrl::isElementGold` |
@@ -656,7 +656,7 @@ Generated from the client's files; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `COLOR_REGULATE_STATE_NONE` | 0 | 4 | `sCraftManager::initCraftRegulate`, `sCraftManager::releaseCraftColorRegulateItemList`, `sCraftManager::reqCraftColorRegulateItemList` |
+| `COLOR_REGULATE_STATE_NONE` | 0 | 5 | `sCraftManager::initCraftRegulate`, `sCraftManager::releaseCraftColorRegulateItemList`, `sCraftManager::reqCraftColorRegulateItemList` |
 | `COLOR_REGULATE_STATE_REQUEST` | 1 | 3 | `sCraftManager::releaseCraftColorRegulateItemList`, `sCraftManager::reqCraftColorRegulateItemList`, `sCraftManager::setCraftColorRegulateItemList` |
 | `COLOR_REGULATE_STATE_COMPLETE` | 2 | 2 | `sCraftManager::releaseCraftColorRegulateItemList`, `sCraftManager::setCraftColorRegulateItemList` |
 | `COLOR_REGULATE_STATE_CANCEL` | 3 | 3 | `sCraftManager::releaseCraftColorRegulateItemList`, `sCraftManager::reqCraftColorRegulateItemList`, `sCraftManager::setCraftColorRegulateItemList` |
@@ -669,7 +669,7 @@ Generated from the client's files; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `IR_REDUCTION_DATA_STATE_NONE` | 0 | 3 | `sCraftManager::initCraftIrReductionData`, `sCraftManager::releaseCraftIrReductionDataList`, `sCraftManager::reqCraftIrReductionDataList` |
+| `IR_REDUCTION_DATA_STATE_NONE` | 0 | 4 | `sCraftManager::initCraftIrReductionData`, `sCraftManager::releaseCraftIrReductionDataList`, `sCraftManager::reqCraftIrReductionDataList` |
 | `IR_REDUCTION_DATA_STATE_REQUEST` | 1 | 2 | `sCraftManager::releaseCraftIrReductionDataList`, `sCraftManager::reqCraftIrReductionDataList` |
 | `IR_REDUCTION_DATA_STATE_COMPLETE` | 2 | 1 | `sCraftManager::releaseCraftIrReductionDataList` |
 | `IR_REDUCTION_DATA_STATE_CANCEL` | 3 | 2 | `sCraftManager::releaseCraftIrReductionDataList`, `sCraftManager::reqCraftIrReductionDataList` |
@@ -682,8 +682,8 @@ Generated from the client's files; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `RECIPE_TYPE_CREATE` | 0 | 3 | `cCraftRecipe::getRecipeList`, `sCraftManager::cCraftRecipeControl::setRecipeDesignate`, `sCraftManager::getCraftRecipeCtrl` |
-| `RECIPE_TYPE_UPGRADE` | 1 | 3 | `cCraftRecipe::getRecipeList`, `sCraftManager::cCraftRecipeControl::setRecipeDesignate`, `sCraftManager::getCraftRecipeCtrl` |
+| `RECIPE_TYPE_CREATE` | 0 | 11 | `cCraftRecipe::getCapRecipeFromCapLv`, `cCraftRecipe::getCapRecipeFromLimit`, `cCraftRecipe::getCreateRecipeList` |
+| `RECIPE_TYPE_UPGRADE` | 1 | 7 | `cCraftRecipe::getRecipeList`, `cSeedGameSvConnection::OnPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES`, `sCraftManager::cCraftRecipeControl::setRecipeDesignate` |
 | `RECIPE_TYPE_ELEMENT` | 2 | 0 |  |
 | `RECIPE_TYPE_COLOR` | 3 | 0 |  |
 | `RECIPE_TYPE_NUM` | 4 | 0 |  |
@@ -745,9 +745,9 @@ Generated from the client's files; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CRAFT_REQ_RESULT_WAIT` | 0 | 5 | `sCraftManager::cCraftPawnCtrl::cancelCraftReqResult`, `sCraftManager::cCraftPawnCtrl::getCraftProductInfoReqResult`, `sCraftManager::cCraftRankUp::craftPointReq` |
+| `CRAFT_REQ_RESULT_WAIT` | 0 | 12 | `sCraftManager::cCraftPawnCtrl::cCraftPawnCtrl`, `sCraftManager::cCraftPawnCtrl::cancelCraftReq`, `sCraftManager::cCraftPawnCtrl::cancelCraftReqResult` |
 | `CRAFT_REQ_RESULT_SUCCESS` | 1 | 5 | `sCraftManager::cCraftPawnCtrl::cancelCraftReqResult`, `sCraftManager::cCraftPawnCtrl::getCraftItemCallBack`, `sCraftManager::cCraftPawnCtrl::getCraftProductInfoReqResult` |
-| `CRAFT_REQ_RESULT_ERROR` | 2 | 5 | `sCraftManager::cCraftPawnCtrl::cancelCraftReqResult`, `sCraftManager::cCraftPawnCtrl::getCraftItemCallBack`, `sCraftManager::cCraftPawnCtrl::getCraftProductInfoReqResult` |
+| `CRAFT_REQ_RESULT_ERROR` | 2 | 11 | `sCraftManager::cCraftPawnCtrl::cancelCraftReq`, `sCraftManager::cCraftPawnCtrl::cancelCraftReqResult`, `sCraftManager::cCraftPawnCtrl::getCraftItemCallBack` |
 
 ### `sCraftManager::cCraftRankUp::RESULT`
 
@@ -755,9 +755,9 @@ Generated from the client's files; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CRAFT_REQ_RESULT_WAIT` | 0 | 5 | `sCraftManager::cCraftPawnCtrl::cancelCraftReqResult`, `sCraftManager::cCraftPawnCtrl::getCraftProductInfoReqResult`, `sCraftManager::cCraftRankUp::craftPointReq` |
+| `CRAFT_REQ_RESULT_WAIT` | 0 | 12 | `sCraftManager::cCraftPawnCtrl::cCraftPawnCtrl`, `sCraftManager::cCraftPawnCtrl::cancelCraftReq`, `sCraftManager::cCraftPawnCtrl::cancelCraftReqResult` |
 | `CRAFT_REQ_RESULT_SUCCESS` | 1 | 5 | `sCraftManager::cCraftPawnCtrl::cancelCraftReqResult`, `sCraftManager::cCraftPawnCtrl::getCraftItemCallBack`, `sCraftManager::cCraftPawnCtrl::getCraftProductInfoReqResult` |
-| `CRAFT_REQ_RESULT_ERROR` | 2 | 5 | `sCraftManager::cCraftPawnCtrl::cancelCraftReqResult`, `sCraftManager::cCraftPawnCtrl::getCraftItemCallBack`, `sCraftManager::cCraftPawnCtrl::getCraftProductInfoReqResult` |
+| `CRAFT_REQ_RESULT_ERROR` | 2 | 11 | `sCraftManager::cCraftPawnCtrl::cancelCraftReq`, `sCraftManager::cCraftPawnCtrl::cancelCraftReqResult`, `sCraftManager::cCraftPawnCtrl::getCraftItemCallBack` |
 
 ### `sCraftManager::cCraftRecipeControl::RECIPE_STATE`
 
@@ -768,7 +768,7 @@ Generated from the client's files; do not edit by hand.
 | `RECIPE_STATE_NONE` | 0 | 1 | `sCraftManager::cCraftRecipeControl::init` |
 | `RECIPE_STATE_LOADING` | 1 | 1 | `cMenuGetCraftRecipeToServer::moveGetCraftRecipeToServer` |
 | `RECIPE_STATE_LOAD_END` | 2 | 1 | `cMenuGetCraftRecipeToServer::moveGetCraftRecipeToServer` |
-| `RECIPE_STATE_END` | 3 | 1 | `cMenuGetCraftRecipeToServer::moveGetCraftRecipeToServer` |
+| `RECIPE_STATE_END` | 3 | 4 | `cMenuGetCraftRecipeToServer::moveGetCraftRecipeToServer`, `cSeedGameSvConnection::OnPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES`, `cSeedGameSvConnection::OnPacket_S2C_GET_CRAFT_RECIPE_DESIGNATE_RES` |
 
 ### `nCharacterData::ARROW_EQUIP`
 
@@ -777,61 +777,61 @@ Generated from the client's files; do not edit by hand.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `ARROW_EQUIP_NONE` | 0 | 1 | `cEquipData::setArrowEquip` |
-| `ARROW_EQUIP_1` | 1 | 4 | `cSeedGameSvConnection::OnPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES`, `cSeedGameSvConnection::OnPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES`, `nCharacterData::stEquipData::getJobItem` |
-| `ARROW_EQUIP_2` | 2 | 4 | `cSeedGameSvConnection::OnPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES`, `cSeedGameSvConnection::OnPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES`, `nCharacterData::stEquipData::getJobItem` |
+| `ARROW_EQUIP_1` | 1 | 5 | `cEquipData::getEquip`, `cSeedGameSvConnection::OnPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES`, `cSeedGameSvConnection::OnPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES` |
+| `ARROW_EQUIP_2` | 2 | 5 | `cEquipData::getEquip`, `cSeedGameSvConnection::OnPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES`, `cSeedGameSvConnection::OnPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES` |
 | `ARRWO_EQUIP_NUM` | 2 | 0 |  |
 
 ### `nCharacterData::EQUIP_CATEGORY`
 
-14 enumerators, 2 named by a rendered body; header `nCharacterData.h`.
+14 enumerators, 14 named by a rendered body; header `nCharacterData.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EQUIP_CATEGORY_TOP` | 0 | 0 |  |
-| `EQUIP_CATEGORY_WEP_MAIN` | 1 | 1 | `cCraftRecipe::convIndexToEquipCategory` |
-| `EQUIP_CATEGORY_WEP_SUB` | 2 | 0 |  |
-| `EQUIP_CATEGORY_ARMOR_HELM` | 3 | 0 |  |
-| `EQUIP_CATEGORY_ARMOR_BODY` | 4 | 0 |  |
-| `EQUIP_CATEGORY_WEAR_BODY` | 5 | 0 |  |
-| `EQUIP_CATEGORY_ARMOR_ARM` | 6 | 0 |  |
-| `EQUIP_CATEGORY_ARMOR_LEG` | 7 | 0 |  |
-| `EQUIP_CATEGORY_WEAR_LEG` | 8 | 0 |  |
-| `EQUIP_CATEGORY_ACCESSORY` | 9 | 0 |  |
-| `EQUIP_CATEGORY_JEWELRY` | 10 | 0 |  |
-| `EQUIP_CATEGORY_LANTERN` | 11 | 0 |  |
-| `EQUIP_CATEGORY_COSTUME` | 12 | 0 |  |
+| `EQUIP_CATEGORY_TOP` | 0 | 1 | `cEquipData::convSlotTypeToEquipCate` |
+| `EQUIP_CATEGORY_WEP_MAIN` | 1 | 5 | `cCraftRecipe::convIndexToEquipCategory`, `cEquipData::convSlotTypeToEquipCate`, `cGUIUtility::GetItemEquipCategoryName` |
+| `EQUIP_CATEGORY_WEP_SUB` | 2 | 4 | `cEquipData::convSlotTypeToEquipCate`, `cGUIUtility::GetItemEquipCategoryName`, `cGUIUtility::setupGradeIcon` |
+| `EQUIP_CATEGORY_ARMOR_HELM` | 3 | 3 | `cEquipData::convSlotTypeToEquipCate`, `cGUIUtility::GetItemEquipCategoryName`, `cGUIUtility::setupGradeIcon` |
+| `EQUIP_CATEGORY_ARMOR_BODY` | 4 | 4 | `cEquipData::convSlotTypeToEquipCate`, `cGUIUtility::GetItemEquipCategoryName`, `cGUIUtility::setupGradeIcon` |
+| `EQUIP_CATEGORY_WEAR_BODY` | 5 | 3 | `cEquipData::convSlotTypeToEquipCate`, `cGUIUtility::GetItemEquipCategoryName`, `cGUIUtility::setupGradeIcon` |
+| `EQUIP_CATEGORY_ARMOR_ARM` | 6 | 3 | `cEquipData::convSlotTypeToEquipCate`, `cGUIUtility::GetItemEquipCategoryName`, `cGUIUtility::setupGradeIcon` |
+| `EQUIP_CATEGORY_ARMOR_LEG` | 7 | 3 | `cEquipData::convSlotTypeToEquipCate`, `cGUIUtility::GetItemEquipCategoryName`, `cGUIUtility::setupGradeIcon` |
+| `EQUIP_CATEGORY_WEAR_LEG` | 8 | 3 | `cEquipData::convSlotTypeToEquipCate`, `cGUIUtility::GetItemEquipCategoryName`, `cGUIUtility::setupGradeIcon` |
+| `EQUIP_CATEGORY_ACCESSORY` | 9 | 3 | `cEquipData::convSlotTypeToEquipCate`, `cGUIUtility::GetItemEquipCategoryName`, `cGUIUtility::setupGradeIcon` |
+| `EQUIP_CATEGORY_JEWELRY` | 10 | 3 | `cEquipData::convSlotTypeToEquipCate`, `cGUIUtility::GetItemEquipCategoryName`, `cGUIUtility::makeItemNameWithGrade` |
+| `EQUIP_CATEGORY_LANTERN` | 11 | 3 | `cEquipData::convSlotTypeToEquipCate`, `cGUIUtility::GetItemEquipCategoryName`, `cGUIUtility::makeItemNameWithGrade` |
+| `EQUIP_CATEGORY_COSTUME` | 12 | 1 | `uGUICraft::setupUpGradeItemRecipeList` |
 | `EQUIP_CATEGORY_END` | 13 | 2 | `rItemList::rItemParam::isArmor`, `rItemList::rItemParam::isWeapon` |
 
 ### `nCharacterData::EQUIP_SLOT_TYPE`
 
-26 enumerators, 21 named by a rendered body; header `nCharacterData.h`.
+26 enumerators, 24 named by a rendered body; header `nCharacterData.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EQUIP_SLOT_TYPE_START` | 0 | 5 | `uGUICraft::clearProgressDetail`, `uGUIMissionInfo::updateDetail`, `uGUIQuestInfo::setupItemDetail` |
-| `EQUIP_SLOT_WEAPON_TOP` | 1 | 1 | `cEquipData::convIndexToEquipCate` |
-| `EQUIP_SLOT_WEP_MAIN` | 1 | 2 | `sGUIExt::setChangeEquipParam`, `uHuman::createGunUnit` |
-| `EQUIP_SLOT_WEP_SUB` | 2 | 1 | `sGUIExt::setChangeEquipParam` |
-| `EQUIP_SLOT_WEP_END` | 3 | 0 |  |
-| `EQUIP_SLOT_PROTECTOR_TOP` | 3 | 0 |  |
-| `EQUIP_SLOT_ARMOR_HELM` | 3 | 2 | `sGUIExt::setChangeEquipParam`, `uUIMockUp::setupCostume` |
-| `EQUIP_SLOT_ARMOR_BODY` | 4 | 2 | `sGUIExt::setChangeEquipParam`, `uUIMockUp::setupCostume` |
-| `EQUIP_SLOT_WEAR_BODY` | 5 | 2 | `sGUIExt::setChangeEquipParam`, `uUIMockUp::setupCostume` |
-| `EQUIP_SLOT_ARMOR_ARM` | 6 | 2 | `sGUIExt::setChangeEquipParam`, `uUIMockUp::setupCostume` |
-| `EQUIP_SLOT_ARMOR_LEG` | 7 | 2 | `sGUIExt::setChangeEquipParam`, `uUIMockUp::setupCostume` |
-| `EQUIP_SLOT_WEAR_LEG` | 8 | 2 | `sGUIExt::setChangeEquipParam`, `uUIMockUp::setupCostume` |
-| `EQUIP_SLOT_ACCESSORY` | 9 | 2 | `sGUIExt::setChangeEquipParam`, `uUIMockUp::setupCostume` |
-| `EQUIP_SLOT_JEWELRY1` | 10 | 2 | `sGUIExt::setChangeEquipParam`, `uGUIPresetEquip::isEnableItem` |
-| `EQUIP_SLOT_JEWELRY2` | 11 | 2 | `sGUIExt::setChangeEquipParam`, `uGUIPresetEquip::isEnableItem` |
-| `EQUIP_SLOT_JEWELRY3` | 12 | 2 | `sGUIExt::setChangeEquipParam`, `uGUIPresetEquip::isEnableItem` |
-| `EQUIP_SLOT_JEWELRY4` | 13 | 2 | `sGUIExt::setChangeEquipParam`, `uGUIPresetEquip::isEnableItem` |
-| `EQUIP_SLOT_JEWELRY5` | 14 | 2 | `sGUIExt::setChangeEquipParam`, `uGUIPresetEquip::isEnableItem` |
-| `EQUIP_SLOT_LANTERN` | 15 | 2 | `sGUIExt::setChangeEquipParam`, `uGUIPresetEquip::isEnableItem` |
+| `EQUIP_SLOT_TYPE_START` | 0 | 19 | `cEquipData::convEquipCateToSlotType`, `uGUICharacter::setFlowId`, `uGUICraft::clearProgressDetail` |
+| `EQUIP_SLOT_WEAPON_TOP` | 1 | 2 | `cEquipData::convEquipCateToSlotType`, `cEquipData::convIndexToEquipCate` |
+| `EQUIP_SLOT_WEP_MAIN` | 1 | 8 | `cEquipData::getEquip`, `cPlayerLoadManager::killWeapon`, `cpEfcWeaponAfterimage::callbackSequenceTrigger` |
+| `EQUIP_SLOT_WEP_SUB` | 2 | 8 | `cEquipData::convEquipCateToSlotType`, `cEquipData::getEquip`, `cPlayerLoadManager::killWeapon` |
+| `EQUIP_SLOT_WEP_END` | 3 | 1 | `cEquipData::convEquipCateToSlotType` |
+| `EQUIP_SLOT_PROTECTOR_TOP` | 3 | 2 | `sNpcManager::setChangeEquipMyRoom`, `uHuman::createArmorUnit` |
+| `EQUIP_SLOT_ARMOR_HELM` | 3 | 4 | `sGUIExt::setChangeEquipParam`, `uHuman::createArmorUnit`, `uMockUpModel::changeEquipFromEquipData` |
+| `EQUIP_SLOT_ARMOR_BODY` | 4 | 4 | `cEquipData::convEquipCateToSlotType`, `cEquipData::getEquip`, `sGUIExt::setChangeEquipParam` |
+| `EQUIP_SLOT_WEAR_BODY` | 5 | 3 | `cEquipData::convEquipCateToSlotType`, `sGUIExt::setChangeEquipParam`, `uUIMockUp::setupCostume` |
+| `EQUIP_SLOT_ARMOR_ARM` | 6 | 3 | `cEquipData::convEquipCateToSlotType`, `sGUIExt::setChangeEquipParam`, `uUIMockUp::setupCostume` |
+| `EQUIP_SLOT_ARMOR_LEG` | 7 | 3 | `cEquipData::convEquipCateToSlotType`, `sGUIExt::setChangeEquipParam`, `uUIMockUp::setupCostume` |
+| `EQUIP_SLOT_WEAR_LEG` | 8 | 3 | `cEquipData::convEquipCateToSlotType`, `sGUIExt::setChangeEquipParam`, `uUIMockUp::setupCostume` |
+| `EQUIP_SLOT_ACCESSORY` | 9 | 4 | `cEquipData::convEquipCateToSlotType`, `sGUIExt::setChangeEquipParam`, `sNpcManager::setChangeEquipMyRoom` |
+| `EQUIP_SLOT_JEWELRY1` | 10 | 5 | `cEquipData::convEquipCateToSlotType`, `cEquipData::getJewelryKindNum`, `sGUIExt::setChangeEquipParam` |
+| `EQUIP_SLOT_JEWELRY2` | 11 | 4 | `cEquipData::getJewelryKindNum`, `sGUIExt::setChangeEquipParam`, `uGUIPresetEquip::isEnableItem` |
+| `EQUIP_SLOT_JEWELRY3` | 12 | 4 | `cEquipData::getJewelryKindNum`, `sGUIExt::setChangeEquipParam`, `uGUIPresetEquip::isEnableItem` |
+| `EQUIP_SLOT_JEWELRY4` | 13 | 4 | `cEquipData::getJewelryKindNum`, `sGUIExt::setChangeEquipParam`, `uGUIPresetEquip::isEnableItem` |
+| `EQUIP_SLOT_JEWELRY5` | 14 | 4 | `cEquipData::getJewelryKindNum`, `sGUIExt::setChangeEquipParam`, `uGUIPresetEquip::isEnableItem` |
+| `EQUIP_SLOT_LANTERN` | 15 | 6 | `cEquipData::convEquipCateToSlotType`, `cEquipData::getEquip`, `cPlayerLoadManager::killWeapon` |
 | `EQUIP_SLOT_PROTECTOR_END` | 16 | 0 |  |
-| `EQUIP_SLOT_TYPE_NUM` | 16 | 0 |  |
+| `EQUIP_SLOT_TYPE_NUM` | 16 | 1 | `uHuman::createArmorUnit` |
 | `EQUIP_SLOT_JOB_START` | 17 | 1 | `uGUIPresetEquip::isEnableItem` |
-| `EQUIP_SLOT_JOB_ITEM_A` | 17 | 1 | `uGUIPresetEquip::isEnableItem` |
-| `EQUIP_SLOT_JOB_ITEM_B` | 18 | 1 | `uGUIPresetEquip::isEnableItem` |
+| `EQUIP_SLOT_JOB_ITEM_A` | 17 | 2 | `cEquipData::getEquip`, `uGUIPresetEquip::isEnableItem` |
+| `EQUIP_SLOT_JOB_ITEM_B` | 18 | 2 | `cEquipData::getEquip`, `uGUIPresetEquip::isEnableItem` |
 | `EQUIP_SLOT_JOB_END` | 19 | 1 | `uGUIPresetEquip::isEnableItem` |
 | `EQUIP_SLOT_TYPE_END` | 19 | 0 |  |
 
@@ -841,8 +841,8 @@ Generated from the client's files; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EQUIP_TYPE_PERFORMANCE` | 0 | 1 | `uGUIUseItemBase::callbackEquipItem` |
-| `EQUIP_TYPE_VISUAL` | 1 | 1 | `uHuman::createGunUnit` |
+| `EQUIP_TYPE_PERFORMANCE` | 0 | 3 | `cEquipData::getEquip`, `uGUIUseItemBase::callbackEquipItem`, `uHuman::makeOcdWepAttackInfo` |
+| `EQUIP_TYPE_VISUAL` | 1 | 5 | `cEquipData::getEquip`, `uDDOActorModelPl::createGunUnit`, `uHuman::createArmorUnit` |
 | `EQUIP_TYPE_NUM` | 2 | 0 |  |
 
 ### `nCharacterData::FLAG_BIT`
@@ -861,14 +861,14 @@ Generated from the client's files; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `ITEM_BAG_TYPE_STORAGE` | 0 | 11 | `nGUIItem::cItem::getItemBagType`, `nGUIItem::cItem::getNum`, `sItemManager::getItemBagType` |
-| `ITEM_BAG_TYPE_PL` | 1 | 15 | `cQuestTask::cQuestProcess::checkIsFullBag`, `cpOmLever::setTouch`, `nGUIItem::cItem::getItemBagType` |
-| `ITEM_BAG_TYPE_EX_STORAGE` | 2 | 9 | `sItemManager::getItemBagType`, `sItemManager::isInGameLimitBagType`, `uGUIBazaarItem::moveEvent` |
-| `ITEM_BAG_TYPE_TEMPORARY` | 3 | 2 | `sItemManager::getItemBagType`, `sItemManager::isInGameLimitBagType` |
-| `ITEM_BAG_TYPE_POST` | 4 | 5 | `cSeedGameSvConnection::OnPacket_S2C_GET_POST_ITEM_LIST_RES`, `sItemManager::getItemBagType`, `uGUIBoughtBox::getBoughtBoxSortDataCallBack` |
-| `ITEM_BAG_TYPE_BAGGAGE_FREE` | 5 | 3 | `sItemManager::getItemBagType`, `uGUIItemBase01::exchangeCatchItem`, `uGUIItemBase01::exchangeStorageCatchItem` |
-| `ITEM_BAG_TYPE_BAGGAGE_RENTAL01` | 6 | 3 | `sItemManager::getItemBagType`, `uGUIItemBase01::exchangeCatchItem`, `uGUIItemBase01::exchangeStorageCatchItem` |
-| `ITEM_BAG_TYPE_MAX` | 7 | 1 | `sItemManager::getItemBagType` |
+| `ITEM_BAG_TYPE_STORAGE` | 0 | 27 | `cMenuGetItemListToServer::initGetItemListToServer`, `cTalkStateCreateMyPawn::routineCheck`, `nGUIItem::cItem::getItemBagType` |
+| `ITEM_BAG_TYPE_PL` | 1 | 31 | `cMenuGetItemListToServer::initGetItemListToServer`, `cQuestTask::cQuestProcess::checkIsFullBag`, `cTalkStateCreateMyPawn::routineCheck` |
+| `ITEM_BAG_TYPE_EX_STORAGE` | 2 | 16 | `cMenuGetItemListToServer::initGetItemListToServer`, `cTalkStateCreateMyPawn::routineCheck`, `sItemManager::getItemBagType` |
+| `ITEM_BAG_TYPE_TEMPORARY` | 3 | 7 | `cMenuGetItemListToServer::initGetItemListToServer`, `sItemManager::cItemBag::getStorageCategotyToItemCategory`, `sItemManager::getItemBagType` |
+| `ITEM_BAG_TYPE_POST` | 4 | 8 | `cSeedGameSvConnection::OnPacket_S2C_GET_POST_ITEM_LIST_RES`, `sItemManager::getItemBagType`, `sItemManager::getItemBagTypeToServer` |
+| `ITEM_BAG_TYPE_BAGGAGE_FREE` | 5 | 7 | `sItemManager::getItemBagType`, `sItemManager::getItemBagTypeToServer`, `sItemManager::getSortBinaryIndex` |
+| `ITEM_BAG_TYPE_BAGGAGE_RENTAL01` | 6 | 6 | `sItemManager::getItemBagType`, `sItemManager::getItemBagTypeToServer`, `sItemManager::getSortBinaryIndex` |
+| `ITEM_BAG_TYPE_MAX` | 7 | 11 | `cMenuGetItemListToServer::initGetItemListToServer`, `sItemManager::getItemBagType`, `sItemManager::getItemBagTypeToServer` |
 
 ### `nCharacterData::MESSAGE_LINK`
 
@@ -900,8 +900,8 @@ Generated from the client's files; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `RECIPE_TYPE_CREATE` | 0 | 3 | `cCraftRecipe::getRecipeList`, `sCraftManager::cCraftRecipeControl::setRecipeDesignate`, `sCraftManager::getCraftRecipeCtrl` |
-| `RECIPE_TYPE_UPGRADE` | 1 | 3 | `cCraftRecipe::getRecipeList`, `sCraftManager::cCraftRecipeControl::setRecipeDesignate`, `sCraftManager::getCraftRecipeCtrl` |
+| `RECIPE_TYPE_CREATE` | 0 | 11 | `cCraftRecipe::getCapRecipeFromCapLv`, `cCraftRecipe::getCapRecipeFromLimit`, `cCraftRecipe::getCreateRecipeList` |
+| `RECIPE_TYPE_UPGRADE` | 1 | 7 | `cCraftRecipe::getRecipeList`, `cSeedGameSvConnection::OnPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES`, `sCraftManager::cCraftRecipeControl::setRecipeDesignate` |
 
 ### `cCraftRecipe::SORT_DIR`
 
@@ -937,121 +937,121 @@ Generated from the client's files; do not edit by hand.
 
 ### `nGUIItem::LOAD_FROM`
 
-4 enumerators, 1 named by a rendered body; header `nGUIItem.h`.
+4 enumerators, 2 named by a rendered body; header `nGUIItem.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `LOAD_FROM_NONE` | 0 | 1 | `nGUIItem::cItem::init` |
 | `LOAD_FROM_BAG` | 1 | 0 |  |
-| `LOAD_FROM_OM` | 2 | 0 |  |
+| `LOAD_FROM_OM` | 2 | 1 | `nGUIItem::cItemList::loadList` |
 | `LOAD_FROM_TMP` | 3 | 0 |  |
 
 ### `nGUIItem::RET_TYPE`
 
-4 enumerators, 2 named by a rendered body; header `nGUIItem.h`.
+4 enumerators, 3 named by a rendered body; header `nGUIItem.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `RET_TYPE_NONE` | 0 | 5 | `nGUIItem::cItem::equip`, `nGUIItem::cItem::equipOff`, `nGUIItem::cItem::equipPawn` |
-| `RET_TYPE_ERROR` | 1 | 10 | `nGUIItem::cItem::equip`, `nGUIItem::cItem::equipOff`, `nGUIItem::cItem::equipPawn` |
-| `RET_TYPE_ALL_USE` | 2 | 0 |  |
+| `RET_TYPE_NONE` | 0 | 7 | `nGUIItem::cItem::equip`, `nGUIItem::cItem::equipOff`, `nGUIItem::cItem::equipPawn` |
+| `RET_TYPE_ERROR` | 1 | 13 | `nGUIItem::cItem::equip`, `nGUIItem::cItem::equipOff`, `nGUIItem::cItem::equipPawn` |
+| `RET_TYPE_ALL_USE` | 2 | 1 | `nGUIItem::cItem::use` |
 | `RET_TYPE_WAIT_SERVER` | 3 | 0 |  |
 
 ### `nItem::E_STORAGE_TYPE`
 
-42 enumerators, 11 named by a rendered body; header `Protocol/PacketData/Item.h`.
+42 enumerators, 24 named by a rendered body; header `Protocol/PacketData/Item.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `STORAGE_TYPE_INVALID` | 0 | 7 | `cSeedGameSvConnection::OnPacket_S2C_SWITCH_STORAGE_NTC`, `nGUIItem::cItem::init`, `sItemManager::getItemBagGroupeType` |
-| `STORAGE_TYPE_TOP` | 1 | 0 |  |
-| `STORAGE_TYPE_BAG_USE` | 1 | 1 | `cMenuBaggageMenu::initBaggageMenu` |
-| `STORAGE_TYPE_BAG_MATERIAL` | 2 | 0 |  |
-| `STORAGE_TYPE_BAG_EQUIP` | 3 | 0 |  |
+| `STORAGE_TYPE_INVALID` | 0 | 16 | `cSeedGameSvConnection::OnPacket_S2C_SWITCH_STORAGE_NTC`, `nGUIItem::cItem::init`, `sItemManager::cItemBag::convServerSlotType` |
+| `STORAGE_TYPE_TOP` | 1 | 2 | `sItemManager::cItemBag::convServerSlotType`, `sItemManager::getEnableUseItemStorage` |
+| `STORAGE_TYPE_BAG_USE` | 1 | 4 | `cMenuBaggageMenu::initBaggageMenu`, `cMenuGetItemListToServer::initGetItemListToServer`, `cSeedGameSvConnection::OnPacket_S2C_EXTEND_ITEM_SLOT_NTC` |
+| `STORAGE_TYPE_BAG_MATERIAL` | 2 | 4 | `cMenuGetItemListToServer::initGetItemListToServer`, `cSeedGameSvConnection::OnPacket_S2C_EXTEND_ITEM_SLOT_NTC`, `sItemManager::cItemBag::convServerSlotType` |
+| `STORAGE_TYPE_BAG_EQUIP` | 3 | 4 | `cMenuGetItemListToServer::initGetItemListToServer`, `cSeedGameSvConnection::OnPacket_S2C_EXTEND_ITEM_SLOT_NTC`, `sItemManager::cItemBag::convServerSlotType` |
 | `STORAGE_TYPE_NO_USE_0` | 4 | 0 |  |
 | `STORAGE_TYPE_NO_USE_1` | 5 | 0 |  |
-| `STORAGE_TYPE_NO_USE_2` | 6 | 0 |  |
-| `STORAGE_TYPE_KEY` | 7 | 0 |  |
-| `STORAGE_TYPE_REWARD` | 8 | 0 |  |
+| `STORAGE_TYPE_NO_USE_2` | 6 | 1 | `sItemManager::slotControlItemFunc` |
+| `STORAGE_TYPE_KEY` | 7 | 4 | `cMenuGetItemListToServer::initGetItemListToServer`, `cSeedGameSvConnection::OnPacket_S2C_EXTEND_ITEM_SLOT_NTC`, `sItemManager::cItemBag::convServerSlotType` |
+| `STORAGE_TYPE_REWARD` | 8 | 1 | `sItemManager::getItemNetStorageType` |
 | `STORAGE_TYPE_NO_USE_3` | 9 | 0 |  |
 | `STORAGE_TYPE_NO_USE_4` | 10 | 0 |  |
-| `STORAGE_TYPE_CHAR_EQUIP` | 11 | 0 |  |
-| `STORAGE_TYPE_PAWN_EQUIP` | 12 | 0 |  |
-| `STORAGE_TYPE_BAG_JOB` | 13 | 0 |  |
+| `STORAGE_TYPE_CHAR_EQUIP` | 11 | 1 | `sItemManager::cItemBag::convServerSlotType` |
+| `STORAGE_TYPE_PAWN_EQUIP` | 12 | 1 | `sItemManager::cItemBag::convServerSlotType` |
+| `STORAGE_TYPE_BAG_JOB` | 13 | 4 | `cMenuGetItemListToServer::initGetItemListToServer`, `cSeedGameSvConnection::OnPacket_S2C_EXTEND_ITEM_SLOT_NTC`, `sItemManager::cItemBag::convServerSlotType` |
 | `STORAGE_TYPE_NO_USE_5` | 14 | 0 |  |
-| `STORAGE_TYPE_POST` | 15 | 5 | `sItemManager::getItemBagType`, `uGUIBoughtBox::evSendsBagFromPost`, `uGUIBoughtBox::evSendsBoxFromPost` |
-| `STORAGE_TYPE_STORAGE_ALL` | 16 | 4 | `uGUIBazaarItem::moveEvent`, `uGUIItemBase01::evSendBox`, `uGUIItemBase01::evSendNumBox` |
-| `STORAGE_TYPE_STORAGE_EX1_ALL` | 17 | 14 | `sItemManager::getItemBagType`, `uGUIBazaarItem::moveEvent`, `uGUIBoughtBox::evSendsExFromPost` |
+| `STORAGE_TYPE_POST` | 15 | 9 | `nGUIItem::cItem::getItemBagType`, `nGUIItem::cItem::sendItem`, `sItemManager::cItemBag::convServerSlotType` |
+| `STORAGE_TYPE_STORAGE_ALL` | 16 | 13 | `cMenuGetItemListToServer::initGetItemListToServer`, `cSeedGameSvConnection::OnPacket_S2C_EXTEND_ITEM_SLOT_NTC`, `nGUIItem::cItem::getItemBagType` |
+| `STORAGE_TYPE_STORAGE_EX1_ALL` | 17 | 20 | `cMenuGetItemListToServer::initGetItemListToServer`, `nGUIItem::cItem::getItemBagType`, `sItemManager::cItemBag::convServerSlotType` |
 | `STORAGE_TYPE_NO_USE_6` | 18 | 0 |  |
-| `STORAGE_TYPE_CHAR_VISUAL_EQUIP` | 19 | 0 |  |
-| `STORAGE_TYPE_PAWN_VISUAL_EQUIP` | 20 | 0 |  |
+| `STORAGE_TYPE_CHAR_VISUAL_EQUIP` | 19 | 1 | `sItemManager::cItemBag::convServerSlotType` |
+| `STORAGE_TYPE_PAWN_VISUAL_EQUIP` | 20 | 1 | `sItemManager::cItemBag::convServerSlotType` |
 | `STORAGE_TYPE_OLD_TEMPORARY_USE_BAG` | 21 | 0 |  |
 | `STORAGE_TYPE_CRAFT_RECIPE` | 22 | 0 |  |
-| `STORAGE_TYPE_TEMPORARY_USE_BAG` | 23 | 1 | `sItemManager::getItemBagType` |
+| `STORAGE_TYPE_TEMPORARY_USE_BAG` | 23 | 6 | `cMenuGetItemListToServer::initGetItemListToServer`, `sItemManager::cItemBag::convServerSlotType`, `sItemManager::getItemBagType` |
 | `STORAGE_TYPE_PROFILE_BG` | 24 | 0 |  |
 | `STORAGE_TYPE_EDIT_PARTS` | 25 | 0 |  |
 | `STORAGE_TYPE_EMOTION` | 26 | 0 |  |
 | `STORAGE_TYPE_ABILITY` | 27 | 0 |  |
 | `STORAGE_TYPE_PAWN_TALK` | 28 | 0 |  |
-| `STORAGE_TYPE_BAGGAGE` | 29 | 0 |  |
-| `STORAGE_TYPE_BAGGAGE_FREE` | 30 | 8 | `cMenuBaggageMenu::initBaggageMenu`, `sItemManager::getItemBagGroupeType`, `sItemManager::getItemBagType` |
-| `STORAGE_TYPE_BAGGAGE_RENTAL01` | 31 | 7 | `sItemManager::getItemBagGroupeType`, `sItemManager::getItemBagType`, `uGUIItemBase01::evSendBaggage` |
+| `STORAGE_TYPE_BAGGAGE` | 29 | 3 | `cSeedGameSvConnection::OnPacket_S2C_EXTEND_ITEM_SLOT_NTC`, `nGUIItem::cItem::getItemBagType`, `sItemManager::cItemBag::convServerSlotType` |
+| `STORAGE_TYPE_BAGGAGE_FREE` | 30 | 10 | `cMenuBaggageMenu::initBaggageMenu`, `nGUIItem::cItem::getItemBagType`, `sItemManager::cItemBag::convServerSlotType` |
+| `STORAGE_TYPE_BAGGAGE_RENTAL01` | 31 | 9 | `nGUIItem::cItem::getItemBagType`, `sItemManager::cItemBag::convServerSlotType`, `sItemManager::getItemBagGroupeType` |
 | `STORAGE_TYPE_FURNITURE` | 32 | 0 |  |
-| `STORAGE_TYPE_BAGGAGE_RENTAL02` | 33 | 1 | `sItemManager::getItemBagGroupeType` |
-| `STORAGE_TYPE_MAX` | 34 | 0 |  |
+| `STORAGE_TYPE_BAGGAGE_RENTAL02` | 33 | 3 | `sItemManager::cItemBag::convServerSlotType`, `sItemManager::getItemBagGroupeType`, `sItemManager::getItemNetStorageType` |
+| `STORAGE_TYPE_MAX` | 34 | 1 | `sItemManager::getItemNetStorageType` |
 | `STORAGE_TYPE_NUM` | 33 | 0 |  |
-| `STORAGE_TYPE_GROUP_BAG` | 220 | 13 | `sItemManager::getItemBagGroupeType`, `sItemManager::getItemBagType`, `uGUIBoughtBox::evSendsBagFromPost` |
-| `STORAGE_TYPE_GROUP_STORAGE` | 221 | 11 | `sItemManager::getItemBagGroupeType`, `sItemManager::getItemBagType`, `uGUIBoughtBox::evSendsBoxFromPost` |
+| `STORAGE_TYPE_GROUP_BAG` | 220 | 22 | `sBazaarManager::createAnExhibitItemProceedsList`, `sItemManager::getAreaMasterSupplyFunc`, `sItemManager::getItemBagGroupeType` |
+| `STORAGE_TYPE_GROUP_STORAGE` | 221 | 16 | `sBazaarManager::createAnExhibitItemProceedsList`, `sItemManager::getAreaMasterSupplyFunc`, `sItemManager::getItemBagGroupeType` |
 | `STORAGE_TYPE_GROUP_ASSETS` | 222 | 0 |  |
 | `STORAGE_TYPE_GROUP_USABLE` | 223 | 0 |  |
 | `STORAGE_TYPE_GROUP_ALL_USABLE` | 224 | 0 |  |
 
 ### `nCraft::E_CRAFT_RECIPE_CATEGORY_TYPE`
 
-31 enumerators, 6 named by a rendered body; header `Protocol/PacketData/Craft.h`.
+31 enumerators, 31 named by a rendered body; header `Protocol/PacketData/Craft.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `CRAFT_RECIPE_CATEGORY_TYPE_NONE` | 0 | 2 | `cCraftRecipe::createRecipeList`, `sCraftManager::convRecipeCategory` |
-| `CRAFT_RECIPE_CATEGORY_TYPE_TOP` | 1 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_SWORD` | 1 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_SHIELD` | 2 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_BOW` | 3 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_WAND` | 4 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_SHIELD_L` | 5 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_MACE` | 6 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_DAGGER` | 7 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_WAND_DX` | 8 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_BOW_MG` | 9 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_GSWORD` | 10 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_GUN` | 11 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_LANCE` | 12 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_ARMOR_HELM` | 13 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_ARMOR_BODY` | 14 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_ARMOR_ARM` | 15 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_ARMOR_LEG` | 16 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_WEAR_BODY` | 17 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_WEAR_LEG` | 18 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_OVER_WEAR` | 19 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_JEWELRY` | 20 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_LANTERN` | 21 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_COSTUME` | 22 | 1 | `sCraftManager::convRecipeCategory` |
-| `CRAFT_RECIPE_CATEGORY_TYPE_USE` | 23 | 1 | `sCraftManager::convRecipeCategory` |
-| `CRAFT_RECIPE_CATEGORY_TYPE_JOB` | 24 | 1 | `sCraftManager::convRecipeCategory` |
-| `CRAFT_RECIPE_CATEGORY_TYPE_MATERIAL` | 25 | 1 | `sCraftManager::convRecipeCategory` |
-| `CRAFT_RECIPE_CATEGORY_TYPE_LIMIT_BREAK` | 26 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_FURNITURE` | 27 | 1 | `sCraftManager::convRecipeCategory` |
-| `CRAFT_RECIPE_CATEGORY_TYPE_MAX` | 28 | 0 |  |
-| `CRAFT_RECIPE_CATEGORY_TYPE_NUM` | 27 | 0 |  |
+| `CRAFT_RECIPE_CATEGORY_TYPE_TOP` | 1 | 1 | `sCraftManager::initCraftRecipeAll` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_SWORD` | 1 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_SHIELD` | 2 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_BOW` | 3 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_WAND` | 4 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_SHIELD_L` | 5 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_MACE` | 6 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_DAGGER` | 7 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_WAND_DX` | 8 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_BOW_MG` | 9 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_GSWORD` | 10 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_GUN` | 11 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_WEP_LANCE` | 12 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_ARMOR_HELM` | 13 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_ARMOR_BODY` | 14 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_ARMOR_ARM` | 15 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_ARMOR_LEG` | 16 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_WEAR_BODY` | 17 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_WEAR_LEG` | 18 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_OVER_WEAR` | 19 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_JEWELRY` | 20 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_LANTERN` | 21 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_COSTUME` | 22 | 2 | `cCraftRecipe::getCreateRecipeList`, `sCraftManager::convRecipeCategory` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_USE` | 23 | 2 | `cCraftRecipe::getCreateRecipeList`, `sCraftManager::convRecipeCategory` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_JOB` | 24 | 2 | `cCraftRecipe::getCreateRecipeList`, `sCraftManager::convRecipeCategory` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_MATERIAL` | 25 | 2 | `cCraftRecipe::getCreateRecipeList`, `sCraftManager::convRecipeCategory` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_LIMIT_BREAK` | 26 | 1 | `cCraftRecipe::getCreateRecipeList` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_FURNITURE` | 27 | 2 | `cCraftRecipe::getCreateRecipeList`, `sCraftManager::convRecipeCategory` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_MAX` | 28 | 1 | `sCraftManager::initCraftRecipeAll` |
+| `CRAFT_RECIPE_CATEGORY_TYPE_NUM` | 27 | 2 | `sCraftManager::clearCreateRecipeToBaggage`, `sCraftManager::clearGradeRecipeToBaggage` |
 
 ### `nCraft::E_CRAFT_TYPE`
 
-4 enumerators, 0 named by a rendered body; header `Protocol/PacketData/Craft.h`.
+4 enumerators, 4 named by a rendered body; header `Protocol/PacketData/Craft.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CRAFT_TYPE_CREATE` | 1 | 0 |  |
-| `CRAFT_TYPE_UPGRADE` | 2 | 0 |  |
-| `CRAFT_TYPE_ELEMENT` | 3 | 0 |  |
-| `CRAFT_TYPE_COLOR` | 4 | 0 |  |
+| `CRAFT_TYPE_CREATE` | 1 | 1 | `uGUICraft::updateAnalyze` |
+| `CRAFT_TYPE_UPGRADE` | 2 | 1 | `uGUICraft::updateAnalyze` |
+| `CRAFT_TYPE_ELEMENT` | 3 | 1 | `uGUICraft::updateAnalyze` |
+| `CRAFT_TYPE_COLOR` | 4 | 1 | `uGUICraft::updateAnalyze` |
 <!-- feature:items-enums end -->

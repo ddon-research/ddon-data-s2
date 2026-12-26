@@ -143,15 +143,32 @@ No data members.
 
 ### Readers
 
+- `cFurniture::Info::createUnit` (`recompilation/src/DD_ONLINE/prog/cFurniture.cpp`)
+- `cLayoutSetOm::createUnitOm` (`recompilation/src/DD_ONLINE/prog/cLayoutSetOm.cpp`)
 - `cOmComponent::initMotionSe` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
+- `cOmComponent::initObjCollision` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
+- `cOmComponent::setEffect` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
 - `cOmControl::getOmParam` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
 - `cOmControl::initLot` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cOmControl::moveCtrlEmKill` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cOmControl::moveMapIcon` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cOmControl::moveSbc` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cOmTreeControl::initSbc` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
 - `cpOmDoor::setTouchCol` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
+- `cpOmMoveFloor::move` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
+- `sOmManager::applyWorldOffset` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::createOmCtrl` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::createOmInsUnit` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::createTreeInsCtrl` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::createTreeInsUnit` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sOmManager::findOmParam` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sOmManager::getGatherGrp` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::isBreakable` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sOmManager::isInAtkOm` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::loadCommonRes` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::releaseOmCtrl` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sOmManager::setOMPResource` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
-- `uOmModel::getOmParam` (`recompilation/src/DD_ONLINE/prog/uOmModel.cpp`)
+- and 3 more
 
 <!-- data-model:generated end -->
 

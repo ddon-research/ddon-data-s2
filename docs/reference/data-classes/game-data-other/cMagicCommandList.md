@@ -25,6 +25,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 
 ## Where the code reads it
 
+- `cpChantCommand::getPointNum` (`recompilation/src/DD_ONLINE/prog/cpChantCommand.cpp`)
 - `rMagicCommandList::getMagicCommandList` (`recompilation/src/DD_ONLINE/prog/rMagicCommand.cpp`)
 - `rMagicCommandList::load` (`recompilation/src/DD_ONLINE/prog/rMagicCommand.cpp`)
 - `rMagicCommandList::save` (`recompilation/src/DD_ONLINE/prog/rMagicCommand.cpp`)

@@ -217,6 +217,8 @@ The reconstruction's own `load` ran over 2 files of the resource classes that ho
 
 ## Where the code reads it
 
+- `cPlActWpnBow::checkUp_Change` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
+- `cPlActWpnBow::moveUp_Change` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
 - `cPlActWpnBow::searchBowActParam` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
 - `cPlActWpnBow::setUpperShotMotion` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
 - `rBowActParamList::getParam` (`recompilation/src/DD_ONLINE/prog/rBowActParamList.cpp`)

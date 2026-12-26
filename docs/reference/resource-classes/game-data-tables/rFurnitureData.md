@@ -96,6 +96,7 @@ No data members.
 
 ### Readers
 
+- `cFurniture::init` (`recompilation/src/DD_ONLINE/prog/cFurniture.cpp`)
 - `rTbl2<cFurnitureData>::allocData` (`recompilation/src/DD_ONLINE/prog/rFurnitureData.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rFurnitureData`, which the export leaves out
 - `uStageMyRoom::initFurniture` (`recompilation/src/DD_ONLINE/prog/uStageMyRoom.cpp`)

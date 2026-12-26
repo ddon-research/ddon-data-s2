@@ -50,6 +50,12 @@ The reconstruction's own `load` ran over 381 files of the resource classes that 
 
 ## Where the code reads it
 
+- `cEnemyThinkName::cEnemyThink::castUserFunc` (`recompilation/src/DD_ONLINE/prog/cEnemyThink.cpp`)
+- `cEnemyThinkName::cEnemyThink::castUserFuncExec` (`recompilation/src/DD_ONLINE/prog/cEnemyThink.cpp`)
+- `cThinkMgrName::cThinkMgr::rndIdxCnt` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkMgr::setMainThinkTbl` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkMgr::setResetThinkTbl` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
+- `cThinkMgrName::cThinkMgr::setThinkTbl` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
 - `cThinkMgrName::cThinkMgr::thinkCheck` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
 - `cThinkMgrName::cThinkMgr::thinkScriptFlgCheck_Sub` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)
 - `cThinkMgrName::cThinkMgr::thinkScriptSet` (`recompilation/src/DD_ONLINE/prog/cThinkMgr.cpp`)

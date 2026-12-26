@@ -29,6 +29,7 @@ The reconstruction's own `load` ran over 46 files of the resource classes that h
 - `nQuest::cQuestMarker::getMarkerInfoPtr` (`recompilation/src/DD_ONLINE/prog/nQuest.cpp`)
 - `rStageConnect::getMarKerPos` (`recompilation/src/DD_ONLINE/prog/rStageConnect.cpp`)
 - `rStageConnect::getMarKerPosSub` (`recompilation/src/DD_ONLINE/prog/rStageConnect.cpp`)
+- `sGUIExt::cMap::getAdjoinInfoPos` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - `sMarker::getFieldAreaAdjoinMarkerInfo` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 - `sMarker::getFieldAreaAdjoinMarkerInfoFromCache` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)
 - `sMarker::getMarkerInfoFieldArea` (`recompilation/src/DD_ONLINE/prog/sMarker.cpp`)

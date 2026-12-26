@@ -103,6 +103,7 @@ No data members.
 
 ### Readers
 
+- `sGame::createAreaInfoResource` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 - `sGame::getAreaIdFromIdx` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 
 <!-- data-model:generated end -->

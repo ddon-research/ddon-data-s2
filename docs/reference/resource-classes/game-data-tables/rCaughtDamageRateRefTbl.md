@@ -93,6 +93,7 @@ No data members.
 ### Readers
 
 - `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sObjCollision::getCaughtDamageRate` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCaughtDamageRateRefTbl`, which the export leaves out
 
 <!-- data-model:generated end -->

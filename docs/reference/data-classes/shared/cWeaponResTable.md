@@ -9,7 +9,7 @@
 | Size | 96 bytes (0x60), a class |
 | Header | `recompilation/src/DD_ONLINE/prog/rWeaponResTable.h` |
 | Held by | `cpEquip::cEquipInfo::mpWepResData` |
-| Reached from | [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md), [`rWeaponResTable`](../../resource-classes/game-data-tables/rWeaponResTable.md) |
+| Reached from | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md), [`rWeaponResTable`](../../resource-classes/game-data-tables/rWeaponResTable.md) |
 
 ## Fields
 
@@ -47,14 +47,19 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `cPlayerLoadManager::createProtectorEx` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
 - `cPlayerLoadManager::createWeaponEx` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
 - `cPlayerLoadManager::getWeaponArcTagEx` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
+- `cpEquip::changeArmor` (`recompilation/src/DD_ONLINE/prog/cpEquip.cpp`)
 - `cpEquip::changeWeapon` (`recompilation/src/DD_ONLINE/prog/cpEquip.cpp`)
 - `rTbl2<cWeaponResTable>::deleteData` (`recompilation/src/DD_ONLINE/prog/rWeaponResTable.cpp`)
 - `rWeaponResTable::loadData` (`recompilation/src/DD_ONLINE/prog/rWeaponResTable.cpp`)
+- `sGame::createWepResIndex` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 - `sGame::getWepResData` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 - `sSoundExt::getSndWepResource` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeaponResTable`, which the export leaves out
 - `uArmor::createArmorModel` (`recompilation/src/DD_ONLINE/prog/uArmor.cpp`)
 - `uArmor::createArmorModelHumanEnemy` (`recompilation/src/DD_ONLINE/prog/uArmor.cpp`)
+- `uDDOActorModelPl::createGunUnit` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
+- `uDDOActorModelPl::initWeapon` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
+- `uMockUpModel::requestLoadEquipCore` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
 - `uWeapon::createWeaponModel` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)
 - `uWeapon::createWeaponModelCore` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)
 - `uWeapon::getNpcItemArcTag` (`recompilation/src/DD_ONLINE/prog/uWeapon.cpp`)
@@ -62,7 +67,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Related
 
 - Base: `MtObject`
-- The resource classes: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md), [`rWeaponResTable`](../../resource-classes/game-data-tables/rWeaponResTable.md)
+- The resource classes: [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md), [`rWeaponResTable`](../../resource-classes/game-data-tables/rWeaponResTable.md)
 
 <!-- data-model:generated end -->
 

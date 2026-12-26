@@ -43,7 +43,7 @@ The game's set of sound curves: lists that refer to curves, each curve a series 
 The curve set holds the curves that shape a sound over distance: each list an id that requests name, with a curve for the volume, one for the effect send and one for the low-frequency send; each curve a series of points up to its maximum distance.
 
 <!-- data-model:generated begin -->
-The classes `rSoundCurveSet` holds its data in: 3 types with 8 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rSoundCurveSet` holds its data in: 3 types with 8 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rSoundCurveSet.mmd"
@@ -55,6 +55,7 @@ Green: game classes, the resource class and the classes its data is held in; blu
 
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
+| `rSoundCurveSet::Curve` |  |  | 4 |
 | `rSoundCurveSet::MyDTI` | The class's run-time type record ([DTI](../../glossary.md#dti)); it holds no data. | `MtDTI` | 0 |
 
 ### Fields of `rSoundCurveSet`
@@ -104,6 +105,7 @@ No data members.
 - `nSoundTrigger::cCurveSetContents::copyAToB` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
 - `nSoundTrigger::cCurveSetContents::copyBToA` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
 - `sSound::setSoundCurveSet` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSoundExt::loadCommonData` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 - `sSoundExt::releaseCommonData` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 
 <!-- data-model:generated end -->

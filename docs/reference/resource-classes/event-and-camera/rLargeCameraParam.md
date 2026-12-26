@@ -87,6 +87,7 @@ No data members.
 ### Readers
 
 - `sCameraExt::createParamList` (`recompilation/src/DD_ONLINE/prog/sCameraExt.cpp`)
+- `sCameraExt::getLargeCameraRange` (`recompilation/src/DD_ONLINE/prog/sCameraExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rLargeCameraParam`, which the export leaves out
 
 <!-- data-model:generated end -->

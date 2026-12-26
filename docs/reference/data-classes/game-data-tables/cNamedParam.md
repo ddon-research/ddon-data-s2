@@ -93,6 +93,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `sSetManager::getNamedMessage` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rNamedParam`, which the export leaves out
 - `uCharacter::getNamedParam` (`recompilation/src/DD_ONLINE/prog/uCharacter.cpp`)
+- `uCharacter::makeOcdAttackInfoCom` (`recompilation/src/DD_ONLINE/prog/uCharacter.cpp`)
 
 ## Related
 

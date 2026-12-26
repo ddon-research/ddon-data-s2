@@ -158,6 +158,7 @@ No data members.
 ### Readers
 
 - `uGUIOption::loadResource` (`recompilation/src/DD_ONLINE/prog/uGUIOption.cpp`)
+- `uGUIOption::updateTab` (`recompilation/src/DD_ONLINE/prog/uGUIOption.cpp`)
 
 <!-- data-model:generated end -->
 

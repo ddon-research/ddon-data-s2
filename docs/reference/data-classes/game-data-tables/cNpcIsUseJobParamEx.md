@@ -35,6 +35,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 ## Where the code reads it
 
 - `rNpcIsUseJobParamEx::loadData` (`recompilation/src/DD_ONLINE/prog/rNpcIsUseJobParamEx.cpp`)
+- `sNpcManager::isNpcUseJobParamEx` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcIsUseJobParamEx`, which the export leaves out
 
 ## Related

@@ -93,17 +93,22 @@ No data members.
 
 ### Readers
 
+- `aStage::isPartyLoadFinish` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `aStage::stopMoveUnitLight` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
-- `cQuestTask::cQuestProcess::resultEventExec` (`recompilation/src/DD_ONLINE/prog/cQuestTask.cpp`)
+- `aStage::stopMoveUnitOm` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `cQuestTask::cQuestProcess::resultEventExec` (`recompilation/src/DD_ONLINE/prog/cQuestProcess.cpp`)
 - `rTbl2<cEventParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rEventParam.cpp`)
+- `sEventManager::clear` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sEventManager::getEventID` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sEventManager::getEventParam` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sEventManager::getEventStage` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sEventManager::loadCmnResource` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sEventManager::reqPlay` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sEventManager::requestEvent` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sEventManager::reserveEventExec` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sOmManager::startCutscene` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEventParam`, which the export leaves out
+- `uDDOActorModelEm::initEnemy` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelEm.cpp`)
 
 <!-- data-model:generated end -->
 

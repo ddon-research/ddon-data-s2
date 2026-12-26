@@ -113,6 +113,7 @@ No data members.
 
 - `aStage::initPlantTree` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `uStageJointMdl::initPlantTree` (`recompilation/src/DD_ONLINE/prog/uStageJoint.cpp`)
+- `uStageJointMdl::loadResource` (`recompilation/src/DD_ONLINE/prog/uStageJoint.cpp`)
 
 <!-- data-model:generated end -->
 

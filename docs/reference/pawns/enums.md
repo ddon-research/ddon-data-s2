@@ -15,10 +15,10 @@ In `cPawnActInterface.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `ACTINTER_CODERET_END` | 0 | 34 | `cPawnActInterActArrowChange::initInter`, `cPawnActInterActChargeMove::initInter`, `cPawnActInterActLight::initInter` |
-| `ACTINTER_CODERET_BREAK` | 1 | 4 | `cPawnActInterActArrowChange::initInter`, `cPawnActInterActMedalChange::initInter`, `cPawnActInterTalkToPl::updateInter` |
-| `ACTINTER_CODERET_CONTINUE` | 2 | 2 | `cPawnActInterWaitFootwork::updateInter`, `cPawnActInterWarp::updateInter` |
-| `ACTINTER_CODERET_NUM` | 3 | 0 |  |
+| `ACTINTER_CODERET_END` | 0 | 64 | `cPawnActInterActArrow::initInter`, `cPawnActInterActArrowChange::initInter`, `cPawnActInterActBindAnchor::updateContinueAreaSupport` |
+| `ACTINTER_CODERET_BREAK` | 1 | 28 | `cPawnActInterActArrow::initInter`, `cPawnActInterActArrowChange::initInter`, `cPawnActInterActBindAnchor::updateContinueCircleShift` |
+| `ACTINTER_CODERET_CONTINUE` | 2 | 25 | `cPawnActInterActBindAnchor::initInter`, `cPawnActInterActBindAnchor::updateContinueAreaSupport`, `cPawnActInterActBindAnchor::updateContinueCircleShift` |
+| `ACTINTER_CODERET_NUM` | 3 | 1 | `cPawnActInterMove::updateInterWire` |
 
 ### `cPawnActInterEnemyClimbMove::OPT_FLAG`
 
@@ -88,7 +88,7 @@ In `cPawnActInterface.h`.
 | `OPT_FLAG_MOVE_WAIT_CHARGE` | 7 | 0 |  |
 | `OPT_FLAG_ADD_ACT_LV06` | 8 | 0 |  |
 | `OPT_FLAG_MSG_EX` | 9 | 0 |  |
-| `OPT_FLAG_NO_MSG_TGT_SELF` | 10 | 0 |  |
+| `OPT_FLAG_NO_MSG_TGT_SELF` | 10 | 1 | `cPawnActInterActNo::updateMessage` |
 | `OPT_FLAG_ONLY_TARGET_DOWN` | 11 | 0 |  |
 | `OPT_FLAG_GOLD_BURST` | 12 | 0 |  |
 | `OPT_FLAG_KAENGOROMO_CANCEL` | 13 | 0 |  |
@@ -120,7 +120,7 @@ In `cPawnActInterface.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `OPT_FLAG_AUTO_DRAW_SWORD` | 0 | 0 |  |
+| `OPT_FLAG_AUTO_DRAW_SWORD` | 0 | 1 | `cPawnActInterface::updateAutoWeaponMode` |
 | `OPT_FLAG_NUM` | 1 | 0 |  |
 
 ### `cPawnActInterActChargeMove::WALK_TYPE`
@@ -161,9 +161,9 @@ In `uGUIPawnReview.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `POS_V_FEEDBACK_START` | 0 | 0 |  |
-| `POS_V_FEEDBACK_END` | 2 | 0 |  |
-| `POS_V_BUTTON` | 3 | 0 |  |
+| `POS_V_FEEDBACK_START` | 0 | 2 | `uGUIPawnReview::uGUIPawnReview`, `uGUIPawnReview::updateFocus` |
+| `POS_V_FEEDBACK_END` | 2 | 1 | `uGUIPawnReview::updateFocus` |
+| `POS_V_BUTTON` | 3 | 1 | `uGUIPawnReview::updateFocus` |
 | `POS_V_NUM` | 4 | 0 |  |
 
 ### `uGUIPawnReview::CONTROL_ID`
@@ -203,6 +203,67 @@ In `uGUIPawnReview.h`.
 | `INPUTEVENT_MOVE` | 66 | 0 |  |
 | `INPUTEVENT_DECIDE` | 67 | 0 |  |
 
+### `uGUIPawnReviewEdit::CONTROL_ID`
+
+In `uGUIPawnReviewEdit.h`.
+
+| Enumerator | Value | Rendered bodies naming it | For example |
+| --- | --- | --- | --- |
+| `CONTROL_V` | 0 | 1 | `uGUIPawnReviewEdit::setupControls` |
+| `CONTROL_STAR` | 1 | 1 | `uGUIPawnReviewEdit::setupControls` |
+| `CONTROL_BUTTON` | 2 | 1 | `uGUIPawnReviewEdit::setupControls` |
+| `CONTROL_NUM` | 3 | 0 |  |
+
+### `uGUIPawnReviewEdit::CONTROL_CATEGORY`
+
+In `uGUIPawnReviewEdit.h`.
+
+| Enumerator | Value | Rendered bodies naming it | For example |
+| --- | --- | --- | --- |
+| `CONTROL_CATEGORY_DEFAULT` | 0 | 1 | `uGUIPawnReviewEdit::setupControls` |
+
+### `uGUIPawnReviewEdit::POS_V`
+
+In `uGUIPawnReviewEdit.h`.
+
+| Enumerator | Value | Rendered bodies naming it | For example |
+| --- | --- | --- | --- |
+| `POS_V_STAR` | 0 | 1 | `uGUIPawnReviewEdit::setupControls` |
+| `POS_V_COMMENT_START` | 1 | 1 | `uGUIPawnReviewEdit::setupControls` |
+| `POS_V_COMMENT_END` | 5 | 0 |  |
+| `POS_V_BUTTON` | 6 | 1 | `uGUIPawnReviewEdit::setupControls` |
+| `POS_V_NUM` | 7 | 1 | `uGUIPawnReviewEdit::setupControls` |
+
+### `uGUIPawnReviewEdit::MOUSE_COLLISION_ID`
+
+In `uGUIPawnReviewEdit.h`.
+
+| Enumerator | Value | Rendered bodies naming it | For example |
+| --- | --- | --- | --- |
+| `MOUSE_COLLISION_ARROW_L` | 7 | 1 | `uGUIPawnReviewEdit::setupControls` |
+| `MOUSE_COLLISION_ARROW_R` | 8 | 1 | `uGUIPawnReviewEdit::setupControls` |
+
+### `uGUIPawnReviewEdit::BUTTON_ID`
+
+In `uGUIPawnReviewEdit.h`.
+
+| Enumerator | Value | Rendered bodies naming it | For example |
+| --- | --- | --- | --- |
+| `BUTTON_DECIDE` | 0 | 1 | `uGUIPawnReviewEdit::setupControls` |
+| `BUTTON_CANCEL` | 1 | 0 |  |
+| `BUTTON_NUM` | 2 | 1 | `uGUIPawnReviewEdit::setupControls` |
+
+### `uGUIPawnReviewEdit::INPUTEVENT`
+
+In `uGUIPawnReviewEdit.h`.
+
+| Enumerator | Value | Rendered bodies naming it | For example |
+| --- | --- | --- | --- |
+| `INPUTEVENT_MOVE` | 66 | 0 |  |
+| `INPUTEVENT_PUSH_ARROW_L` | 67 | 0 |  |
+| `INPUTEVENT_PUSH_ARROW_R` | 68 | 0 |  |
+| `INPUTEVENT_DECIDE` | 69 | 0 |  |
+
 ### `uGUIPopPawnList::PR`
 
 In `uGUIPopPawnList.h`.
@@ -228,7 +289,7 @@ In `uGUIPopPawnList.h`.
 | `PULLDOWN_ID_WAIT_LOBBY` | 4 | 0 |  |
 | `PULLDOWN_ID_WAIT_STAGE` | 5 | 0 |  |
 | `PULLDOWN_ID_BATTLE_END` | 6 | 0 |  |
-| `PULLDOWN_NUM` | 7 | 0 |  |
+| `PULLDOWN_NUM` | 7 | 1 | `uGUIPopPawnList::setupControls` |
 
 ### `uGUIPopPawnList::GMD_INDEX`
 
@@ -245,8 +306,8 @@ In `uGUIPopPawnList.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CONTROL_V` | 0 | 0 |  |
-| `CONTROL_BUTTON` | 1 | 0 |  |
+| `CONTROL_V` | 0 | 1 | `uGUIPopPawnList::setupControls` |
+| `CONTROL_BUTTON` | 1 | 1 | `uGUIPopPawnList::setupControls` |
 | `CONTROL_NUM` | 2 | 0 |  |
 
 ### `uGUIPopPawnList::CONTROL_CATEGORY`
@@ -255,7 +316,7 @@ In `uGUIPopPawnList.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CONTROL_CATEGORY_DEFAULT` | 0 | 0 |  |
+| `CONTROL_CATEGORY_DEFAULT` | 0 | 1 | `uGUIPopPawnList::setupControls` |
 
 ### `uGUIPopPawnList::POS_V`
 
@@ -263,10 +324,10 @@ In `uGUIPopPawnList.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `POS_V_PULLDOWN_START` | 0 | 0 |  |
+| `POS_V_PULLDOWN_START` | 0 | 1 | `uGUIPopPawnList::setupControls` |
 | `POS_V_PULLDOWN_END` | 6 | 0 |  |
-| `POS_V_BUTTON` | 7 | 0 |  |
-| `POS_V_NUM` | 8 | 0 |  |
+| `POS_V_BUTTON` | 7 | 1 | `uGUIPopPawnList::setupControls` |
+| `POS_V_NUM` | 8 | 1 | `uGUIPopPawnList::setupControls` |
 
 ### `uGUIPopPawnList::BUTTON_ID`
 
@@ -274,9 +335,9 @@ In `uGUIPopPawnList.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `BUTTON_ID_DECIDE` | 0 | 0 |  |
+| `BUTTON_ID_DECIDE` | 0 | 1 | `uGUIPopPawnList::setupControls` |
 | `BUTTON_ID_CANCEL` | 1 | 0 |  |
-| `BUTTON_NUM` | 2 | 0 |  |
+| `BUTTON_NUM` | 2 | 1 | `uGUIPopPawnList::setupControls` |
 
 ### `uGUIPopPawnList::INPUTEVENT`
 
@@ -293,10 +354,10 @@ In `uGUIPopPawnPoint.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `PR_NONE` | 0 | 0 |  |
-| `PR_INIT` | 1 | 0 |  |
-| `PR_EDIT` | 2 | 3 | `uGUIPopPawnPoint::evCtrlNumBoxL`, `uGUIPopPawnPoint::evCtrlNumBoxR`, `uGUIPopPawnPoint::moveInput` |
-| `PR_EDIT_JOB` | 3 | 1 | `uGUIPopPawnPoint::moveInput` |
+| `PR_NONE` | 0 | 2 | `uGUIPopPawnPoint::adjustCursor`, `uGUIPopPawnPoint::uGUIPopPawnPoint` |
+| `PR_INIT` | 1 | 1 | `uGUIPopPawnPoint::adjustCursor` |
+| `PR_EDIT` | 2 | 4 | `uGUIPopPawnPoint::adjustCursor`, `uGUIPopPawnPoint::evCtrlNumBoxL`, `uGUIPopPawnPoint::evCtrlNumBoxR` |
+| `PR_EDIT_JOB` | 3 | 2 | `uGUIPopPawnPoint::adjustCursor`, `uGUIPopPawnPoint::moveInput` |
 | `PR_EDIT_JOBPOINT` | 4 | 1 | `uGUIPopPawnPoint::moveInput` |
 | `PR_POINT_WAIT` | 5 | 0 |  |
 
@@ -306,8 +367,8 @@ In `uGUIPopPawnPoint.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EBR_INP_NUM` | 1 | 0 |  |
-| `EBR_BIT_MAX` | 1 | 0 |  |
+| `EBR_INP_NUM` | 1 | 1 | `uGUIPopPawnPoint::adjustCursor` |
+| `EBR_BIT_MAX` | 1 | 1 | `uGUIPopPawnPoint::uGUIPopPawnPoint` |
 
 ### `uGUIPopPawnPoint::BTN_TYPE`
 

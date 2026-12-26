@@ -89,6 +89,10 @@ A struct of 16 bytes (0x10); no base.
 
 - `sAIPawnSys::getPawnPrmF32` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
 - `sAIPawnSys::getPawnPrmVec3` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
+- `sAIPawnSys::getPawnPrmVec4` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
+- `sAIPawnSys::initGame` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
+- `sWeatherManager::loadWeatherInfoTbl` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
+- `sWeatherManager::updateWeatherParamHemiLightBlend` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rFreeF32Tbl`, which the export leaves out
 
 <!-- data-model:generated end -->

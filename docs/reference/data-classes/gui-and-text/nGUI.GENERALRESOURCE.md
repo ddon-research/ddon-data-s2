@@ -28,6 +28,7 @@ The reconstruction's own `load` ran over 484 files of the resource classes that 
 
 ## Where the code reads it
 
+- `cGUIObjSoundReq::setResourceId` (`recompilation/src/DD_ONLINE/prog/cGUIObjSoundReq.cpp`)
 - `rGUI::clear` (`recompilation/src/XFramework/rGUI.cpp`)
 - `rGUI::getGeneralResourceFromId` (`recompilation/src/XFramework/rGUI.cpp`)
 - `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)

@@ -31,6 +31,8 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpStatusChange::setChangeStatusBit` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
+- `cpStatusChange::setEnemyStatusChange` (`recompilation/src/DD_ONLINE/prog/cpStatusChange.cpp`)
 - `rEmScaleTable::loadData` (`recompilation/src/DD_ONLINE/prog/rEmScaleTable.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmScaleTable`, which the export leaves out
 

@@ -84,14 +84,22 @@ No data members.
 - `cOmComponent::initObjCollision` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
 - `cOmComponent::kill` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
 - `cpJobBase::setCollision` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
+- `cpObjCollisionBase::callbackSequenceTrigger` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
+- `cpObjCollisionBase::createNode` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
 - `cpObjCollisionBase::createNodeCore` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
 - `cpObjCollisionBase::createNodeFromIndex` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
+- `cpObjCollisionBase::killNode` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
 - `cpObjCollisionBase::setResource` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
 - `cpOmDoor::setTouchCol` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
 - `sObjCollision::registResFromObjCol` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - `sObjCollision::releaseResFromObjCol` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
+- `sOmManager::loadCommonRes` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rObjCollision`, which the export leaves out
+- `uAimCheck::initAim` (`recompilation/src/DD_ONLINE/prog/uAimCheck.cpp`)
+- `uDDOModel::registShlParamList` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
 - `uHuman::resetCstmCollision` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHuman::setCustomSkillData` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uHumanEnemy::registResourceCore` (`recompilation/src/DD_ONLINE/prog/uHumanEnemy.cpp`)
 
 <!-- data-model:generated end -->
 

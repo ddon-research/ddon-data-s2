@@ -33,6 +33,7 @@ The names come from the game's message files (`enemy_name.gmd`), joined to the i
 ## Where the code reads it
 
 - `rEmBaseInfoSv::loadData` (`recompilation/src/DD_ONLINE/prog/rEmBaseInfoSv.cpp`)
+- `sEnemyManager::isCategoryActive` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmBaseInfoSv`, which the export leaves out
 
 ## Related

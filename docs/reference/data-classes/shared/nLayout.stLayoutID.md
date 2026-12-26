@@ -27,11 +27,22 @@ The reconstruction's own `load` ran over 16,181 files of the resource classes th
 
 ## Where the code reads it
 
+- `cCamImpBase::calcTargetPos` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
+- `cCamImpBase::getCameraTarget` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
+- `cCamImpLock::calcTargetPos` (`recompilation/src/DD_ONLINE/prog/cCameraGameLock.cpp`)
+- `cFSMOrder::stateUpdateChangeBattleThink` (`recompilation/src/DD_ONLINE/prog/cFSMOrder.cpp`)
+- `cFSMOrder::stateUpdateSetEffect` (`recompilation/src/DD_ONLINE/prog/cFSMOrder.cpp`)
 - `cGroupParam::searchLayoutID` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
-- `cpOmFell::setTouch` (`recompilation/src/DD_ONLINE/prog/cpOmGather.cpp`)
+- `cOmControl::InputLot::InputLot` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cQuestTask::cQuestProcess::checkEmHpLess` (`recompilation/src/DD_ONLINE/prog/cQuestProcess.cpp`)
+- `cQuestTask::cQuestProcess::checkEmHpNotLess` (`recompilation/src/DD_ONLINE/prog/cQuestProcess.cpp`)
+- `cpLayout::cpLayout` (`recompilation/src/DD_ONLINE/prog/cpLayout.cpp`)
+- `cpOmFell::setTouch` (`recompilation/src/DD_ONLINE/prog/cpOmGather.cpOmComponent.cpp`)
 - `cpOmGather::setGatherStatus` (`recompilation/src/DD_ONLINE/prog/cpOmGather.cpp`)
+- `nCameraGame::cTemplateParam::getTempTarget` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
 - `rLayout::filePath2LayoutID` (`recompilation/src/DD_ONLINE/prog/rLayout.cpp`)
 - `sContextManager::getContextEnemyAlive` (`recompilation/src/DD_ONLINE/prog/sContextManager.cpp`)
+- `sControlManager::applyHumanEnemyInfo` (`recompilation/src/DD_ONLINE/prog/sControlManager.cpp`)
 - `sQuestManagerExt::cTouchOmInfo::getLayoutId` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
 - `sSetManager::addEnemyDie` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
 - `sSetManager::cUnitData::reserveCancel` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
@@ -41,7 +52,7 @@ The reconstruction's own `load` ran over 16,181 files of the resource classes th
 - `sSetManager::setKilledMgrData` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
 - `sUnitManager::getLayoutUnit` (`recompilation/src/DD_ONLINE/prog/sUnitManager.cpp`)
 - `uDDOModel::getLayoutId` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
-- `uDDOModel::setLayoutId` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
+- and 1 more
 
 ## Related
 

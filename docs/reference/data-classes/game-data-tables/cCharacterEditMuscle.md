@@ -28,6 +28,7 @@ No field holds a printed value.
 
 ## Where the code reads it
 
+- `cpCharacterEdit::getMuscle` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `rCharacterEditMuscle::loadData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditMuscle.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditMuscle`, which the export leaves out
 

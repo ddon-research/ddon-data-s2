@@ -1,7 +1,7 @@
 # Game data tables data classes
 
 <!-- data-model:generated begin -->
-This page lists the classes the [Game data tables](../../resource-classes/game-data-tables/index.md) resource classes hold their data in: 114 classes reached from 108 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
+This page lists the classes the [Game data tables](../../resource-classes/game-data-tables/index.md) resource classes hold their data in: 114 classes reached from 109 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
 
 | Class | Size | Fields | Reached from |
 | --- | --- | --- | --- |
@@ -96,7 +96,7 @@ This page lists the classes the [Game data tables](../../resource-classes/game-d
 | [`cOcdIrAdjPL`](cOcdIrAdjPL.md) | 16 | 2 | [`rOcdIrAdjPL`](../../resource-classes/game-data-tables/rOcdIrAdjPL.md) |
 | [`cOcdPriorityParam`](cOcdPriorityParam.md) | 104 | 11 | [`rOcdPriorityParam`](../../resource-classes/game-data-tables/rOcdPriorityParam.md) |
 | [`cOcdStatusParamRes`](cOcdStatusParamRes.md) | 64 | 14 | [`rOcdStatusParamRes`](../../resource-classes/game-data-tables/rOcdStatusParamRes.md) |
-| [`cOmParam`](cOmParam.md) | 416 | 55 | [`rOmParam`](../../resource-classes/game-data-tables/rOmParam.md) |
+| [`cOmParam`](cOmParam.md) | 416 | 55 | [`rOmParam`](../../resource-classes/game-data-tables/rOmParam.md), [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 | [`cParentRegionStatusParam`](cParentRegionStatusParam.md) | 128 | 22 | [`rParentRegionStatusParam`](../../resource-classes/game-data-tables/rParentRegionStatusParam.md) |
 | [`cPartnerReactParam`](cPartnerReactParam.md) | 24 | 6 | [`rPartnerReactParam`](../../resource-classes/game-data-tables/rPartnerReactParam.md) |
 | [`cPlayerExpTable`](cPlayerExpTable.md) | 16 | 2 | [`rPlayerExpTable`](../../resource-classes/game-data-tables/rPlayerExpTable.md) |

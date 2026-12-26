@@ -86,6 +86,7 @@ No data members.
 
 ### Readers
 
+- `sSoundExt::loadCommonData` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rSoundOptData`, which the export leaves out
 
 <!-- data-model:generated end -->

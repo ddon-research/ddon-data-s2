@@ -28,6 +28,7 @@ The reconstruction's own `load` ran over 25 files of the resource classes that h
 ## Where the code reads it
 
 - `cpReaction::checkCondDamageAng` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
+- `cpReaction::checkCondition` (`recompilation/src/DD_ONLINE/prog/cpReaction.cpp`)
 - `rReaction::loadData` (`recompilation/src/DD_ONLINE/prog/rReaction.cpp`)
 
 ## Related

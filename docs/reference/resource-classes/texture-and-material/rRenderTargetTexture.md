@@ -91,13 +91,25 @@ No data members.
 - `sEnvMapManager::cManageEnvMapBase::setRenderTargetTexture` (`recompilation/src/DD_ONLINE/prog/sEnvMapManager.cpp`)
 - `sOmManager::cClanEmblemTextureCtrl::setup` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sWeatherManager::releaseEnvMapTexture` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
+- `sWeatherManager::setupEnvMapTexture` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rRenderTargetTexture`, which the export leaves out
+- `uDPEnvMap::setCubeMap` (`recompilation/src/XFramework/uDPEnvMap.cpp`)
+- `uDPEnvMap::setup` (`recompilation/src/XFramework/uDPEnvMap.cpp`)
+- `uEnvMap::setCubeMap` (`recompilation/src/XFramework/uEnvMap.cpp`)
+- `uEnvMap::setup` (`recompilation/src/XFramework/uEnvMap.cpp`)
 - `uGUIArisenCard::initMockup` (`recompilation/src/DD_ONLINE/prog/uGUIArisenCard.cpp`)
 - `uGUIPawnReview::initMockUp` (`recompilation/src/DD_ONLINE/prog/uGUIPawnReview.cpp`)
+- `uGUIPopDetail01::initMockUp` (`recompilation/src/DD_ONLINE/prog/uGUIPopDetail01.cpp`)
+- `uMirror::getRenderTargetTexture` (`recompilation/src/XFramework/uMirror.cpp`)
+- `uMirror::setRenderTargetTexture` (`recompilation/src/XFramework/uMirror.cpp`)
 - `uMovie::setRenderTarget` (`recompilation/src/XFramework/uMovie.cpp`)
+- `uMovieExt::setup` (`recompilation/src/DD_ONLINE/prog/uMovieExt.cpp`)
+- `uProjectionEffect::setRTTexture` (`recompilation/src/XFramework/uProjectionEffect.cpp`)
+- `uReflectionMap::setReflectionMap` (`recompilation/src/XFramework/uReflectionMap.cpp`)
 - `uScreenSpace::createDepth` (`recompilation/src/XFramework/uScreenSpace.cpp`)
 - `uScreenSpace::setRenderTarget` (`recompilation/src/XFramework/uScreenSpace.cpp`)
 - `uUIMockUp::setRenderTargetTexture` (`recompilation/src/DD_ONLINE/prog/uUIMockUp.cpp`)
+- `uVtxDisplacementCtrl::setRTTexture` (`recompilation/src/XFramework/uVtxDisplacementCtrl.cpp`)
 
 <!-- data-model:generated end -->
 

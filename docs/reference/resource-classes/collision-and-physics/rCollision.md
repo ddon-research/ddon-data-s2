@@ -196,9 +196,18 @@ A struct of 16 bytes (0x10); no base.
 
 ### Readers
 
+- `cOmControl::eraseSbc` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
 - `cOmControl::hasSBC` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cOmTreeControl::eraseSbc` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cOmTreeControl::initSbc` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cpOmWall::move` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
 - `cpScrCollision::callbackAdjustPosition` (`recompilation/src/DD_ONLINE/prog/cpScrCollision.cpp`)
+- `rCollisionHeightField::allocateNativeMemoryMaterial` (`recompilation/src/XFramework/rCollisionHeightField.cpp`)
+- `rCollisionHeightField::getCellGroupMaterial` (`recompilation/src/XFramework/rCollisionHeightField.cpp`)
+- `rCollisionHeightField::getGridInCellGroupIndex` (`recompilation/src/XFramework/rCollisionHeightField.cpp`)
 - `rCollisionHeightField::getGridMaterial` (`recompilation/src/XFramework/rCollisionHeightField.cpp`)
+- `rCollisionHeightField::load` (`recompilation/src/XFramework/rCollisionHeightField.cpp`)
+- `rDynamicSbc::load` (`recompilation/src/XFramework/rDynamicSbc.cpp`)
 - `rStageInfo::setEffSbc` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
 - `rStageInfo::setScrSbc` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
 - `rZone::bulkMemoryAllocate` (`recompilation/src/XFramework/rZone.cpp`)
@@ -207,21 +216,12 @@ A struct of 16 bytes (0x10); no base.
 - `rZone::cMemoryHeader::importMemoryInfo` (`recompilation/src/XFramework/rZone.cpp`)
 - `rZone::clear` (`recompilation/src/XFramework/rZone.cpp`)
 - `rZone::divideMemory` (`recompilation/src/XFramework/rZone.cpp`)
-- `sCollision::Sbc::releaseAllDynamicData` (`recompilation/src/XFramework/sCollision.cpp`)
-- `sCollision::Sbc::setResource` (`recompilation/src/XFramework/sCollision.cpp`)
-- `sCollision::cSbcArrayBP::registResource` (`recompilation/src/XFramework/sCollision.cpp`)
-- `sCollision::cSbcArrayBP::runReserveInfoRegistRCollisionResource` (`recompilation/src/XFramework/sCollision.cpp`)
-- `sCollision::cSbcRegistReserveInfo::operator=` (`recompilation/src/XFramework/sCollision.cpp`)
-- `sCollision::cSbcRegistReserveInfo::registReserveInfo` (`recompilation/src/XFramework/sCollision.cpp`)
-- `sCollision::getDataFromHandle` (`recompilation/src/XFramework/sCollision.cpp`)
-- `sCollision::getDrawColorTriangleEdge` (`recompilation/src/XFramework/sCollision.cpp`)
-- `sCollision::getDrawColorTriangleFill` (`recompilation/src/XFramework/sCollision.cpp`)
-- `sCollision::getResource` (`recompilation/src/XFramework/sCollision.cpp`)
-- `sCollision::getResourceFromHandle` (`recompilation/src/XFramework/sCollision.cpp`)
-- `sCollision::isTargetPolygon` (`recompilation/src/XFramework/sCollision.cpp`)
-- `sCollision::registResource` (`recompilation/src/XFramework/sCollision.cpp`)
-- `sCollision::reserveRegistResource` (`recompilation/src/XFramework/sCollision.cpp`)
-- and 10 more
+- `sCollision::Sbc::releaseAllDynamicData` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
+- `sCollision::Sbc::setResource` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
+- `sCollision::Sbc::~Sbc` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
+- `sCollision::SbcInfo::getDynamicSbcUserAttribute` (`recompilation/src/XFramework/sCollisionSbcInfo.cpp`)
+- `sCollision::SbcInfo::getTriangleW` (`recompilation/src/XFramework/sCollisionFuncGetAreaPolygons.cpp`)
+- and 45 more
 
 <!-- data-model:generated end -->
 

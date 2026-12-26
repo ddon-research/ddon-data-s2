@@ -88,10 +88,21 @@ No data members.
 
 ### Readers
 
+- `cCamImpBase::calcTargetPos` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
+- `cCamImpBase::getCameraTarget` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
+- `cCamImpLock::calcTargetPos` (`recompilation/src/DD_ONLINE/prog/cCameraGameLock.cpp`)
+- `cFSMOrder::stateUpdateChangeBattleThink` (`recompilation/src/DD_ONLINE/prog/cFSMOrder.cpp`)
+- `cFSMOrder::stateUpdateSetEffect` (`recompilation/src/DD_ONLINE/prog/cFSMOrder.cpp`)
 - `cGroupParam::searchLayoutID` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cLayoutSetGeneralPoint::setLayoutUnit` (`recompilation/src/DD_ONLINE/prog/cLayoutSetGeneralPoint.cpp`)
+- `cOmControl::InputLot::InputLot` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cQuestTask::cLayoutFlagInfo::cLayoutFlagInfo` (`recompilation/src/DD_ONLINE/prog/cQuestTask.cpp`)
 - `cQuestTask::cLayoutFlagInfo::cSetInfo::~cSetInfo` (`recompilation/src/DD_ONLINE/prog/cQuestTask.cpp`)
+- `cQuestTask::cQuestProcess::checkEmHpLess` (`recompilation/src/DD_ONLINE/prog/cQuestProcess.cpp`)
+- `cQuestTask::cQuestProcess::checkEmHpNotLess` (`recompilation/src/DD_ONLINE/prog/cQuestProcess.cpp`)
 - `cQuestUnitGroup::createNpc` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
 - `cQuestUnitGroup::createOm` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
+- `cQuestUnitGroup::move` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
 - `cQuestUnitGroup::updateNpc` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
 - `cQuestUnitGroup::updateOm` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
 - `cQuestUnitManager::cQuestUnitManager` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
@@ -102,18 +113,7 @@ No data members.
 - `cSetInfoGeneralPoint::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoGeneralPoint.cpp`)
 - `cSetInfoNpc::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoNpc.cpp`)
 - `cSetInfoOm::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
-- `cSetInfoOmBadStatus::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
-- `cSetInfoOmBlock::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
-- `cSetInfoOmBoard::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
-- `cSetInfoOmBowlOfLife::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
-- `cSetInfoOmBreakTarget::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
-- `cSetInfoOmCtrl::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
-- `cSetInfoOmDoor::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
-- `cSetInfoOmElfSW::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
-- `cSetInfoOmEx::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
-- `cSetInfoOmFall::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
-- `cSetInfoOmGather::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
-- and 28 more
+- and 42 more
 
 <!-- data-model:generated end -->
 

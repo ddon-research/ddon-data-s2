@@ -233,10 +233,16 @@ A struct of 40 bytes (0x28); no base.
 
 ### Readers
 
+- `aMenu::load` (`recompilation/src/DD_ONLINE/prog/aMenu.cpp`)
 - `cTalkMsgData::getVoiceReqResource` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkMsgData::setVoiceReqTblCore` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkMsgData::setVoiceReqTblFromQuest` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkStateInn::routineDisp` (`recompilation/src/DD_ONLINE/prog/cTalkStateInn.cpp`)
+- `cTalkStateRecoverWeak::routineDisp` (`recompilation/src/DD_ONLINE/prog/cTalkStateRecoverWeak.cpp`)
 - `cpMotionSe::getChatStreamRequest` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
 - `cpMotionSe::getStreamRequest` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
 - `cpMotionSe::setChatVoice` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
+- `cpTalk::setVoiceData` (`recompilation/src/DD_ONLINE/prog/cpTalk.cpp`)
 - `cpTalkPartnerPawn::loadSoundData` (`recompilation/src/DD_ONLINE/prog/cpTalkPartnerPawn.cpp`)
 - `cpTalkPawn::loadSoundData` (`recompilation/src/DD_ONLINE/prog/cpTalkPawn.cpp`)
 - `nSoundTrigger::cStreamContents::copyAToB` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
@@ -244,21 +250,15 @@ A struct of 40 bytes (0x28); no base.
 - `rSoundAreaInfo::load` (`recompilation/src/DD_ONLINE/prog/rSoundAreaInfo.cpp`)
 - `sSound::NativeVoice::getSilentDetect` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::NativeVoiceStreamPS4::getSilentDetect` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::StreamEntry::getStreamRequest` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::StreamVoice::getRequest` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSound::VoiceAccessor::getFreeArea` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::enumStreamVoice` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::extractFadeStream` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::extractPlayStream` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::extractResumeStream` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::extractStopStream` (`recompilation/src/XFramework/sSound.cpp`)
-- `sSound::fadeOutStream` (`recompilation/src/XFramework/sSound.cpp`)
-- `sSound::getLowPriorityStreamVoice` (`recompilation/src/XFramework/sSound.cpp`)
-- `sSound::getStreamCurrentPlayPosition` (`recompilation/src/XFramework/sSound.cpp`)
-- `sSound::getStreamFreeArea` (`recompilation/src/XFramework/sSound.cpp`)
-- `sSound::getStreamStatus` (`recompilation/src/XFramework/sSound.cpp`)
-- `sSound::pauseStream` (`recompilation/src/XFramework/sSound.cpp`)
-- `sSound::requestStream` (`recompilation/src/XFramework/sSound.cpp`)
-- `sSound::resumeStream` (`recompilation/src/XFramework/sSound.cpp`)
-- and 52 more
+- and 78 more
 
 <!-- data-model:generated end -->
 

@@ -76,11 +76,11 @@ The reconstruction's own `load` ran over 2,041 files of the resource classes tha
 - `cDDMaterialCtrl::cShaderDataWaterColor::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 - `cDDMaterialCtrl::cShaderDataWetOil::init` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 - `cDDMaterialCtrl::setCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cpBakeJoint::move` (`recompilation/src/DD_ONLINE/prog/cpBakeJoint.cpp`)
 - `cpEquip::cEquipInfo::getBakeModel` (`recompilation/src/DD_ONLINE/prog/cpEquip.cpp`)
-- `rDDOModelMontage::applyColorBJ` (`recompilation/src/DD_ONLINE/prog/rDDOModelMontage.cpp`)
-- `rDDOModelMontage::applyColorBJ_NPC` (`recompilation/src/DD_ONLINE/prog/rDDOModelMontage.cpp`)
-- `rDDOModelMontage::applyCoreColorBJ` (`recompilation/src/DD_ONLINE/prog/rDDOModelMontage.cpp`)
-- and 1 more
+- `cpEquip::cEquipInfo::getMaterial` (`recompilation/src/DD_ONLINE/prog/cpEquip.cpp`)
+- `cpEquip::cEquipInfo::getMaterialNum` (`recompilation/src/DD_ONLINE/prog/cpEquip.cpp`)
+- and 4 more
 
 ## Related
 

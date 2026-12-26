@@ -50,11 +50,13 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cEmActDamageBase::setVelocityFromDamageVec` (`recompilation/src/DD_ONLINE/prog/cEnemyAction.cpp`)
 - `rEmDamageDirInfo::loadData` (`recompilation/src/DD_ONLINE/prog/rEmDamageDirInfo.cpp`)
 - `sObjCollision::getEmDamageDirBlowInfo` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - `sObjCollision::getEmDamageDirShrinkInfo` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - `sObjCollision::getEmDamageDirStormInfo` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmDamageDirInfo`, which the export leaves out
+- `uEnemy::decideDamageReaction` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uEnemy::isEnableStorm` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 ## Related

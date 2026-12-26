@@ -177,15 +177,28 @@ No data members.
 
 ### Readers
 
+- `cAISvOpenField::getWayPointArc` (`recompilation/src/XFramework/cAISvOpenField.cpp`)
 - `cArcLoaderBase::getArcPtr` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
 - `cArcLoaderBase::setArcPtr` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
 - `cArcLoaderBase::setArcPtrIndex` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
+- `cArcLoaderBase::updateLoadFilish` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
 - `cArcLoaderBase::updateLoadFilishRes` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
+- `cArea::load` (`recompilation/src/XFramework/cArea.cpp`)
+- `sArchiveManager::moveArcLoaderLoadFinish` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sArchiveManager::sArchiveManager` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
+- `sControlManager::applyHumanEnemyInfo` (`recompilation/src/DD_ONLINE/prog/sControlManager.cpp`)
 - `sGame::keepArc` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sGame::keepArcGUI` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 - `sGame::keepArcOm` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 - `sGame::releaseKeepArc` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sResource::DecompressStream::DecompressStream` (`recompilation/src/XFramework/sResource.cpp`)
+- `sResource::DecompressStream::read` (`recompilation/src/XFramework/sResource.cpp`)
+- `sResource::DecompressStream::~DecompressStream` (`recompilation/src/XFramework/sResource.cpp`)
 - `sResource::executeDecode` (`recompilation/src/XFramework/sResource.cpp`)
+- `sShader2::loadShaderPackage` (`recompilation/src/XFramework/sShader2.cpp`)
 - `uDDOModel::setArcPtr` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
+- `uGUIPPShop::loadResource` (`recompilation/src/DD_ONLINE/prog/uGUIPPShop.cpp`)
+- `uGUIShop::loadResource` (`recompilation/src/DD_ONLINE/prog/uGUIShop.cpp`)
 
 <!-- data-model:generated end -->
 

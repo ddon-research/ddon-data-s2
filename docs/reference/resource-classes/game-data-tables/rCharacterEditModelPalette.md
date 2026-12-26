@@ -100,12 +100,14 @@ No data members.
 
 ### Readers
 
+- `cpCharacterEdit::findModelPalette` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `rTbl2<cCharacterEditModelPalette>::allocData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditModelPalette.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditModelPalette`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditPresetPalette`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditTexturePalette`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditVoicePalette`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEquipPresetPalette`, which the export leaves out
+- `uCharacterEdit::loadPaletteNum` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 
 <!-- data-model:generated end -->
 

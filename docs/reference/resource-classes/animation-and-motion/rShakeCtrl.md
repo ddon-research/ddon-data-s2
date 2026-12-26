@@ -94,11 +94,13 @@ No data members.
 ### Readers
 
 - `cpShakeCtrl::findNearestCnsShakeCtrl` (`recompilation/src/DD_ONLINE/prog/cpShakeCtrl.cpp`)
+- `cpShakeCtrl::initShakeCtrl` (`recompilation/src/DD_ONLINE/prog/cpShakeCtrl.cpp`)
 - `cpShakeCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpShakeCtrl.cpp`)
 - `cpShakeCtrl::shake` (`recompilation/src/DD_ONLINE/prog/cpShakeCtrl.cpp`)
 - `cpShakeCtrl::updateShakeCtrl` (`recompilation/src/DD_ONLINE/prog/cpShakeCtrl.cpp`)
 - `rTbl2<cShakeCtrl>::allocData` (`recompilation/src/DD_ONLINE/prog/rShakeCtrl.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rShakeCtrl`, which the export leaves out
+- `uCnsShakeCtrl::shake` (`recompilation/src/DD_ONLINE/prog/uCnsShakeCtrl.cpp`)
 - `uHuman::initShakeCtrl` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 
 <!-- data-model:generated end -->

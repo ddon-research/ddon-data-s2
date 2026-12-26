@@ -1,7 +1,7 @@
 # Stage and map data classes
 
 <!-- data-model:generated begin -->
-This page lists the classes the [Stage and map](../../resource-classes/stage-and-map/index.md) resource classes hold their data in: 94 classes reached from 22 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
+This page lists the classes the [Stage and map](../../resource-classes/stage-and-map/index.md) resource classes hold their data in: 109 classes reached from 22 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
 
 Overviews: [Layout data classes](layout.md).
 
@@ -11,6 +11,8 @@ Overviews: [Layout data classes](layout.md).
 | [`AreaHitShape::NativeAllocInfo`](AreaHitShape.NativeAllocInfo.md) | 96 | 18 | [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md) |
 | [`CDataNamedEnemyParamClient`](CDataNamedEnemyParamClient.md) | 64 | 24 | [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md) |
 | [`CPacketDataBase`](CPacketDataBase.md) | 8 | 0 | [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md) |
+| [`aStage`](aStage.md) | 976 | 97 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
+| [`aStage::GuardData`](aStage.GuardData.md) | 12 | 3 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 | [`cAIQuadTree`](cAIQuadTree.md) | 208 | 4 | [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md) |
 | [`cAITask`](cAITask.md) | 136 | 17 | [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md) |
 | [`cAITaskJobPrim`](cAITaskJobPrim.md) | 48 | 5 | [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md) |
@@ -18,12 +20,15 @@ Overviews: [Layout data classes](layout.md).
 | [`cAITreeBase`](cAITreeBase.md) | 160 | 5 | [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md) |
 | [`cAITreeBase::Node`](cAITreeBase.Node.md) | 24 | 2 | [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md) |
 | [`cAITreeBase::Node::ObjectList`](cAITreeBase.Node.ObjectList.md) | 16 | 2 | [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md) |
+| [`cArea`](cArea.md) | 48 | 12 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 | [`cAreaHit`](cAreaHit.md) | 160 | 18 | [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md) |
 | [`cDayNightColorFogParam`](cDayNightColorFogParam.md) | 112 | 13 | [`rStageCustomPartsEx`](../../resource-classes/stage-and-map/rStageCustomPartsEx.md) |
 | [`cDraw`](cDraw.md) | 601648 | 37 | [`rGrass`](../../resource-classes/stage-and-map/rGrass.md) |
 | [`cDynamicBVHCollision`](cDynamicBVHCollision.md) | 112 | 9 | [`rZone`](../../resource-classes/stage-and-map/rZone.md) |
 | [`cDynamicBVHCollision::Node`](cDynamicBVHCollision.Node.md) | 64 | 6 | [`rZone`](../../resource-classes/stage-and-map/rZone.md) |
+| [`cEfcHandle`](cEfcHandle.md) | 136 | 12 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 | [`cFSMRelate`](cFSMRelate.md) | 24 | 2 | [`rLayout`](../../resource-classes/stage-and-map/rLayout.md) |
+| [`cFSMTaskCtrl`](cFSMTaskCtrl.md) | 56 | 4 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 | [`cGroupParam`](cGroupParam.md) | 800 | 56 | [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md) |
 | [`cGroupParam::GuardData`](cGroupParam.GuardData.md) | 8 | 2 | [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md) |
 | [`cGroupParam::cID`](cGroupParam.cID.md) | 16 | 2 | [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md) |
@@ -33,6 +38,8 @@ Overviews: [Layout data classes](layout.md).
 | [`cGroupParam::stSetCondition`](cGroupParam.stSetCondition.md) | 4 | 6 | [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md) |
 | [`cLayoutPreset`](cLayoutPreset.md) | 24 | 3 | [`rLayoutPreset`](../../resource-classes/stage-and-map/rLayoutPreset.md) |
 | [`cNodeParam<rGrass::cCluster>`](cNodeParam-rGrass.cCluster.md) | 64 | 3 | [`rGrass`](../../resource-classes/stage-and-map/rGrass.md) |
+| [`cOmTreeControl`](cOmTreeControl.md) | 192 | 15 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
+| [`cPlDeadFlow`](cPlDeadFlow.md) | 48 | 7 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 | [`cResPathBase`](cResPathBase.md) | 8 | 1 | [`rEditStageParam`](../../resource-classes/stage-and-map/rEditStageParam.md), [`rStageCustom`](../../resource-classes/stage-and-map/rStageCustom.md), [`rStageCustomParts`](../../resource-classes/stage-and-map/rStageCustomParts.md), [`rStageCustomPartsEx`](../../resource-classes/stage-and-map/rStageCustomPartsEx.md), 1 more |
 | [`cResPathEx`](cResPathEx.md) | 8 | 0 | [`rEditStageParam`](../../resource-classes/stage-and-map/rEditStageParam.md), [`rStageCustom`](../../resource-classes/stage-and-map/rStageCustom.md), [`rStageCustomParts`](../../resource-classes/stage-and-map/rStageCustomParts.md), [`rStageCustomPartsEx`](../../resource-classes/stage-and-map/rStageCustomPartsEx.md), 1 more |
 | [`cSetInfo`](cSetInfo.md) | 8 | 0 | [`rLayout`](../../resource-classes/stage-and-map/rLayout.md), [`rQuestList`](../../resource-classes/game-data-other/rQuestList.md) |
@@ -66,12 +73,15 @@ Overviews: [Layout data classes](layout.md).
 | [`cSetInfoOmTreasureBox`](cSetInfoOmTreasureBox.md) | 128 | 0 | [`rLayout`](../../resource-classes/stage-and-map/rLayout.md) |
 | [`cSetInfoOmWall`](cSetInfoOmWall.md) | 208 | 2 | [`rLayout`](../../resource-classes/stage-and-map/rLayout.md) |
 | [`cSetInfoOmWarp`](cSetInfoOmWarp.md) | 184 | 8 | [`rLayout`](../../resource-classes/stage-and-map/rLayout.md) |
+| [`cStageEpvCtrl`](cStageEpvCtrl.md) | 176 | 6 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 | [`cStageMap`](cStageMap.md) | 56 | 5 | [`rStageMap`](../../resource-classes/stage-and-map/rStageMap.md) |
 | [`cStageMap::cParam`](cStageMap.cParam.md) | 48 | 4 | [`rStageMap`](../../resource-classes/stage-and-map/rStageMap.md) |
 | [`cStageToSpot`](cStageToSpot.md) | 24 | 3 | [`rStageToSpot`](../../resource-classes/stage-and-map/rStageToSpot.md) |
 | [`cStartPosArea`](cStartPosArea.md) | 16 | 2 | [`rStartPosArea`](../../resource-classes/stage-and-map/rStartPosArea.md) |
+| [`cTalkMsgData`](cTalkMsgData.md) | 80 | 7 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 | [`cTree<rGrass::cCluster>`](cTree-rGrass.cCluster.md) | 56 | 3 | [`rGrass`](../../resource-classes/stage-and-map/rGrass.md) |
 | [`cTree<rGrass::cCluster>::cNode`](cTree-rGrass.cCluster.cNode.md) | 32 | 3 | [`rGrass`](../../resource-classes/stage-and-map/rGrass.md) |
+| [`cVoiceReqTbl`](cVoiceReqTbl.md) | 24 | 2 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 | [`cWarpLocation`](cWarpLocation.md) | 40 | 9 | [`rWarpLocation`](../../resource-classes/stage-and-map/rWarpLocation.md) |
 | [`cWeatherCloudModel`](cWeatherCloudModel.md) | 48 | 8 | [`rWeatherParamInfoTbl`](../../resource-classes/stage-and-map/rWeatherParamInfoTbl.md) |
 | [`cWeatherFogInfo`](cWeatherFogInfo.md) | 48 | 6 | [`rWeatherFogInfo`](../../resource-classes/stage-and-map/rWeatherFogInfo.md) |
@@ -83,12 +93,16 @@ Overviews: [Layout data classes](layout.md).
 | [`cZoneLayout`](cZoneLayout.md) | 272 | 15 | [`rZone`](../../resource-classes/stage-and-map/rZone.md) |
 | [`cZoneLayout::cDynamicBVHMaster`](cZoneLayout.cDynamicBVHMaster.md) | 320 | 3 | [`rZone`](../../resource-classes/stage-and-map/rZone.md) |
 | [`cZoneLayout::cInGameGroupManager`](cZoneLayout.cInGameGroupManager.md) | 56 | 6 | [`rZone`](../../resource-classes/stage-and-map/rZone.md) |
+| [`cZoneUnitCtrl`](cZoneUnitCtrl.md) | 32 | 6 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
+| [`cZoneUnitCtrl::unZoneGroup`](cZoneUnitCtrl.unZoneGroup.md) | 2 | 4 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 | [`nAI::TaskPerformanceInfo`](nAI.TaskPerformanceInfo.md) | 40 | 6 | [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md) |
 | [`nAI::TaskPerformanceInfo::LOD`](nAI.TaskPerformanceInfo.LOD.md) | 24 | 3 | [`rNavigationMesh`](../../resource-classes/stage-and-map/rNavigationMesh.md) |
 | [`nCollision::cAllocaterIntermediate`](nCollision.cAllocaterIntermediate.md) | 8 | 0 | [`rZone`](../../resource-classes/stage-and-map/rZone.md) |
+| [`nDDOUtility::cArray<cZoneUnitCtrl::unZoneGroup, 8>`](nDDOUtility.cArray-cZoneUnitCtrl.unZoneGroup-8.md) | 16 | 1 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 | [`nLayout::stSplitID`](nLayout.stSplitID.md) | 4 | 5 | [`rLayout`](../../resource-classes/stage-and-map/rLayout.md), [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md) |
 | [`nLayoutGroupParam::NativeAllocInfo`](nLayoutGroupParam.NativeAllocInfo.md) | 144 | 10 | [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md) |
 | [`nMarker::cMarkerInfo`](nMarker.cMarkerInfo.md) | 80 | 4 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
+| [`nStage::stEventParam`](nStage.stEventParam.md) | 10 | 6 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 | [`nZone::ShapeInfoAABB`](nZone.ShapeInfoAABB.md) | 64 | 4 | [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md) |
 | [`nZone::ShapeInfoArea`](nZone.ShapeInfoArea.md) | 112 | 6 | [`rGUIMapSetting`](../../resource-classes/stage-and-map/rGUIMapSetting.md), [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md) |
 | [`nZone::ShapeInfoBase`](nZone.ShapeInfoBase.md) | 16 | 2 | [`rGUIMapSetting`](../../resource-classes/stage-and-map/rGUIMapSetting.md), [`rLayoutGroupParamList`](../../resource-classes/stage-and-map/rLayoutGroupParamList.md), [`rOccluderEx`](../../resource-classes/stage-and-map/rOccluderEx.md), [`rStageCustomPartsEx`](../../resource-classes/stage-and-map/rStageCustomPartsEx.md), 1 more |
@@ -99,6 +113,7 @@ Overviews: [Layout data classes](layout.md).
 | [`nZone::cContentsPool`](nZone.cContentsPool.md) | 48 | 2 | [`rZone`](../../resource-classes/stage-and-map/rZone.md) |
 | [`nZone::cContentsPool::cContentsList`](nZone.cContentsPool.cContentsList.md) | 128 | 4 | [`rZone`](../../resource-classes/stage-and-map/rZone.md) |
 | [`nZone::cLayoutElement`](nZone.cLayoutElement.md) | 88 | 16 | [`rZone`](../../resource-classes/stage-and-map/rZone.md) |
+| [`sItemManager::stRequest`](sItemManager.stRequest.md) | 152 | 16 | [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 | [`sOccluderEx::Area`](sOccluderEx.Area.md) | 72 | 5 | [`rOccluderEx`](../../resource-classes/stage-and-map/rOccluderEx.md) |
 | [`sOccluderEx::Shape`](sOccluderEx.Shape.md) | 24 | 3 | [`rOccluderEx`](../../resource-classes/stage-and-map/rOccluderEx.md) |
 

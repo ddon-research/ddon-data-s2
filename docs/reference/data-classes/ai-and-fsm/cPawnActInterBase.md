@@ -27,6 +27,8 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 - `cPawnActInterface::addPawnActInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterface::addPawnActInterPre` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 - `cPawnActInterface::getActiveActInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterface::reqBreakActInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterface::updateActInterfacePre` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
 
 ## Related
 

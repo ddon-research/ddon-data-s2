@@ -9,7 +9,7 @@
 | Size | 96 bytes (0x60), a class |
 | Header | `recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.h` |
 | Held by | `cDDMaterialCtrl::mMaterialMode_Color` |
-| Reached from | [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
+| Reached from | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
 
 ## Fields
 
@@ -23,7 +23,7 @@
 
 ## Values
 
-The reconstruction's own `load` ran over 3 files of the resource classes that hold `cDDMaterialCtrl::cShaderDataMaterialColor`; no value of `cDDMaterialCtrl::cShaderDataMaterialColor` is recorded from them. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,041 files of the resource classes that hold `cDDMaterialCtrl::cShaderDataMaterialColor`; no value of `cDDMaterialCtrl::cShaderDataMaterialColor` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
@@ -32,7 +32,7 @@ No function outside the class's own methods names it.
 ## Related
 
 - Base: [`cDDMaterialCtrl::cShaderDataMaterial`](cDDMaterialCtrl.cShaderDataMaterial.md)
-- The resource classes: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+- The resource classes: [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->
 

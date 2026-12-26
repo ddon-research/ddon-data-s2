@@ -93,6 +93,8 @@ No data members.
 
 ### Readers
 
+- `sEnemyManager::createResource` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
+- `sEnemyManager::isCategoryActive` (`recompilation/src/DD_ONLINE/prog/sEnemyManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmBaseInfoSv`, which the export leaves out
 
 <!-- data-model:generated end -->

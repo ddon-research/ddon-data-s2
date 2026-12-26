@@ -89,6 +89,7 @@ No data members.
 - `cpJointEx2::setResource` (`recompilation/src/DD_ONLINE/prog/cpJointEx2.cpp`)
 - `rTbl2<cJointEx2>::allocData` (`recompilation/src/DD_ONLINE/prog/rJointEx2.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rJointEx2`, which the export leaves out
+- `uDDOActorModelEm::initEnemy` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelEm.cpp`)
 
 <!-- data-model:generated end -->
 

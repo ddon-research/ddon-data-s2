@@ -169,9 +169,9 @@ No data members.
 - `cCamExParamTps2::createCamImpInstance` (`recompilation/src/DD_ONLINE/prog/cCameraGameTps.cpp`)
 - `cCamExParamTps::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameTps.cpp`)
 - `cCamExParamTps::createCamImpInstance` (`recompilation/src/DD_ONLINE/prog/cCameraGameTps.cpp`)
+- `cCamImpBase::createProperty` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
 - `cCamImpBase::getCameraTarget` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
-- `cCamImpBase::setEndInterporate` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
-- and 19 more
+- and 25 more
 
 <!-- data-model:generated end -->
 

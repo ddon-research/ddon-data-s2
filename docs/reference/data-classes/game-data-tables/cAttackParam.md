@@ -192,23 +192,23 @@ And 35 fields more.
 - `cHitNode::getAttackParamFromAttackNo` (`recompilation/src/DD_ONLINE/prog/cHitNode.cpp`)
 - `cHitNode::setAttackParam` (`recompilation/src/DD_ONLINE/prog/cHitNode.cpp`)
 - `cHitNode::setAttackParamFromAttackNo` (`recompilation/src/DD_ONLINE/prog/cHitNode.cpp`)
+- `cpActionManager::checkPriority` (`recompilation/src/DD_ONLINE/prog/cpActionManager.cpp`)
+- `cpCatchCtrl::callbackCatchHit` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
 - `cpCatchCtrl::catchHitGroupOther` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
 - `cpCatchCtrl::catchHitGroupPlayer` (`recompilation/src/DD_ONLINE/prog/cpCatchCtrl.cpp`)
 - `cpEnemyReact::checkCountConditions` (`recompilation/src/DD_ONLINE/prog/cpEnemyReact.cpp`)
+- `cpErosionEnemy::callbackDamageAfter_apply` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemy.cpp`)
+- `cpHpDamageCtrl::calcBlowShrink` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::calcFinalAttack` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::checkShrinkBlow` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `cpHpDamageCtrl::makeDamageAdj` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::playDamageSe` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `cpJob02::callbackAttackTest` (`recompilation/src/DD_ONLINE/prog/cpJob02.cpp`)
 - `cpJob02::callbackCatch_Shl` (`recompilation/src/DD_ONLINE/prog/cpJob02.cpp`)
 - `cpJob02::callbackCatch_sub` (`recompilation/src/DD_ONLINE/prog/cpJob02.cpp`)
 - `cpJob07::replaceHitInfo_CUSTOM_14` (`recompilation/src/DD_ONLINE/prog/cpJob07.cpp`)
 - `cpJob10::callbackCaughtTest` (`recompilation/src/DD_ONLINE/prog/cpjob10.cpp`)
-- `cpJob10::callbackDamageTest` (`recompilation/src/DD_ONLINE/prog/cpjob10.cpp`)
-- `cpObjCollisionBase::createNodeCore` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
-- `cpObjCollisionBase::createNodeFromIndex` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
-- `cpObjCollisionBase::setAttackParam` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
-- `cpOcdCtrl::callbackDamageAfter_apply` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
-- `cpShakeCtrl::shake` (`recompilation/src/DD_ONLINE/prog/cpShakeCtrl.cpp`)
-- `rAttackParam::loadCore` (`recompilation/src/DD_ONLINE/prog/rAttackParam.cpp`)
-- and 22 more
+- and 46 more
 
 ## Related
 

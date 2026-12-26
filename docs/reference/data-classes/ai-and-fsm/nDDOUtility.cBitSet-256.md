@@ -24,6 +24,8 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 ## Where the code reads it
 
 - `cPawnActInterActBindAnchor::load` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPrioThkCmdIsOrder::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `isAIPawnOrder` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
 - `rPriorityThink::loadData` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 
 ## Related

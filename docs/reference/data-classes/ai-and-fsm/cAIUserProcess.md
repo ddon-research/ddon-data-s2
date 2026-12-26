@@ -37,6 +37,7 @@ The reconstruction's own `load` ran over 1,826 files of the resource classes tha
 
 ## Where the code reads it
 
+- `cAISvUserProcess::addContainer` (`recompilation/src/XFramework/cAISvUserProcess.cpp`)
 - `cAIUserProcessContainer::addProcess` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
 - `cAIUserProcessContainer::eraseProcessAll` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
 - `cAIUserProcessContainer::getProcess` (`recompilation/src/XFramework/cAIUserProcess.cpp`)

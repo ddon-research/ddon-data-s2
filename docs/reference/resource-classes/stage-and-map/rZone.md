@@ -199,6 +199,8 @@ A class of 4 bytes (0x4); no base.
 
 - `AreaHitShape::getZone` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
 - `AreaHitShape::setZone` (`recompilation/src/DD_ONLINE/prog/cAreaHit.cpp`)
+- `aStage::loadResStageEffect` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
+- `aStage::loadResStageWeather` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `cSoundGeneratorLayoutInfo::setContentsIndex` (`recompilation/src/DD_ONLINE/prog/uSoundGenerator.cpp`)
 - `cSoundGeneratorListener::notified` (`recompilation/src/DD_ONLINE/prog/uSoundGenerator.cpp`)
 - `cSoundLayoutInfo::getOriginalShape` (`recompilation/src/DD_ONLINE/prog/uSoundZoneBase.cpp`)
@@ -211,18 +213,16 @@ A class of 4 bytes (0x4); no base.
 - `cZoneListenerEffectColor::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerEffect.cpp`)
 - `cZoneListenerEffectEFL::getLayoutElement` (`recompilation/src/DD_ONLINE/prog/cZoneListenerEffect.cpp`)
 - `cZoneListenerEffectEFL::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerEffect.cpp`)
+- `cZoneListenerEx::getLayoutElement` (`recompilation/src/XFramework/cZoneListener.cpp`)
+- `cZoneListenerEx::notified` (`recompilation/src/XFramework/cZoneListener.cpp`)
+- `cZoneListenerEx::registerLayoutContents` (`recompilation/src/XFramework/cZoneListener.cpp`)
 - `cZoneListenerLight::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerLight.cpp`)
 - `cZoneMultiListener::notified` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
 - `cZoneMultiStack::addZone` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
 - `cZoneMultiStack::createZoneContactInfo` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
 - `cZoneMultiStack::isContactShape` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
 - `cZoneMultiStackNode::setZone` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
-- `cZoneUnitCtrl::callbackNotified` (`recompilation/src/DD_ONLINE/prog/cZoneUnitCtrl.cpp`)
-- `nCollision::cCollisionNodeGroup::registDynamicBVHNode` (`recompilation/src/XFramework/nCollisionNode.cpp`)
-- `nSoundZone::getContentsFromLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
-- `nSoundZone::getContentsFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
-- `nSoundZone::getLayoutInfoFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
-- and 111 more
+- and 154 more
 
 <!-- data-model:generated end -->
 

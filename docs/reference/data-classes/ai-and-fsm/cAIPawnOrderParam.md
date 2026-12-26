@@ -45,13 +45,17 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cPrioThkCmd::isEnableActInterSupportSameElemWithOrder` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdRetActInter::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdRetOrder::findPawnAIAction` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetOn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::updateEnableActInterface` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `rAIPawnOrder::loadCore` (`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.cpp`)
 - `rAIPawnOrder::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.cpp`)
 - `rTbl2<cAIPawnOrderParam>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.cpp`)
 - `sAIPawnSys::getPawnOrderFormId` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
+- `sAIPawnSys::reqPawnOrder` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
+- `sAIPawnSys::sendPawnOrder` (`recompilation/src/DD_ONLINE/prog/sAIPawnSys.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAIPawnOrder`, which the export leaves out
 
 ## Related

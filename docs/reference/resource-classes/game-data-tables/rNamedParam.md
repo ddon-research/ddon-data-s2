@@ -118,6 +118,7 @@ No data members.
 - `sSetManager::getNamedMessage` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rNamedParam`, which the export leaves out
 - `uCharacter::getNamedParam` (`recompilation/src/DD_ONLINE/prog/uCharacter.cpp`)
+- `uCharacter::makeOcdAttackInfoCom` (`recompilation/src/DD_ONLINE/prog/uCharacter.cpp`)
 
 <!-- data-model:generated end -->
 

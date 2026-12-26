@@ -94,6 +94,7 @@ No data members.
 ### Readers
 
 - `sOmManager::getGatheringItem` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::loadCommonRes` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rGatheringItem`, which the export leaves out
 
 <!-- data-model:generated end -->

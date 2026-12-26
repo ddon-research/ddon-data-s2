@@ -34,6 +34,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `nFurnitureMenuFlow::cFurnitureGroupListItems::getCameraNo` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
 - `rFurnitureGroup::loadData` (`recompilation/src/DD_ONLINE/prog/rFurnitureItem.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rFurnitureGroup`, which the export leaves out
 

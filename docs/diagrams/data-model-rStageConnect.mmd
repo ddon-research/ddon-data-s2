@@ -1,25 +1,127 @@
 classDiagram
     direction BT
     class n0["rStageConnect"]
-    class n1["nMarker::cMarkerInfo"]
-    class n2["rStageConnect::Connect"]
-    class n3["rStageConnect::Connect::MyDTI"]
-    class n4["rStageConnect::Data"]
-    class n5["rStageConnect::Data::MyDTI"]
-    class n6["rStageConnect::MyDTI"]
-    class n7["MtDTI"]
-    class n8["MtObject"]
+    class n1["aStage"]
+    class n2["aStage::GuardData"]
+    class n3["cArcLoaderBase"]
+    class n4["cArea"]
+    class n5["cEfcHandle"]
+    class n6["cFSMTaskCtrl"]
+    class n7["cOmParam"]
+    class n8["cOmTreeControl"]
+    class n9["cPlDeadFlow"]
+    class n10["cStageEpvCtrl"]
+    class n11["cTalkMsgData"]
+    class n12["cVoiceReqTbl"]
+    class n13["cZoneUnitCtrl"]
+    class n14["cZoneUnitCtrl::unZoneGroup"]
+    class n15["nDDOUtility::cArray#lt;cZoneUnitCtrl::unZoneGroup, 8#gt;"]
+    class n16["nDDOUtility::cBitSet#lt;128#gt;"]
+    class n17["nMarker::cMarkerInfo"]
+    class n18["nStage::stEventParam"]
+    class n19["rStageConnect::Connect"]
+    class n20["rStageConnect::Connect::MyDTI"]
+    class n21["rStageConnect::Data"]
+    class n22["rStageConnect::Data::MyDTI"]
+    class n23["rStageConnect::MyDTI"]
+    class n24["sItemManager::stRequest"]
+    class n25["MtDTI"]
+    class n26["MtObject"]
+    class n27["rArchive"]
+    class n28["rCaughtInfoParam"]
+    class n29["rCollision"]
+    class n30["rDeformWeightMap"]
+    class n31["rEffectProvider"]
+    class n32["rGUIMessage"]
+    class n33["rJointInfo"]
+    class n34["rModel"]
+    class n35["rMotionList"]
+    class n36["rMsgSet"]
+    class n37["rObjCollision"]
+    class n38["rOccluderEx"]
+    class n39["rRigidBody"]
+    class n40["rSituationMsgCtrl"]
+    class n41["rSoundAttributeSe"]
+    class n42["rSoundMotionSe"]
+    class n43["rSoundRequest"]
+    class n44["rSoundStreamRequest"]
+    class n45["rStageInfo"]
+    class n46["rStartPos"]
+    class n47["rSwingModel"]
+    class n48["rWaypoint"]
+    class n49["rZone"]
     n0 ..> n1 : creates
-    n0 --> n2 : mpConnectionArray
-    n0 ..> n3 : creates
-    n0 --> n4 : mpConnectorArray
-    n0 ..> n5 : creates
-    n0 ..> n6 : creates
-    n1 --|> n8
-    n2 --|> n8
-    n3 --|> n7
-    n4 --|> n8
-    n5 --|> n7
-    n6 --|> n7
-    cssClass "n0,n1,n2,n3,n4,n5,n6" application
-    cssClass "n7,n8" framework
+    n0 ..> n17 : creates
+    n0 --> n19 : mpConnectionArray
+    n0 ..> n20 : creates
+    n0 --> n21 : mpConnectorArray
+    n0 ..> n22 : creates
+    n0 ..> n23 : creates
+    n1 --> n0 : mpStageConnect
+    n1 *-- n2 : mGuardData
+    n1 *-- n3 : mLotArcTicket, mEvArcTicket, mTelopArcTicket +1
+    n1 --|> n4
+    n1 --> n6 : mpFSMTaskCtrl
+    n1 *-- n8 : mOmTreeCtrl
+    n1 *-- n9 : mPlDeadFlow
+    n1 *-- n10 : mStageEpvCtrl
+    n1 --> n11 : mpStageMsgData, mpFSMEventMsgData
+    n1 *-- n16 : mLocationFlag
+    n1 *-- n18 : mExecEventParam
+    n1 --> n24 : mpReq
+    n1 --> n38 : mprOCC
+    n1 --> n41 : mprSoundAttribute
+    n1 --> n44 : mpEventStream
+    n1 --> n45 : mpStageInfo
+    n1 --> n46 : mprStartPos
+    n1 --> n48 : mpWaypoint
+    n3 --|> n26
+    n3 --> n27 : mppArc
+    n4 --|> n26
+    n4 --> n27 : mpShaderArchive
+    n5 --> n5 : mpNext
+    n5 --|> n26
+    n6 --> n1 : mpStage
+    n6 --|> n26
+    n7 --|> n26
+    n7 *-- n28 : mrCaught
+    n7 *-- n29 : mrCollision
+    n7 *-- n30 : mrSoftBody, mrBrSoftBody
+    n7 *-- n31 : mrEffectProvider
+    n7 *-- n33 : mrJointInfo
+    n7 *-- n34 : mrModel, mrBrModel
+    n7 *-- n35 : mrMotionList
+    n7 *-- n37 : mrObjCollision
+    n7 *-- n39 : mrRigidBody, mrBrRigidBody
+    n7 *-- n42 : mrSoundMotionSe
+    n7 *-- n43 : mrSoundRequest
+    n7 *-- n47 : mrSwingModel
+    n7 *-- n49 : mrZone, mrOmZone
+    n8 --> n7 : mpOmParam
+    n8 *-- n13 : mZoneUnitCtrl
+    n8 --|> n26
+    n8 *-- n29 : mprSbc
+    n9 --|> n26
+    n10 *-- n5 : mStageEfcHandle
+    n10 --|> n26
+    n10 *-- n31 : mpEpv
+    n11 *-- n12 : mVoiceReqData
+    n11 --|> n26
+    n11 --> n32 : mpMsgData
+    n11 --> n36 : mpMsgSetData
+    n11 --> n40 : mpSituation
+    n12 --|> n26
+    n12 --> n44 : mpRequest
+    n13 *-- n15 : mLocalGroupID
+    n13 --|> n26
+    n15 *-- n14 : elems
+    n17 --|> n26
+    n19 --|> n26
+    n20 --|> n25
+    n21 --|> n26
+    n22 --|> n25
+    n23 --|> n25
+    n24 --|> n26
+    cssClass "n0,n1,n2,n3,n4,n5,n6,n7,n8,n9,n10,n11,n12,n13,n14,n15,n16,n17,n18,n19,n20,n21,n22,n23,n24" application
+    cssClass "n25,n26" framework
+    cssClass "n27,n28,n29,n30,n31,n32,n33,n34,n35,n36,n37,n38,n39,n40,n41,n42,n43,n44,n45,n46,n47,n48,n49" data

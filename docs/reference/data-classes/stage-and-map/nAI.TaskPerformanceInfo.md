@@ -28,6 +28,7 @@ The reconstruction's own `load` ran over 438 files of the resource classes that 
 
 ## Where the code reads it
 
+- `sAI::createTaskPerformanceInfoList` (`recompilation/src/XFramework/sAI.cpp`)
 - `sAI::getTaskPerformanceInfo` (`recompilation/src/XFramework/sAI.cpp`)
 - `sAI::searchTaskPerformanceInfo` (`recompilation/src/XFramework/sAI.cpp`)
 - `sAI::setTaskPerformanceInfo` (`recompilation/src/XFramework/sAI.cpp`)

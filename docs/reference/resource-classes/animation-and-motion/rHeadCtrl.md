@@ -104,6 +104,7 @@ No data members.
 - `rTbl2<cHeadCtrl>::allocData` (`recompilation/src/DD_ONLINE/prog/rHeadCtrl.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rHeadCtrl`, which the export leaves out
 - `uHuman::initHeadCtrl` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
+- `uNpc::setHeadCtrl` (`recompilation/src/DD_ONLINE/prog/uNpc.cpp`)
 
 <!-- data-model:generated end -->
 

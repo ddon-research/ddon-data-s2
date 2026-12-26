@@ -55,13 +55,16 @@ The reconstruction's own `load` ran over 6,491 files of the resource classes tha
 - `rCollision::clear` (`recompilation/src/XFramework/rCollision.cpp`)
 - `rCollision::loadCore` (`recompilation/src/XFramework/rCollision.cpp`)
 - `rCollision::releasePartsBroadPhaseData` (`recompilation/src/XFramework/rCollision.cpp`)
+- `rCollisionHeightField::load` (`recompilation/src/XFramework/rCollisionHeightField.cpp`)
 - `rZone::bulkMemoryAllocate` (`recompilation/src/XFramework/rZone.cpp`)
 - `rZone::cGroupManager::deleteWorkMember` (`recompilation/src/XFramework/rZone.cpp`)
 - `rZone::cGroupManager::loadBeforeAllocateAlign16` (`recompilation/src/XFramework/rZone.cpp`)
 - `rZone::cMemoryHeader::importMemoryInfo` (`recompilation/src/XFramework/rZone.cpp`)
 - `rZone::clear` (`recompilation/src/XFramework/rZone.cpp`)
 - `rZone::divideMemory` (`recompilation/src/XFramework/rZone.cpp`)
+- `sZone::moveListenerMainForRuntimeAll` (`recompilation/src/XFramework/sZone.cpp`)
 - `sZone::moveListenerMainForRuntimeGrid` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::moveListenerMainForRuntimeGroup` (`recompilation/src/XFramework/sZone.cpp`)
 
 ## Related
 

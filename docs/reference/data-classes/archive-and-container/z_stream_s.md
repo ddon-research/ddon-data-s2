@@ -37,6 +37,9 @@ The reconstruction's own `load` ran over 18,918 files of the resource classes th
 ## Where the code reads it
 
 - `rArchive::DecompressStream::read` (`recompilation/src/XFramework/rArchive.cpp`)
+- `sResource::DecompressStream::DecompressStream` (`recompilation/src/XFramework/sResource.cpp`)
+- `sResource::DecompressStream::read` (`recompilation/src/XFramework/sResource.cpp`)
+- `sResource::DecompressStream::~DecompressStream` (`recompilation/src/XFramework/sResource.cpp`)
 
 ## Related
 

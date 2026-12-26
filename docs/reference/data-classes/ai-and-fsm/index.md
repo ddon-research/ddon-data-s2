@@ -1,7 +1,7 @@
 # AI and FSM data classes
 
 <!-- data-model:generated begin -->
-This page lists the classes the [AI and FSM](../../resource-classes/ai-and-fsm/index.md) resource classes hold their data in: 33 classes reached from 11 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
+This page lists the classes the [AI and FSM](../../resource-classes/ai-and-fsm/index.md) resource classes hold their data in: 33 classes reached from 12 resource classes. Generated from the reconstruction's layout records; do not edit by hand.
 
 | Class | Size | Fields | Reached from |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ This page lists the classes the [AI and FSM](../../resource-classes/ai-and-fsm/i
 | [`kTHINKDATA`](kTHINKDATA.md) | 168 | 28 | [`rkThinkData`](../../resource-classes/ai-and-fsm/rkThinkData.md) |
 | [`nDDOUtility::cBitSet<10>`](nDDOUtility.cBitSet-10.md) | 4 | 1 | [`rAIPawnAutoMotionTbl`](../../resource-classes/ai-and-fsm/rAIPawnAutoMotionTbl.md), [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md) |
 | [`nDDOUtility::cBitSet<11>`](nDDOUtility.cBitSet-11.md) | 4 | 1 | [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md) |
-| [`nDDOUtility::cBitSet<128>`](nDDOUtility.cBitSet-128.md) | 16 | 1 | [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md), [`rAIPawnOrder`](../../resource-classes/ai-and-fsm/rAIPawnOrder.md), [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md) |
+| [`nDDOUtility::cBitSet<128>`](nDDOUtility.cBitSet-128.md) | 16 | 1 | [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md), [`rAIPawnOrder`](../../resource-classes/ai-and-fsm/rAIPawnOrder.md), [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md), [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 | [`nDDOUtility::cBitSet<14>`](nDDOUtility.cBitSet-14.md) | 4 | 1 | [`rAIPawnSkillParamTbl`](../../resource-classes/ai-and-fsm/rAIPawnSkillParamTbl.md) |
 | [`nDDOUtility::cBitSet<22>`](nDDOUtility.cBitSet-22.md) | 4 | 1 | [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md) |
 | [`nDDOUtility::cBitSet<256>`](nDDOUtility.cBitSet-256.md) | 32 | 1 | [`rPriorityThink`](../../resource-classes/ai-and-fsm/rPriorityThink.md) |

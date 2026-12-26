@@ -75,6 +75,7 @@ No data members.
 
 ### Readers
 
+- `cContextInstHm::cContextInstHm` (`recompilation/src/DD_ONLINE/prog/cContextInstance.cpp`)
 - `cContextInterface::getCharacterEdit` (`recompilation/src/DD_ONLINE/prog/cContextInterface.cpp`)
 - `cNetGameServer::copyEditInfo` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `cNetGameServer::updateCharacterEditInfo` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
@@ -82,25 +83,24 @@ No data members.
 - `cPlayerLoadManager::loadRequest` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
 - `cSeedGameSvConnection::OnPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `cSeedGameSvConnection::OnPacket_S2C_UPDATE_PAWN_EDIT_PARAM_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cpCharacterEdit::calcMe` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::calcMimi` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::calcShitahoho` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::calcUehoho` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::createBodyPresetResource` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::getMuscle` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::setResource` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::setupBeard` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::updateAll` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `sNpcManager::npcSyncLoad` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sPlayerManager::playerSyncLoadCoreSub` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
 - `sSavedataExt::saveEditData` (`recompilation/src/DD_ONLINE/prog/sSavedataExt.cpp`)
+- `sSoundExt::requestPresetChatVoice` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 - `uCharacterEdit::applyRedoUndo` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::checkDiffEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::checkGoldStoneSaveMove` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::getEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::getEditParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::getEditValue` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::getEditValueParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::getPropertyEditParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::loadEditData` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::randamFace` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::searchDiffEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- and 11 more
+- and 26 more
 
 <!-- data-model:generated end -->
 

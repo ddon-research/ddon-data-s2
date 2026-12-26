@@ -25,6 +25,8 @@ The reconstruction's own `load` ran over 1,826 files of the resource classes tha
 
 ## Where the code reads it
 
+- `cAIFSM::Core::checkNodeTransition` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSMNode::copy` (`recompilation/src/XFramework/rAIFSM.cpp`)
 - `cAIFSMNode::createLinkList` (`recompilation/src/XFramework/rAIFSM.cpp`)
 - `cAIFSMNode::getLink` (`recompilation/src/XFramework/rAIFSM.cpp`)
 - `cAIFSMNode::setLink` (`recompilation/src/XFramework/rAIFSM.cpp`)

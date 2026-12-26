@@ -101,6 +101,8 @@ No data members.
 
 - `cQuestResourceManager::getJobMasterCtrlData` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `cQuestResourceManager::initGame` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `cTalkStateJobMaster::update` (`recompilation/src/DD_ONLINE/prog/cTalkStateJobMaster.cpp`)
+- `sNpcManager::getJobMasterState` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sQuestManagerExt::getJobMasterCtrlData` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rJobMasterCtrl`, which the export leaves out
 

@@ -106,6 +106,7 @@ No data members.
 ### Readers
 
 - `sAreaExt::convertStageIndex` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
+- `sAreaExt::getRecommendLevel` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
 - `sAreaExt::isExistStage` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
 - `sAreaExt::jumpStage` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)
 - `sAreaExt::loadResource` (`recompilation/src/DD_ONLINE/prog/sAreaExt.cpp`)

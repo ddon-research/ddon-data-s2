@@ -62,6 +62,7 @@ The names come from the game's message files (`enemy_name.gmd`), joined to the i
 ## Where the code reads it
 
 - `rLargeCameraParam::loadData` (`recompilation/src/DD_ONLINE/prog/rLargeCameraParam.cpp`)
+- `sCameraExt::getLargeCameraRange` (`recompilation/src/DD_ONLINE/prog/sCameraExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rLargeCameraParam`, which the export leaves out
 
 ## Related

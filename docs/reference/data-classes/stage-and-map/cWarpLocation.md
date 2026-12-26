@@ -49,6 +49,8 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `sGUIExt::getWarpInfo` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rWarpLocation`, which the export leaves out
 - `uGUINewspaper::questwarpCallBack` (`recompilation/src/DD_ONLINE/prog/uGUINewspaper.cpp`)
+- `uGUIRimWarp::callbackGetWarpPointList` (`recompilation/src/DD_ONLINE/prog/uGUIRimWarp.cpp`)
+- `uGUIRimWarp::getPosNo` (`recompilation/src/DD_ONLINE/prog/uGUIRimWarp.cpp`)
 
 ## Related
 

@@ -29,6 +29,7 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 ## Where the code reads it
 
 - `cDynamicBVHCollision::applyWorldOffsetCore` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
+- `cDynamicBVHCollision::createNewNodeForLeaf` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
 - `cDynamicBVHCollision::createNewNodeForNode` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
 - `cDynamicBVHCollision::deleteTreeAllCore` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
 - `cDynamicBVHCollision::insertLeaf` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
@@ -36,11 +37,23 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 - `cDynamicBVHCollision::splitAndStockNode` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
 - `cDynamicBVHCollision::unregistAllCore` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
 - `cDynamicBVHCollision::updateLeaf` (`recompilation/src/XFramework/cDynamicBVHCollision.cpp`)
+- `cZoneLayout::cDynamicBVHMaster::update` (`recompilation/src/XFramework/cZoneLayout.cpp`)
 - `nCollision::cCollisionNodeGroup::registDynamicBVHNode` (`recompilation/src/XFramework/nCollisionNode.cpp`)
-- `sCollision::cSbcArrayBP::runReserveInfoRCollisionMatrixIdentity` (`recompilation/src/XFramework/sCollision.cpp`)
-- `sCollision::cSbcSkinMesh::runUnregisterUnitReserveAll` (`recompilation/src/XFramework/sCollision.cpp`)
-- `sScene::attachNode` (`recompilation/src/XFramework/sScene.cpp`)
-- `sScene::detachNode` (`recompilation/src/XFramework/sScene.cpp`)
+- `sCollision::ColliderPassiveNodeInfo::getDBVTNode` (`recompilation/src/XFramework/sCollisionCollider.cpp`)
+- `sCollision::ColliderPassiveNodeInfo::getDBVTNode` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
+- `sCollision::ColliderPassiveNodeInfo::getDBVTNode` (`recompilation/src/XFramework/sCollisionSbcObject.cpp`)
+- `sCollision::ColliderPassiveNodeInfo::setDBVTNode` (`recompilation/src/XFramework/sCollisionCollider.cpp`)
+- `sCollision::ColliderPassiveNodeInfo::setDBVTNode` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
+- `sCollision::NodeList::setupContinuousData_Add` (`recompilation/src/XFramework/sCollisionCollider.cpp`)
+- `sCollision::NodeList::setupContinuousData_Remove` (`recompilation/src/XFramework/sCollisionCollider.cpp`)
+- `sCollision::NodeList::setupContinuousData_Update` (`recompilation/src/XFramework/sCollisionCollider.cpp`)
+- `sCollision::NodeList::setupNodeGroup` (`recompilation/src/XFramework/sCollisionCollider.cpp`)
+- `sCollision::Sbc::Parts::setDBVTNode` (`recompilation/src/XFramework/sCollisionCollider.cpp`)
+- `sCollision::Sbc::Parts::setDBVTNode` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
+- `sCollision::Sbc::setDBVTNode` (`recompilation/src/XFramework/sCollisionCollider.cpp`)
+- `sCollision::Sbc::setDBVTNode` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
+- `sCollision::SbcObject::cRegisterInfo::getDBVTNode` (`recompilation/src/XFramework/sCollisionCollider.cpp`)
+- and 9 more
 
 ## Related
 

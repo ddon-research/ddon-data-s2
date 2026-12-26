@@ -27,6 +27,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 
 ## Where the code reads it
 
+- `aStage::stopMoveUnitOm` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `rEventParam::loadData` (`recompilation/src/DD_ONLINE/prog/rEventParam.cpp`)
 - `sOmManager::startCutscene` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEventParam`, which the export leaves out

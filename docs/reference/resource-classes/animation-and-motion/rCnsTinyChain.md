@@ -165,6 +165,7 @@ No data members.
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCnsTinyChain`, which the export leaves out
 - `uCnsTinyChain::setCnsTinyChainRes` (`recompilation/src/XFramework/uCnsTinyChain.cpp`)
 - `uCnsTinyChain::setResource` (`recompilation/src/XFramework/uCnsTinyChain.cpp`)
+- `uDDOActorModelEm::initEnemy` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelEm.cpp`)
 
 <!-- data-model:generated end -->
 

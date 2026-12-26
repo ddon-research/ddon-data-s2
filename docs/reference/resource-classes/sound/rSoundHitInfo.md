@@ -104,7 +104,9 @@ No data members.
 
 ### Readers
 
+- `cpHpDamageCtrl::callDamageSe` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `sSoundExt::getHitSeTableResource` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- `sSoundExt::loadHitSeTableResource` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 
 <!-- data-model:generated end -->
 

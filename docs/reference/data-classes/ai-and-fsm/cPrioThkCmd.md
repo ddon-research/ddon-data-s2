@@ -21,6 +21,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 
 ## Where the code reads it
 
+- `cPrioThkCode::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rPriorityThink`, which the export leaves out
 
 ## Related

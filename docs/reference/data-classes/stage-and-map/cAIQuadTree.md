@@ -27,6 +27,7 @@ The reconstruction's own `load` ran over 438 files of the resource classes that 
 ## Where the code reads it
 
 - `cAISvNavPathFinding::setTree` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
+- `cAISvWayPathFinding::setTree` (`recompilation/src/XFramework/cAISvPathFinding.cpp`)
 - `rNavigationMesh::loadNavigation` (`recompilation/src/XFramework/rNavigationMesh.cpp`)
 
 ## Related

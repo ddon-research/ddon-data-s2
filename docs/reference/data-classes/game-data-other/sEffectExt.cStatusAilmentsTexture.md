@@ -9,7 +9,7 @@
 | Size | 24 bytes (0x18), a class |
 | Header | `recompilation/src/DD_ONLINE/prog/sEffectExt.h` |
 | Held by | `cDDMaterialCtrl::cShaderDataStatusAilments::mpTexture` |
-| Reached from | [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
+| Reached from | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
 
 ## Fields
 
@@ -21,7 +21,7 @@
 
 ## Values
 
-The reconstruction's own `load` ran over 3 files of the resource classes that hold `sEffectExt::cStatusAilmentsTexture`; no value of `sEffectExt::cStatusAilmentsTexture` is recorded from them. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,041 files of the resource classes that hold `sEffectExt::cStatusAilmentsTexture`; no value of `sEffectExt::cStatusAilmentsTexture` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
@@ -29,7 +29,7 @@ The reconstruction's own `load` ran over 3 files of the resource classes that ho
 
 ## Related
 
-- The resource classes: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+- The resource classes: [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->
 

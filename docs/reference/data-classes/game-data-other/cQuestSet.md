@@ -34,6 +34,7 @@ The reconstruction's own `load` ran over 479 files of the resource classes that 
 
 - `cQuestUnitGroup::createNpc` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
 - `cQuestUnitGroup::createOm` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
+- `cQuestUnitGroup::move` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
 - `cQuestUnitGroup::updateNpc` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
 - `cQuestUnitGroup::updateOm` (`recompilation/src/DD_ONLINE/prog/cQuestUnitManager.cpp`)
 

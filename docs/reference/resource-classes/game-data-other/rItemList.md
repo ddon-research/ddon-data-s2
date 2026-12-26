@@ -972,7 +972,7 @@ No data members.
 - `cEquipData::calcFallDefenceDefUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
 - `cEquipData::calcFallFireDefUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
 - `cEquipData::calcFallFireSavUpElement` (`recompilation/src/DD_ONLINE/prog/cEquipData.cpp`)
-- and 132 more
+- and 189 more
 
 <!-- data-model:generated end -->
 

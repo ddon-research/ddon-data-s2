@@ -34,6 +34,8 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 - `rNpcMeetingPlace::loadData` (`recompilation/src/DD_ONLINE/prog/rNpcMeetingPlace.cpp`)
 - `sNpcManager::getMeetingPlace` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sQuestManagerExt::getCycleContentEntryStage` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
+- `sQuestManagerExt::getCycleContentEntryStartPos` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
 - `sQuestManagerExt::getEndContentEntryStage` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
 - `sQuestManagerExt::getEndContentEntryStartPos` (`recompilation/src/DD_ONLINE/prog/sQuestManagerExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rNpcMeetingPlace`, which the export leaves out

@@ -31,6 +31,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 ## Where the code reads it
 
 - `rAIPawnAutoMotionTbl::getData` (`recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.cpp`)
+- `rAIPawnAutoMotionTbl::isMatchMotType` (`recompilation/src/DD_ONLINE/prog/rAIPawnAutoWordTbl.cpp`)
 - `sAIPawnTalkMgr::lotAIPawnTalkMotioin` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
 - `sAIPawnTalkMgr::lotAIPawnTalkWaitFrame` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
 - `sAIPawnTalkMgr::lotPawnTalkMotNode` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)

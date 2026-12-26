@@ -90,6 +90,7 @@ No data members.
 
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCharacterEditCameraParam`, which the export leaves out
 - `uCharacterEditCameraBase::getCameraParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEditCameraBase::updateCameraData` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterSelectCamera::updateCameraParam` (`recompilation/src/DD_ONLINE/prog/uCharacterSelect.cpp`)
 
 <!-- data-model:generated end -->

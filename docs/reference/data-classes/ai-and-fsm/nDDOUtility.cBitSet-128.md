@@ -8,8 +8,8 @@
 | Base chain | `nDDOUtility::cBitSet<128>` |
 | Size | 16 bytes (0x10), a class |
 | Header | `recompilation/src/DD_ONLINE/prog/nDDOUtility.h` |
-| Held by | `cAIPawnEmNode::mDisableAttrFlag`, `cAIPawnEmNode::mWeakAttrFlag`, `cAIPawnOrderParam::mOrderAttrActGroup`, `cPawnAIAction::mGroup` |
-| Reached from | [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md), [`rAIPawnOrder`](../../resource-classes/ai-and-fsm/rAIPawnOrder.md), [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md) |
+| Held by | `aStage::mLocationFlag`, `cAIPawnEmNode::mDisableAttrFlag`, `cAIPawnEmNode::mWeakAttrFlag`, `cAIPawnOrderParam::mOrderAttrActGroup`, `cPawnAIAction::mGroup` |
+| Reached from | [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md), [`rAIPawnOrder`](../../resource-classes/ai-and-fsm/rAIPawnOrder.md), [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md), [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md) |
 
 ## Fields
 
@@ -19,7 +19,7 @@
 
 ## Values
 
-The reconstruction's own `load` ran over 359 files of the resource classes that hold `nDDOUtility::cBitSet<128>`; no value of `nDDOUtility::cBitSet<128>` is recorded from them. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 405 files of the resource classes that hold `nDDOUtility::cBitSet<128>`; no value of `nDDOUtility::cBitSet<128>` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
@@ -27,14 +27,23 @@ The reconstruction's own `load` ran over 359 files of the resource classes that 
 - `cPawnAIAction::isActInterGroup` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
 - `cPawnAIAction::load` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
 - `cPrioThkCmd::addEnableActID` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmd::isEnableActInterSupportSameElemWithOrder` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `convAIPawnElementGroupFlagToEnum` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
+- `convertAIPawnActGroupOCDToOcd` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
+- `convertAIPawnActGroupToOcd` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
+- `cpPawnThink::isPawnOrderTargetPowerDn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetPowerDnOcd` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::isPawnOrderTargetPowerUp` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `cpPawnThink::updateEnableActInterface` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
+- `isAIPawnOrderAttrGroupFlg` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
 - `rAIPawnEmParam::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnEmParam.cpp`)
 - `rAIPawnOrder::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnOrder.cpp`)
 - `sCaplinkManager::isContentDisp` (`recompilation/src/DD_ONLINE/prog/sCaplinkManager.cpp`)
+- `setTargetEnemyWeakGroupFlg` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
 
 ## Related
 
-- The resource classes: [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md), [`rAIPawnOrder`](../../resource-classes/ai-and-fsm/rAIPawnOrder.md), [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md)
+- The resource classes: [`rAIPawnEmParam`](../../resource-classes/ai-and-fsm/rAIPawnEmParam.md), [`rAIPawnOrder`](../../resource-classes/ai-and-fsm/rAIPawnOrder.md), [`rPawnAIAction`](../../resource-classes/ai-and-fsm/rPawnAIAction.md), [`rStageConnect`](../../resource-classes/stage-and-map/rStageConnect.md)
 
 <!-- data-model:generated end -->
 

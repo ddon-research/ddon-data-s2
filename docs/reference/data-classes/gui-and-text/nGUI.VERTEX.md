@@ -28,6 +28,13 @@ The reconstruction's own `load` ran over 484 files of the resource classes that 
 
 ## Where the code reads it
 
+- `cGUIFontFilterGradationOverlay::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
+- `cGUIFontFilterShadow::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
+- `cGUIFontFilterTextureBlend::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
+- `cGUIInstMessage::allocBuffer` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
+- `cGUIInstMessage::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
+- `cGUIObjMessage::allocBuffer` (`recompilation/src/XFramework/cGUIObject.cpp`)
+- `cGUIObjMessage::updateDrawMTagChar` (`recompilation/src/XFramework/cGUIObject.cpp`)
 - `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
 
 ## Related

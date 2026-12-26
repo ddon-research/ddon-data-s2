@@ -9,7 +9,7 @@
 | Size | 80 bytes (0x50), a class |
 | Header | `recompilation/src/DD_ONLINE/prog/cpComponent.h` |
 | Held by | `cpComponent::mpChildBottom`, `cpComponent::mpChildTop`, `cpComponent::mpNext`, `cpComponent::mpParent`, `cpComponent::mpPrev`, `cpComponent::mpRootComponent` |
-| Reached from | [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
+| Reached from | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
 
 ## Fields
 
@@ -27,14 +27,26 @@
 
 ## Values
 
-The reconstruction's own `load` ran over 3 files of the resource classes that hold `cpComponent`; no value of `cpComponent` is recorded from them. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,041 files of the resource classes that hold `cpComponent`; no value of `cpComponent` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
+- `cComponentManager::applyWorldOffset` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
 - `cComponentManager::find` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
 - `cComponentManager::getComponent` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cComponentManager::kill` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cComponentManager::move` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
 - `cComponentManager::setComponent` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cComponentManager::setup` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cComponentManager::setupComponentPtr` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cComponentManager::updateEfcHandle` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cComponentManager::updatePtr` (`recompilation/src/DD_ONLINE/prog/cComponentManager.cpp`)
+- `cEmActDamageBase::setRotInterFrameZero` (`recompilation/src/DD_ONLINE/prog/cEnemyAction.cpp`)
+- `cEmActFsmWait::move` (`recompilation/src/DD_ONLINE/prog/cEmActFsm.cpp`)
+- `cFSMUnit::callbackUpdate` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::getDistanceToPlayer` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
 - `cFSMUnit::getHp` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
+- `cFSMUnit::isLand` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
 - `cFSMUnit::isTouchActionFromPlayer` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
 - `cFSMUnit::stateExitSetGoto` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
 - `cFSMUnit::stateExitSetNeck` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
@@ -44,24 +56,12 @@ The reconstruction's own `load` ran over 3 files of the resource classes that ho
 - `cFSMUnit::stateUpdateSetDispMiniMap` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
 - `cFSMUnit::stateUpdateSetDispWeapon` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
 - `cFSMUnit::stateUpdateSetEyeClose` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
-- `cFSMUnit::stateUpdateSetHeadCtrl` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
-- `cFSMUnit::stateUpdateSetIK` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
-- `cFSMUnit::stateUpdateSetShadowCast` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
-- `cOmComponent::createComponent` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
-- `cOmComponent::eraseObjCollision` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
-- `cOmComponent::initMotionSe` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
-- `cPawnActInterReload::isEnableActInterTarget` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
-- `cpOmDelivery::ActTouch::final` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
-- `cpOmHakuryuu::move` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
-- `cpOmLever::ActPull::final` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
-- `cpOmNoticeBorad::ActTouch::final` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
-- `cpOmOutPost::ActTouch::move` (`recompilation/src/DD_ONLINE/prog/cpOmOutPost.cpp`)
-- and 16 more
+- and 80 more
 
 ## Related
 
 - Base: `MtObject`
-- The resource classes: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+- The resource classes: [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->
 

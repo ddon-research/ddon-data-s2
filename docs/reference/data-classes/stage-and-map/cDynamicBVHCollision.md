@@ -41,8 +41,16 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 
 ## Where the code reads it
 
-- `sCollision::cSbcSkinMesh::getDBVTDynamicSbc` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sCollision::cSbcArrayBP::moveSbcGroupDBVT` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
+- `sCollision::cSbcArrayBP::registDBVTSbc` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
+- `sCollision::cSbcArrayBP::runReserveInfoRCollisionMatrix` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
+- `sCollision::cSbcArrayBP::unregistDBVTSbc` (`recompilation/src/XFramework/sCollisionSbc.cpp`)
+- `sCollision::cSbcSkinMesh::getDBVTDynamicSbc` (`recompilation/src/XFramework/sCollisionDynamicSbc.cpp`)
+- `sCollision::isEnableMoveScr` (`recompilation/src/XFramework/sCollisionFuncScrCollisionCommon.cpp`)
+- `sCollision::isRegistMoveSCR` (`recompilation/src/XFramework/sCollisionFuncScrCollisionCommon.cpp`)
 - `sScene::detachNode` (`recompilation/src/XFramework/sScene.cpp`)
+- `sZone::moveListenerMainForRuntimeAll` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::moveListenerMainForRuntimeGroup` (`recompilation/src/XFramework/sZone.cpp`)
 
 ## Related
 

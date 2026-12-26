@@ -96,6 +96,7 @@ No data members.
 ### Readers
 
 - `sSoundExt::changeSubMixer` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
+- `sSoundExt::loadCommonData` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rSoundSubMixerSet`, which the export leaves out
 
 <!-- data-model:generated end -->

@@ -95,6 +95,7 @@ No data members.
 
 - `rTbl2<cAnimalData>::allocData` (`recompilation/src/DD_ONLINE/prog/rAnimalData.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAnimalData`, which the export leaves out
+- `uStageMyRoom::initAnimal` (`recompilation/src/DD_ONLINE/prog/uStageMyRoom.cpp`)
 - `uStageMyRoom::uStageMyRoom` (`recompilation/src/DD_ONLINE/prog/uStageMyRoom.cpp`)
 
 <!-- data-model:generated end -->

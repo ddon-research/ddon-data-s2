@@ -31,7 +31,7 @@ Declared in `uStageMyRoom.h`.
 | `PATTERN_PIG` | 2 | 0 |  |
 | `PATTERN_RABIT` | 3 | 0 |  |
 | `PATTERN_GRIFFIN` | 4 | 0 |  |
-| `PATTERN_NONE` | 5 | 0 |  |
+| `PATTERN_NONE` | 5 | 1 | `uStageMyRoom::clearAnimal` |
 | `PATTERN_NUM` | 6 | 0 |  |
 | `NPCID_PARTNER` | 7100 | 0 |  |
 
@@ -99,7 +99,7 @@ Declared in `cFurnitureMenuFlow.h`.
 | `STATE_ID_MYROOM_LOAD` | 1 | 0 |  |
 | `STATE_ID_MYROOM_INPUT` | 2 | 0 |  |
 | `STATE_ID_MYROOM_POPUP_LOAD` | 3 | 1 | `cFurnitureMenuFlow::onListInputEventDecide` |
-| `STATE_ID_MYROOM_POPUP_INPUT` | 4 | 0 |  |
+| `STATE_ID_MYROOM_POPUP_INPUT` | 4 | 1 | `cFurnitureMenuFlow::moveStateMyRoomPopupLoad` |
 | `STATE_ID_MYROOM_POPUP_CANCEL` | 5 | 1 | `cFurnitureMenuFlow::onPopupListInputEventCancel` |
 | `STATE_ID_MYROOM_POPUP_DECIDE` | 6 | 1 | `cFurnitureMenuFlow::onPopupListInputEventDecide` |
 | `STATE_ID_MYROOM_POPUP_WAIT` | 7 | 0 |  |
@@ -110,10 +110,10 @@ Declared in `uGUIMyRoom.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CONTROL_ID_BASE` | 0 | 0 |  |
-| `CONTROL_ID_LAYOUT` | 1 | 0 |  |
+| `CONTROL_ID_BASE` | 0 | 1 | `uGUIMyRoomPopup::setupControls` |
+| `CONTROL_ID_LAYOUT` | 1 | 2 | `uGUIMyRoomPopup::evDecide`, `uGUIMyRoomPopup::setupControls` |
 | `CONTROL_ID_LIST` | 2 | 0 |  |
-| `CONTROL_ID_BUTTON` | 3 | 0 |  |
+| `CONTROL_ID_BUTTON` | 3 | 2 | `uGUIMyRoomPopup::evDecide`, `uGUIMyRoomPopup::setupControls` |
 
 ### `uGUIMyRoomPopup::LAYOUT_ID`
 
@@ -121,9 +121,9 @@ Declared in `uGUIMyRoom.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `LAYOUT_ID_LIST` | 0 | 0 |  |
-| `LAYOUT_ID_BUTTON` | 1 | 0 |  |
-| `LAYOUT_NUM` | 2 | 0 |  |
+| `LAYOUT_ID_LIST` | 0 | 2 | `uGUIMyRoomPopup::evDecide`, `uGUIMyRoomPopup::setupControls` |
+| `LAYOUT_ID_BUTTON` | 1 | 2 | `uGUIMyRoomPopup::evDecide`, `uGUIMyRoomPopup::setupControls` |
+| `LAYOUT_NUM` | 2 | 1 | `uGUIMyRoomPopup::setupControls` |
 
 ### `uGUIMyRoomPopup::CONTROL_CATEGORY`
 
@@ -131,7 +131,7 @@ Declared in `uGUIMyRoom.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CONTROL_CATEGORY_DEFAULT` | 0 | 1 | `uGUIMyRoomPopup::onMoveInput` |
+| `CONTROL_CATEGORY_DEFAULT` | 0 | 2 | `uGUIMyRoomPopup::onMoveInput`, `uGUIMyRoomPopup::setupControls` |
 
 ### `uGUIMyRoomPopup::BUTTON_ID`
 
@@ -139,9 +139,9 @@ Declared in `uGUIMyRoom.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `BUTTON_ID_DECIDE` | 0 | 0 |  |
-| `BUTTON_ID_CANCEL` | 1 | 0 |  |
-| `BUTTON_NUM` | 2 | 0 |  |
+| `BUTTON_ID_DECIDE` | 0 | 3 | `uGUIBase::evCtrlcReferenceUICheckListHListDecide`, `uGUIMyRoomPopup::evDecide`, `uGUIMyRoomPopup::setupControls` |
+| `BUTTON_ID_CANCEL` | 1 | 2 | `uGUIBase::evCtrlcReferenceUICheckListHListDecide`, `uGUIMyRoomPopup::evDecide` |
+| `BUTTON_NUM` | 2 | 1 | `uGUIMyRoomPopup::setupControls` |
 
 ### `uGUIMyRoomPopup::INPUTEVENT`
 
@@ -162,8 +162,8 @@ Declared in `uGUIMyRoom.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `MODE_CHECKBOX` | 0 | 1 | `uGUIMyRoomPopup::cList::cItem::onDecide` |
-| `MODE_PULLDOWN` | 1 | 3 | `uGUIMyRoomPopup::cList::cItem::moveEvent`, `uGUIMyRoomPopup::cList::cItem::onDecide`, `uGUIMyRoomPopup::onMoveInput` |
+| `MODE_CHECKBOX` | 0 | 2 | `uGUIMyRoomPopup::cList::cInfo::addMouseTouchList`, `uGUIMyRoomPopup::cList::cItem::onDecide` |
+| `MODE_PULLDOWN` | 1 | 4 | `uGUIMyRoomPopup::cList::cInfo::addMouseTouchList`, `uGUIMyRoomPopup::cList::cItem::moveEvent`, `uGUIMyRoomPopup::cList::cItem::onDecide` |
 
 ### `uGUIMyRoom::CONTROL_ID`
 
@@ -171,7 +171,7 @@ Declared in `uGUIMyRoom.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CONTROL_ID_BASE` | 0 | 0 |  |
+| `CONTROL_ID_BASE` | 0 | 1 | `uGUIMyRoomPopup::setupControls` |
 | `CONTROL_ID_LIST` | 1 | 0 |  |
 
 ### `uGUIMyRoom::CONTROL_CATEGORY`
@@ -180,7 +180,7 @@ Declared in `uGUIMyRoom.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CONTROL_CATEGORY_DEFAULT` | 0 | 1 | `uGUIMyRoomPopup::onMoveInput` |
+| `CONTROL_CATEGORY_DEFAULT` | 0 | 2 | `uGUIMyRoomPopup::onMoveInput`, `uGUIMyRoomPopup::setupControls` |
 
 ### `uGUIMyRoom::INPUTEVENT`
 
@@ -197,7 +197,7 @@ Declared in `rFurnitureItem.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 1 | 7 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rLayout::filePath2SplitID` |
+| `DATA_VERSION` | 1 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 
 ### `cFurnitureItem::(unnamed)`
 
@@ -205,7 +205,7 @@ Declared in `rFurnitureItem.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 1 | 7 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rLayout::filePath2SplitID` |
+| `DATA_VERSION` | 1 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 
 ### `cFurnitureLayout::(unnamed)`
 
@@ -213,7 +213,7 @@ Declared in `rFurnitureItem.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 1 | 7 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rLayout::filePath2SplitID` |
+| `DATA_VERSION` | 1 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 
 ### `cMyRoomActParam::(unnamed)`
 
@@ -230,7 +230,7 @@ Declared in `rMyRoomActParam.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 14 | 7 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rLayout::filePath2SplitID` |
+| `DATA_VERSION` | 14 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 
 ### `rNPCEmoMyRoom::(unnamed)`
 
@@ -238,7 +238,7 @@ Declared in `rNPCEmoMyRoom.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `BANK_EMO` | 6 | 1 | `rNPCEmoMyRoom::InfoBinary::getMotionNo` |
+| `BANK_EMO` | 6 | 0 |  |
 
 ### `rNPCMotMyRoom::(unnamed)`
 
@@ -269,5 +269,5 @@ Declared in `rRoomWearParam.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 1 | 7 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rLayout::filePath2SplitID` |
+| `DATA_VERSION` | 1 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 <!-- feature:my-room-enums end -->

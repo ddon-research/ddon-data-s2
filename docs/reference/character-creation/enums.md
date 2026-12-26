@@ -46,10 +46,10 @@ Declared in `uCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `MODE_LOAD_ARC` | 0 | 1 | `uCharacterEditBase::move` |
+| `MODE_LOAD_ARC` | 0 | 2 | `uCharacterEditBase::move`, `uCharacterEditBase::uCharacterEditBase` |
 | `MODE_LOAD_UNIT` | 1 | 1 | `uCharacterEditBase::move` |
 | `MODE_MAIN` | 2 | 1 | `uCharacterEditBase::move` |
-| `MODE_END` | 3 | 1 | `uCharacterEditBase::move` |
+| `MODE_END` | 3 | 2 | `cDraw::endQuery`, `uCharacterEditBase::move` |
 
 ### `uCharacterEditBase::EXIT_TYPE`
 
@@ -57,9 +57,9 @@ Declared in `uCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EXIT_TYPE_NONE` | 0 | 1 | `uCharacterEdit::initEditCommon` |
-| `EXIT_TYPE_SUCCESS` | 1 | 0 |  |
-| `EXIT_TYPE_CANCEL` | 2 | 0 |  |
+| `EXIT_TYPE_NONE` | 0 | 3 | `uCharacterEdit::initEditCommon`, `uCharacterEditBase::uCharacterEditBase`, `uEditSaveLoadFlow::processSave` |
+| `EXIT_TYPE_SUCCESS` | 1 | 2 | `uCharacterEdit::moveMain`, `uEditSaveLoadFlow::processSave` |
+| `EXIT_TYPE_CANCEL` | 2 | 2 | `uCharacterEdit::moveMain`, `uEditSaveLoadFlow::processSave` |
 
 ### `uCharacterEditBase::MOT_FACE`
 
@@ -122,7 +122,7 @@ Declared in `uCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `MODE_DEFAULT` | 0 | 16 | `cMenuKeyConfigSubMenuCategoryList::onShow`, `cMenuKeyConfigSubMenuKeyList::onShow`, `uCharacterEditCameraBase::move` |
+| `MODE_DEFAULT` | 0 | 33 | `cFSMCamEv::move`, `cMenuKeyConfigSubMenuCategoryList::onShow`, `cMenuKeyConfigSubMenuKeyList::onShow` |
 | `MODE_RESET` | 1 | 1 | `uCharacterEditCameraBase::setResetMode` |
 
 ### `uCharacterEdit::EDIT_LOAD_RNO`
@@ -131,7 +131,7 @@ Declared in `uCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EDIT_LOAD_ARC_INIT` | 0 | 1 | `uCharacterEdit::moveLoadArc` |
+| `EDIT_LOAD_ARC_INIT` | 0 | 2 | `uCharacterEdit::moveLoadArc`, `uCharacterEdit::uCharacterEdit` |
 | `EDIT_LOAD_ARC_WAIT` | 1 | 1 | `uCharacterEdit::moveLoadArc` |
 | `EDIT_LOAD_ARC_END` | 2 | 1 | `uCharacterEdit::moveLoadArc` |
 
@@ -141,7 +141,7 @@ Declared in `uCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `REGIST_ROUTINE_SETUP` | 0 | 1 | `uCharacterEdit::charaRegistInGame` |
+| `REGIST_ROUTINE_SETUP` | 0 | 2 | `uCharacterEdit::charaRegistInGame`, `uCharacterEdit::uCharacterEdit` |
 | `REGIST_ROUTINE_REQ_SV` | 1 | 1 | `uCharacterEdit::charaRegistInGame` |
 | `REGIST_ROUTINE_WAIT_SV` | 2 | 1 | `uCharacterEdit::charaRegistInGame` |
 | `REGIST_ROUTINE_CREATE_WAIT_REQ_SV` | 3 | 0 |  |
@@ -161,7 +161,7 @@ Declared in `uCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `GOLD_STONE_ROUTINE_SETUP` | 0 | 1 | `uCharacterEdit::checkGoldStone` |
+| `GOLD_STONE_ROUTINE_SETUP` | 0 | 2 | `uCharacterEdit::checkGoldStone`, `uCharacterEdit::uCharacterEdit` |
 | `GOLD_STONE_ROUTINE_DIALOG_WAIT` | 1 | 1 | `uCharacterEdit::checkGoldStone` |
 | `GOLD_STONE_ROUTINE_CHECK` | 2 | 1 | `uCharacterEdit::checkGoldStone` |
 | `GOLD_STONE_ROUTINE_SHORTAGE` | 3 | 1 | `uCharacterEdit::checkGoldStone` |
@@ -178,7 +178,7 @@ Declared in `uCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EDIT_SAVE_LOAD_ROUTINE_INIT` | 0 | 2 | `uCharacterEdit::checkGoldStone`, `uCharacterEdit::checkGoldStoneSaveMove` |
+| `EDIT_SAVE_LOAD_ROUTINE_INIT` | 0 | 3 | `uCharacterEdit::checkGoldStone`, `uCharacterEdit::checkGoldStoneSaveMove`, `uCharacterEdit::uCharacterEdit` |
 | `EDIT_SAVE_LOAD_ROUTINE_WAIT` | 1 | 1 | `uCharacterEdit::checkGoldStoneSaveMove` |
 | `EDIT_SAVE_LOAD_ROUTINE_END` | 2 | 1 | `uCharacterEdit::checkGoldStoneSaveMove` |
 
@@ -188,11 +188,11 @@ Declared in `uCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `REGIST_RESULT_NONE` | 0 | 1 | `uCharacterEdit::charaRegistInGame` |
-| `REGIST_RESULT_SUCCESS` | 1 | 1 | `uCharacterEdit::charaRegistInGame` |
-| `REGIST_RESULT_FAILED` | 2 | 1 | `uCharacterEdit::charaRegistInGame` |
-| `REGIST_RESULT_CANCEL` | 3 | 1 | `uCharacterEdit::charaRegistInGame` |
-| `REGIST_RESULT_ERROR` | 4 | 1 | `uCharacterEdit::charaRegistInGame` |
+| `REGIST_RESULT_NONE` | 0 | 2 | `uCharacterEdit::charaRegistInGame`, `uCharacterEdit::moveMain` |
+| `REGIST_RESULT_SUCCESS` | 1 | 2 | `uCharacterEdit::charaRegistInGame`, `uCharacterEdit::moveMain` |
+| `REGIST_RESULT_FAILED` | 2 | 2 | `uCharacterEdit::charaRegistInGame`, `uCharacterEdit::moveMain` |
+| `REGIST_RESULT_CANCEL` | 3 | 2 | `uCharacterEdit::charaRegistInGame`, `uCharacterEdit::moveMain` |
+| `REGIST_RESULT_ERROR` | 4 | 2 | `uCharacterEdit::charaRegistInGame`, `uCharacterEdit::moveMain` |
 
 ### `uCharacterEdit::GOLD_STONE_RESULT`
 
@@ -201,10 +201,10 @@ Declared in `uCharacterEdit.h`.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `GOLD_STONE_RESULT_NONE` | 0 | 1 | `uCharacterEdit::checkGoldStone` |
-| `GOLD_STONE_RESULT_SUCCESS` | 1 | 1 | `uCharacterEdit::checkGoldStone` |
-| `GOLD_STONE_RESULT_FAILED` | 2 | 0 |  |
-| `GOLD_STONE_RESULT_CANCEL` | 3 | 1 | `uCharacterEdit::checkGoldStone` |
-| `GOLD_STONE_RESULT_ERROR` | 4 | 1 | `uCharacterEdit::checkGoldStone` |
+| `GOLD_STONE_RESULT_SUCCESS` | 1 | 2 | `uCharacterEdit::checkGoldStone`, `uCharacterEdit::moveMain` |
+| `GOLD_STONE_RESULT_FAILED` | 2 | 1 | `uCharacterEdit::moveMain` |
+| `GOLD_STONE_RESULT_CANCEL` | 3 | 2 | `uCharacterEdit::checkGoldStone`, `uCharacterEdit::moveMain` |
+| `GOLD_STONE_RESULT_ERROR` | 4 | 2 | `uCharacterEdit::checkGoldStone`, `uCharacterEdit::moveMain` |
 
 ### `uCharacterEdit::CREATE_GUI`
 
@@ -213,8 +213,8 @@ Declared in `uCharacterEdit.h`.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `CREATE_GUI_EDIT` | 0 | 0 |  |
-| `CREATE_GUI_JOB` | 1 | 0 |  |
-| `CREATE_GUI_ARISEN_CARD` | 2 | 0 |  |
+| `CREATE_GUI_JOB` | 1 | 1 | `uCharacterEdit::moveMain` |
+| `CREATE_GUI_ARISEN_CARD` | 2 | 1 | `uCharacterEdit::moveMain` |
 
 ### `uCharacterEdit::(unnamed)`
 
@@ -222,16 +222,16 @@ Declared in `uCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `MOVE_R3_MOVE` | 0 | 0 |  |
-| `MOVE_R3_WAIT_FADEOUT` | 1 | 0 |  |
-| `MOVE_R3_LOAD` | 2 | 0 |  |
-| `MOVE_R3_WAIT` | 3 | 0 |  |
-| `MOVE_R3_CHANGE` | 4 | 0 |  |
-| `MOVE_R3_WORLD_OFFSET` | 5 | 0 |  |
-| `MOVE_R3_SCR_END` | 6 | 0 |  |
-| `MOVE_R3_TIME` | 7 | 0 |  |
-| `MOVE_R3_TIME_END` | 8 | 0 |  |
-| `MOVE_R3_END` | 9 | 0 |  |
+| `MOVE_R3_MOVE` | 0 | 1 | `uCharacterEdit::changeSCR` |
+| `MOVE_R3_WAIT_FADEOUT` | 1 | 1 | `uCharacterEdit::changeSCR` |
+| `MOVE_R3_LOAD` | 2 | 1 | `uCharacterEdit::changeSCR` |
+| `MOVE_R3_WAIT` | 3 | 1 | `uCharacterEdit::changeSCR` |
+| `MOVE_R3_CHANGE` | 4 | 1 | `uCharacterEdit::changeSCR` |
+| `MOVE_R3_WORLD_OFFSET` | 5 | 1 | `uCharacterEdit::changeSCR` |
+| `MOVE_R3_SCR_END` | 6 | 1 | `uCharacterEdit::changeSCR` |
+| `MOVE_R3_TIME` | 7 | 1 | `uCharacterEdit::changeSCR` |
+| `MOVE_R3_TIME_END` | 8 | 1 | `uCharacterEdit::changeSCR` |
+| `MOVE_R3_END` | 9 | 1 | `uCharacterEdit::changeSCR` |
 
 ### `uCharacterEdit::MOVE_MAIN`
 
@@ -239,36 +239,36 @@ Declared in `uCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `MOVE_MAIN_INIT` | 0 | 0 |  |
-| `MOVE_MAIN_CHAGE_INFO_INIT` | 1 | 0 |  |
-| `MOVE_MAIN_CHAGE_INFO_MOVE` | 2 | 0 |  |
-| `MOVE_MAIN_CHAGE_INFO_FINAL` | 3 | 0 |  |
-| `MOVE_MAIN_EDIT_PRICE_REQ` | 4 | 0 |  |
-| `MOVE_MAIN_EDIT_PRICE_WAIT` | 5 | 0 |  |
-| `MOVE_MAIN_EDIT_PRICE_ERROR` | 6 | 0 |  |
-| `MOVE_MAIN_SETUP` | 7 | 0 |  |
-| `MOVE_MAIN_SET_MODEL` | 8 | 0 |  |
-| `MOVE_MAIN_WAIT` | 9 | 0 |  |
-| `MOVE_MAIN_START_EFFECT` | 10 | 0 |  |
-| `MOVE_MAIN_INIT_EDIT_FIRST` | 11 | 0 |  |
-| `MOVE_MAIN_INIT_EDIT` | 12 | 0 |  |
-| `MOVE_MAIN_LOOP_EDIT` | 13 | 0 |  |
-| `MOVE_MAIN_CAMERA_MOVE1` | 14 | 0 |  |
-| `MOVE_MAIN_INIT_JOB` | 15 | 0 |  |
-| `MOVE_MAIN_LOOP_JOB` | 16 | 0 |  |
-| `MOVE_MAIN_CAMERA_MOVE2` | 17 | 0 |  |
-| `MOVE_MAIN_GOLD_STONE_SETUP` | 18 | 0 |  |
-| `MOVE_MAIN_GOLD_STONE` | 19 | 0 |  |
-| `MOVE_MAIN_CHAR_REGIST_SETUP` | 20 | 0 |  |
-| `MOVE_MAIN_CHAR_REGIST` | 21 | 0 |  |
-| `MOVE_MAIN_END_SUCCESS_EFFECT_INIT` | 22 | 0 |  |
-| `MOVE_MAIN_END_SUCCESS_EFFECT` | 23 | 0 |  |
-| `MOVE_MAIN_ARISEN_CARD` | 24 | 0 |  |
-| `MOVE_MAIN_END_INIT_FADE` | 25 | 0 |  |
-| `MOVE_MAIN_END_FADE_LOOP` | 26 | 0 |  |
-| `MOVE_MAIN_END` | 27 | 0 |  |
-| `MOVE_MAIN_ERROR` | 28 | 0 |  |
-| `MOVE_MAIN_CANCEL` | 29 | 0 |  |
+| `MOVE_MAIN_INIT` | 0 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_CHAGE_INFO_INIT` | 1 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_CHAGE_INFO_MOVE` | 2 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_CHAGE_INFO_FINAL` | 3 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_EDIT_PRICE_REQ` | 4 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_EDIT_PRICE_WAIT` | 5 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_EDIT_PRICE_ERROR` | 6 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_SETUP` | 7 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_SET_MODEL` | 8 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_WAIT` | 9 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_START_EFFECT` | 10 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_INIT_EDIT_FIRST` | 11 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_INIT_EDIT` | 12 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_LOOP_EDIT` | 13 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_CAMERA_MOVE1` | 14 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_INIT_JOB` | 15 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_LOOP_JOB` | 16 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_CAMERA_MOVE2` | 17 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_GOLD_STONE_SETUP` | 18 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_GOLD_STONE` | 19 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_CHAR_REGIST_SETUP` | 20 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_CHAR_REGIST` | 21 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_END_SUCCESS_EFFECT_INIT` | 22 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_END_SUCCESS_EFFECT` | 23 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_ARISEN_CARD` | 24 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_END_INIT_FADE` | 25 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_END_FADE_LOOP` | 26 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_END` | 27 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_ERROR` | 28 | 1 | `uCharacterEdit::moveMain` |
+| `MOVE_MAIN_CANCEL` | 29 | 1 | `uCharacterEdit::moveMain` |
 
 ### `uCharacterEdit::GOLD_DIALOG_POS`
 
@@ -453,7 +453,7 @@ Declared in `cpCharacterEdit.h`.
 | `NOSE_ARC` | 6 | 0 |  |
 | `MOUTH_ARC` | 7 | 0 |  |
 | `VOICE_ARC` | 8 | 0 |  |
-| `ARC_NUM` | 9 | 0 |  |
+| `ARC_NUM` | 9 | 1 | `cpCharacterEdit::cpCharacterEdit` |
 
 ### `cpCharacterEdit::(unnamed)`
 
@@ -648,8 +648,8 @@ Declared in `nCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `MALE` | 0 | 0 |  |
-| `FEMALE` | 1 | 0 |  |
+| `MALE` | 0 | 2 | `uCharacterEdit::uCharacterEdit`, `uEditSaveLoadFlow::processSave` |
+| `FEMALE` | 1 | 1 | `uEditSaveLoadFlow::processSave` |
 
 ### `nCharacterEdit::CATE`
 
@@ -657,24 +657,24 @@ Declared in `nCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CATE_NAME` | 0 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_SEX` | 1 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_PRISET` | 2 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_FACE` | 3 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_HAIR` | 4 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_FACE_RINKAKU` | 5 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_EYE` | 6 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_EYEBROW` | 7 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_NOSE` | 8 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_MOUSE` | 9 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_EAR` | 10 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_MAKE` | 11 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_COLOR` | 12 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_BODY` | 13 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_VOICE` | 14 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_PERSONAL` | 15 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_VOICE_FREQUENTLY` | 16 | 1 | `uGUICharacterEdit::getNameFromCategory` |
-| `CATE_MAX` | 17 | 0 |  |
+| `CATE_NAME` | 0 | 3 | `uGUICharacterEdit::getHelpMessage`, `uGUICharacterEdit::getNameFromCategory`, `uGUICharacterEdit::uGUICharacterEdit` |
+| `CATE_SEX` | 1 | 2 | `uGUICharacterEdit::getHelpMessage`, `uGUICharacterEdit::getNameFromCategory` |
+| `CATE_PRISET` | 2 | 2 | `uGUICharacterEdit::getHelpMessage`, `uGUICharacterEdit::getNameFromCategory` |
+| `CATE_FACE` | 3 | 2 | `uGUICharacterEdit::getHelpMessage`, `uGUICharacterEdit::getNameFromCategory` |
+| `CATE_HAIR` | 4 | 2 | `uGUICharacterEdit::getHelpMessage`, `uGUICharacterEdit::getNameFromCategory` |
+| `CATE_FACE_RINKAKU` | 5 | 2 | `uGUICharacterEdit::getHelpMessage`, `uGUICharacterEdit::getNameFromCategory` |
+| `CATE_EYE` | 6 | 2 | `uGUICharacterEdit::getHelpMessage`, `uGUICharacterEdit::getNameFromCategory` |
+| `CATE_EYEBROW` | 7 | 2 | `uGUICharacterEdit::getHelpMessage`, `uGUICharacterEdit::getNameFromCategory` |
+| `CATE_NOSE` | 8 | 2 | `uGUICharacterEdit::getHelpMessage`, `uGUICharacterEdit::getNameFromCategory` |
+| `CATE_MOUSE` | 9 | 2 | `uGUICharacterEdit::getHelpMessage`, `uGUICharacterEdit::getNameFromCategory` |
+| `CATE_EAR` | 10 | 2 | `uGUICharacterEdit::getHelpMessage`, `uGUICharacterEdit::getNameFromCategory` |
+| `CATE_MAKE` | 11 | 2 | `uGUICharacterEdit::getHelpMessage`, `uGUICharacterEdit::getNameFromCategory` |
+| `CATE_COLOR` | 12 | 2 | `uGUICharacterEdit::getHelpMessage`, `uGUICharacterEdit::getNameFromCategory` |
+| `CATE_BODY` | 13 | 2 | `uGUICharacterEdit::getHelpMessage`, `uGUICharacterEdit::getNameFromCategory` |
+| `CATE_VOICE` | 14 | 5 | `uGUICharacterEdit::evCtrlCancel`, `uGUICharacterEdit::evInputTopSubChild`, `uGUICharacterEdit::evParts` |
+| `CATE_PERSONAL` | 15 | 5 | `uGUICharacterEdit::evCtrlCancel`, `uGUICharacterEdit::evInputTopSubChild`, `uGUICharacterEdit::evParts` |
+| `CATE_VOICE_FREQUENTLY` | 16 | 2 | `uGUICharacterEdit::getHelpMessage`, `uGUICharacterEdit::getNameFromCategory` |
+| `CATE_MAX` | 17 | 1 | `uGUICharacterEdit::getVPos` |
 
 ### `nCharacterEdit::CHARGE_TYPE`
 
@@ -682,7 +682,7 @@ Declared in `nCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EDIT_CHARGE_NONE` | 0 | 0 |  |
+| `EDIT_CHARGE_NONE` | 0 | 1 | `uGUICharaEditPartsWrap::cPartsRadioSlider::cPartsRadioSlider` |
 | `EDIT_CHARGE_YET` | 1 | 1 | `uGUICharaEditPartsWrap::cPartsRadioSlider::evCtrlPartsDecide` |
 | `EDIT_CHARGE_BUY` | 2 | 0 |  |
 
@@ -692,7 +692,7 @@ Declared in `nCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DIR_UP` | 0 | 0 |  |
+| `DIR_UP` | 0 | 1 | `uGUICharacterEdit::uGUICharacterEdit` |
 | `DIR_DOWN` | 1 | 0 |  |
 
 ### `nCharacterEdit::EDIT_HAIR_COLOR_INDEX`
@@ -704,7 +704,7 @@ Declared in `nCharacterEdit.h`.
 | `HAIR_COLOR_INDEX_HAIR` | 0 | 0 |  |
 | `HAIR_COLOR_INDEX_EYEBLOW` | 1 | 0 |  |
 | `HAIR_COLOR_INDEX_BEARD` | 2 | 0 |  |
-| `EDIT_HAIR_COLOR_NUM` | 3 | 0 |  |
+| `EDIT_HAIR_COLOR_NUM` | 3 | 1 | `uGUICharaEditPartsWrap::cPartsColorHairAll::cPartsColorHairAll` |
 
 ### `nCharacterEdit::EDIT_NAME_CHECK`
 
@@ -713,10 +713,10 @@ Declared in `nCharacterEdit.h`.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `NAME_CHECK_INIT` | 0 | 0 |  |
-| `NAME_CHECK_OK` | 1 | 0 |  |
-| `NAME_CHECK_NONE_BOTH` | 2 | 0 |  |
-| `NAME_CHECK_NONE_EACH` | 3 | 0 |  |
-| `NAME_CHECK_FORBIT_LENGTH` | 4 | 0 |  |
+| `NAME_CHECK_OK` | 1 | 2 | `sGUIExt::checkEditNameType`, `uGUICharacterEdit::moveDialog` |
+| `NAME_CHECK_NONE_BOTH` | 2 | 1 | `sGUIExt::checkEditNameType` |
+| `NAME_CHECK_NONE_EACH` | 3 | 1 | `sGUIExt::checkEditNameType` |
+| `NAME_CHECK_FORBIT_LENGTH` | 4 | 1 | `sGUIExt::checkEditNameType` |
 | `NAME_CHECK_FORBIT_NAME_FORBIT_CHAR` | 5 | 0 |  |
 | `NAME_CHECK_OTHER` | 6 | 0 |  |
 
@@ -726,8 +726,8 @@ Declared in `nCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EDIT_NAME_FIRST` | 0 | 0 |  |
-| `EDIT_NAME_LAST` | 1 | 0 |  |
+| `EDIT_NAME_FIRST` | 0 | 1 | `sGUIExt::checkEditNameType` |
+| `EDIT_NAME_LAST` | 1 | 1 | `sGUIExt::checkEditNameType` |
 | `EDIT_NAME_TYPE_NUM` | 2 | 0 |  |
 
 ### `nCharacterEdit::EDIT_TYPE`
@@ -736,18 +736,18 @@ Declared in `nCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EDIT_TYPE_NONE` | 0 | 0 |  |
-| `EDIT_TYPE_SEX` | 1 | 0 |  |
+| `EDIT_TYPE_NONE` | 0 | 1 | `uCharacterEdit::changeShape` |
+| `EDIT_TYPE_SEX` | 1 | 1 | `uCharacterEdit::changeShape` |
 | `EDIT_TYPE_COLOR_SKIN` | 2 | 0 |  |
-| `EDIT_TYPE_HAIR` | 3 | 0 |  |
+| `EDIT_TYPE_HAIR` | 3 | 1 | `uCharacterEdit::changeShape` |
 | `EDIT_TYPE_HAIR_COLOR` | 4 | 3 | `uGUICharaEditPartsWrap::cPartsColorHairAll::callbackApplyUndoRedo`, `uGUICharaEditPartsWrap::cPartsColorHairAll::callbackEditDefault`, `uGUICharaEditPartsWrap::cPartsColorHairAll::evInputPartsOpen` |
-| `EDIT_TYPE_BEARD` | 5 | 0 |  |
+| `EDIT_TYPE_BEARD` | 5 | 1 | `uCharacterEdit::changeShape` |
 | `EDIT_TYPE_BEARD_COLOR` | 6 | 3 | `uGUICharaEditPartsWrap::cPartsColorHairAll::callbackApplyUndoRedo`, `uGUICharaEditPartsWrap::cPartsColorHairAll::callbackEditDefault`, `uGUICharaEditPartsWrap::cPartsColorHairAll::evInputPartsOpen` |
-| `EDIT_TYPE_MAKEUP` | 7 | 0 |  |
+| `EDIT_TYPE_MAKEUP` | 7 | 1 | `uCharacterEdit::changeShape` |
 | `EDIT_TYPE_WRINKLE` | 8 | 0 |  |
-| `EDIT_TYPE_SCAR` | 9 | 0 |  |
+| `EDIT_TYPE_SCAR` | 9 | 1 | `uCharacterEdit::changeShape` |
 | `EDIT_TYPE_MAKEUP_COLOR` | 10 | 0 |  |
-| `EDIT_TYPE_EYEBLOW_TEX_NO` | 11 | 0 |  |
+| `EDIT_TYPE_EYEBLOW_TEX_NO` | 11 | 1 | `uCharacterEdit::changeShape` |
 | `EDIT_TYPE_EYEBLOW_COLOR` | 12 | 3 | `uGUICharaEditPartsWrap::cPartsColorHairAll::callbackApplyUndoRedo`, `uGUICharaEditPartsWrap::cPartsColorHairAll::callbackEditDefault`, `uGUICharaEditPartsWrap::cPartsColorHairAll::evInputPartsOpen` |
 | `EDIT_TYPE_EYEBLOW_UV_OFFSET_X` | 13 | 0 |  |
 | `EDIT_TYPE_EYEBLOW_UV_OFFSET_Y` | 14 | 0 |  |
@@ -756,7 +756,7 @@ Declared in `nCharacterEdit.h`.
 | `EDIT_TYPE_EYEBLOW_MIKEN_HABA` | 17 | 0 |  |
 | `EDIT_TYPE_SOKUTOUBU` | 18 | 0 |  |
 | `EDIT_TYPE_HITAI` | 19 | 0 |  |
-| `EDIT_TYPE_EYE` | 20 | 1 | `uGUICharacterEdit::getEditImageOffset` |
+| `EDIT_TYPE_EYE` | 20 | 2 | `uCharacterEdit::changeShape`, `uGUICharacterEdit::getEditImageOffset` |
 | `EDIT_TYPE_EYE_HITOMI_SIZE` | 21 | 0 |  |
 | `EDIT_TYPE_EYE_SIZE` | 22 | 0 |  |
 | `EDIT_TYPE_EYE_ANGLE` | 23 | 0 |  |
@@ -768,7 +768,7 @@ Declared in `nCharacterEdit.h`.
 | `EDIT_TYPE_EAR_SIZE` | 29 | 0 |  |
 | `EDIT_TYPE_EAR_DIR` | 30 | 0 |  |
 | `EDIT_TYPE_EAR_ELF` | 31 | 0 |  |
-| `EDIT_TYPE_NOSE` | 32 | 1 | `uGUICharacterEdit::getEditImageOffset` |
+| `EDIT_TYPE_NOSE` | 32 | 2 | `uCharacterEdit::changeShape`, `uGUICharacterEdit::getEditImageOffset` |
 | `EDIT_TYPE_NOSE_POS_Y` | 33 | 0 |  |
 | `EDIT_TYPE_NOSE_SIZE_X` | 34 | 0 |  |
 | `EDIT_TYPE_NOSE_HEIGHT` | 35 | 0 |  |
@@ -781,7 +781,7 @@ Declared in `nCharacterEdit.h`.
 | `EDIT_TYPE_AGOSAKI_JYOUGE` | 42 | 0 |  |
 | `EDIT_TYPE_AGOSAKI_HABA` | 43 | 0 |  |
 | `EDIT_TYPE_MOTION_FILTER` | 44 | 0 |  |
-| `EDIT_TYPE_MOUSE` | 45 | 1 | `uGUICharacterEdit::getEditImageOffset` |
+| `EDIT_TYPE_MOUSE` | 45 | 2 | `uCharacterEdit::changeShape`, `uGUICharacterEdit::getEditImageOffset` |
 | `EDIT_TYPE_HANAKUCHI_UPDOWN` | 46 | 0 |  |
 | `EDIT_TYPE_AGO_ZENGO` | 47 | 0 |  |
 | `EDIT_TYPE_KUCHI_HABA` | 48 | 0 |  |
@@ -801,14 +801,14 @@ Declared in `nCharacterEdit.h`.
 | `EDIT_TYPE_MASSLE` | 62 | 0 |  |
 | `EDIT_TYPE_VOICE` | 63 | 0 |  |
 | `EDIT_TYPE_VOICE_PITCH` | 64 | 0 |  |
-| `EDIT_TYPE_PRISET` | 65 | 1 | `uCharacterEdit::applyRedoUndo` |
+| `EDIT_TYPE_PRISET` | 65 | 2 | `uCharacterEdit::applyRedoUndo`, `uCharacterEdit::changeShape` |
 | `EDIT_TYPE_PERSONAL` | 66 | 0 |  |
 | `EDIT_TYPE_VOICE_FREQUENTLY` | 67 | 0 |  |
-| `EDIT_TYPE_REDOUNDO_INIT` | 68 | 1 | `uCharacterEdit::applyRedoUndo` |
+| `EDIT_TYPE_REDOUNDO_INIT` | 68 | 2 | `uCharacterEdit::applyRedoUndo`, `uCharacterEdit::moveMain` |
 | `EDIT_TYPE_REDOUNDO_RANDOM` | 69 | 1 | `uCharacterEdit::randamFace` |
 | `EDIT_TYPE_LOAD` | 70 | 1 | `uCharacterEdit::loadEditData` |
 | `EDIT_TYPE_DEFAULT` | 71 | 1 | `uGUICharacterEdit::evInputEditDefault` |
-| `EDIT_TYPE_MAX` | 72 | 0 |  |
+| `EDIT_TYPE_MAX` | 72 | 1 | `uCharacterEdit::searchDiffEditParam` |
 
 ### `nCharacterEdit::EDIT_UPDATE_FLAG`
 
@@ -827,7 +827,7 @@ Declared in `nCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `INIT_WARN_NONE` | 0 | 0 |  |
+| `INIT_WARN_NONE` | 0 | 1 | `uGUICharacterEdit::uGUICharacterEdit` |
 | `INIT_WARN_RANDOM` | 1 | 0 |  |
 | `INIT_WARN_SEX` | 2 | 0 |  |
 | `INIT_WARN_PRISET` | 3 | 0 |  |
@@ -850,14 +850,14 @@ Declared in `nCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `PALETTE_HAIR` | 0 | 0 |  |
-| `PALETTE_BEARD` | 1 | 0 |  |
-| `PALETTE_EYEBROW` | 2 | 0 |  |
-| `PALETTE_MAKE` | 3 | 0 |  |
-| `PALETTE_SCAR` | 4 | 0 |  |
-| `PALETTE_EYE` | 5 | 0 |  |
-| `PALETTE_NOSE` | 6 | 0 |  |
-| `PALETTE_MOUSE` | 7 | 0 |  |
+| `PALETTE_HAIR` | 0 | 2 | `uCharacterEdit::loadPaletteNum`, `uEditSaveLoadFlow::processLoad` |
+| `PALETTE_BEARD` | 1 | 1 | `uCharacterEdit::loadPaletteNum` |
+| `PALETTE_EYEBROW` | 2 | 1 | `uCharacterEdit::loadPaletteNum` |
+| `PALETTE_MAKE` | 3 | 1 | `uCharacterEdit::loadPaletteNum` |
+| `PALETTE_SCAR` | 4 | 1 | `uCharacterEdit::loadPaletteNum` |
+| `PALETTE_EYE` | 5 | 1 | `uCharacterEdit::loadPaletteNum` |
+| `PALETTE_NOSE` | 6 | 1 | `uCharacterEdit::loadPaletteNum` |
+| `PALETTE_MOUSE` | 7 | 1 | `uCharacterEdit::loadPaletteNum` |
 | `PALETTE_MAX` | 8 | 0 |  |
 
 ### `nCharacterEdit::PARTS_EVENT`
@@ -866,11 +866,11 @@ Declared in `nCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `PARTS_EVENT_DECIDE` | 0 | 8 | `uGUICharaEditPartsWrap::cPartsBase::evInputPartsDecide`, `uGUICharaEditPartsWrap::cPartsRadioButton::evInputPartsDecide`, `uGUICharaEditPartsWrap::cPartsRadioSlider::evInputPartsClose` |
-| `PARTS_EVENT_CANCEL` | 1 | 4 | `uGUICharaEditPartsWrap::cPartsColor::evInputPartsClose`, `uGUICharaEditPartsWrap::cPartsImage::evInputPartsClose`, `uGUICharacterEdit::changePersonal` |
-| `PARTS_EVENT_SELECTING` | 2 | 0 |  |
+| `PARTS_EVENT_DECIDE` | 0 | 16 | `uCharacterEdit::changeShape`, `uGUICharaEditPartsWrap::cPartsBase::evInputPartsDecide`, `uGUICharaEditPartsWrap::cPartsColor::evInputPartsDecide` |
+| `PARTS_EVENT_CANCEL` | 1 | 9 | `uCharacterEdit::changeShape`, `uGUICharaEditPartsWrap::cPartsColor::evInputPartsClose`, `uGUICharaEditPartsWrap::cPartsColorEye::getSelectIdx` |
+| `PARTS_EVENT_SELECTING` | 2 | 4 | `uGUICharaEditPartsWrap::cPartsColorEye::getSelectIdx`, `uGUICharaEditPartsWrap::cPartsColorHairAll::getSelectIdx`, `uGUICharaEditPartsWrap::cPartsImage::getSelectIdx` |
 | `PARTS_EVENT_LEAVE` | 3 | 0 |  |
-| `PARTS_EVENT_TOP` | 4 | 1 | `uGUICharacterEdit::changePersonal` |
+| `PARTS_EVENT_TOP` | 4 | 4 | `uGUICharaEditPartsWrap::cPartsRadioSlider::getSelectIdx`, `uGUICharacterEdit::changePersonal`, `uGUICharacterEdit::evInputTopSubChild` |
 
 ### `nCharacterEdit::SAVE_LOAD_MODE`
 
@@ -907,18 +907,18 @@ Declared in `uGUICharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `PR_MAIN` | 0 | 7 | `uGUICharacterEdit::evCloseSubChild`, `uGUICharacterEdit::evCtrlMouseClickEquip`, `uGUICharacterEdit::evCtrlMouseClickStage` |
-| `PR_SUB` | 1 | 4 | `uGUICharacterEdit::evCtrlMouseClickEquip`, `uGUICharacterEdit::evCtrlMouseClickStage`, `uGUICharacterEdit::evCtrlMoveV` |
+| `PR_MAIN` | 0 | 14 | `uGUICharacterEdit::evCloseSubChild`, `uGUICharacterEdit::evCtrlCancel`, `uGUICharacterEdit::evCtrlDecide` |
+| `PR_SUB` | 1 | 13 | `uGUICharacterEdit::evCtrlCancel`, `uGUICharacterEdit::evCtrlMouseClickEquip`, `uGUICharacterEdit::evCtrlMouseClickStage` |
 | `PR_WARNING_DECIDE` | 2 | 0 |  |
 | `PR_WARNING_EXIT` | 3 | 0 |  |
 | `PR_WARNING_INIT` | 4 | 0 |  |
 | `PR_WARNING_CARD` | 5 | 0 |  |
-| `PR_SELECT_STAGE` | 6 | 4 | `uGUICharacterEdit::evCtrlMouseClickStage`, `uGUICharacterEdit::evCtrlMouseOverStage`, `uGUICharacterEdit::evCtrlMoveLeft` |
-| `PR_SELECT_EQUIP` | 7 | 4 | `uGUICharacterEdit::evCtrlMouseClickEquip`, `uGUICharacterEdit::evCtrlMouseOverEquip`, `uGUICharacterEdit::evCtrlMoveLeft` |
+| `PR_SELECT_STAGE` | 6 | 7 | `uGUICharacterEdit::evCtrlDecide`, `uGUICharacterEdit::evCtrlMouseClickStage`, `uGUICharacterEdit::evCtrlMouseOverStage` |
+| `PR_SELECT_EQUIP` | 7 | 7 | `uGUICharacterEdit::evCtrlDecide`, `uGUICharacterEdit::evCtrlMouseClickEquip`, `uGUICharacterEdit::evCtrlMouseOverEquip` |
 | `PR_SELECT_SAVE_LOAD` | 8 | 0 |  |
-| `PR_GP_SHOP` | 9 | 0 |  |
-| `PR_END` | 10 | 1 | `uGUICharacterEdit::moveDialogExit` |
-| `PR_MAX` | 11 | 0 |  |
+| `PR_GP_SHOP` | 9 | 1 | `uGUICharacterEdit::setProc` |
+| `PR_END` | 10 | 3 | `uGUICharacterEdit::moveDialog`, `uGUICharacterEdit::moveDialogExit`, `uGUICharacterEdit::setProc` |
+| `PR_MAX` | 11 | 2 | `uGUICharacterEdit::getVPos`, `uGUICharacterEdit::moveInput` |
 
 ### `uGUICharacterEdit::BUILD_MODE`
 
@@ -926,7 +926,7 @@ Declared in `uGUICharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `BUILD_MODE_CREATE` | 0 | 0 |  |
+| `BUILD_MODE_CREATE` | 0 | 1 | `uGUICharacterEdit::uGUICharacterEdit` |
 | `BUILD_MODE_REGIST` | 1 | 0 |  |
 
 ### `uGUICharacterEdit::EDIT_SAVE_LOAD_ROUTINE`
@@ -935,7 +935,7 @@ Declared in `uGUICharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EDIT_SAVE_LOAD_ROUTINE_INIT` | 0 | 1 | `uGUICharacterEdit::moveSaveLoad` |
+| `EDIT_SAVE_LOAD_ROUTINE_INIT` | 0 | 2 | `uGUICharacterEdit::moveSaveLoad`, `uGUICharacterEdit::uGUICharacterEdit` |
 | `EDIT_SAVE_LOAD_ROUTINE_WAIT` | 1 | 1 | `uGUICharacterEdit::moveSaveLoad` |
 | `EDIT_SAVE_LOAD_ROUTINE_END` | 2 | 1 | `uGUICharacterEdit::moveSaveLoad` |
 
@@ -945,10 +945,10 @@ Declared in `uGUICharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EDIT_DIALOG_INIT` | 0 | 1 | `uGUICharacterEdit::moveDialogExit` |
-| `EDIT_DIALOG_WAIT_NAME` | 1 | 0 |  |
-| `EDIT_DIALOG_WAIT_EDIT` | 2 | 1 | `uGUICharacterEdit::moveDialogExit` |
-| `EDIT_DIALOG_END` | 3 | 1 | `uGUICharacterEdit::moveDialogExit` |
+| `EDIT_DIALOG_INIT` | 0 | 3 | `uGUICharacterEdit::moveDialog`, `uGUICharacterEdit::moveDialogExit`, `uGUICharacterEdit::uGUICharacterEdit` |
+| `EDIT_DIALOG_WAIT_NAME` | 1 | 1 | `uGUICharacterEdit::moveDialog` |
+| `EDIT_DIALOG_WAIT_EDIT` | 2 | 2 | `uGUICharacterEdit::moveDialog`, `uGUICharacterEdit::moveDialogExit` |
+| `EDIT_DIALOG_END` | 3 | 2 | `uGUICharacterEdit::moveDialog`, `uGUICharacterEdit::moveDialogExit` |
 
 ### `uGUICharacterEdit::GP_SHOP_ROUTINE`
 
@@ -956,7 +956,7 @@ Declared in `uGUICharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `GP_SHOP_ROUTINE_INIT` | 0 | 1 | `uGUICharacterEdit::moveGpShop` |
+| `GP_SHOP_ROUTINE_INIT` | 0 | 2 | `uGUICharacterEdit::moveGpShop`, `uGUICharacterEdit::uGUICharacterEdit` |
 | `GP_SHOP_ROUTINE_WAIT` | 1 | 1 | `uGUICharacterEdit::moveGpShop` |
 | `GP_SHOP_CHAGE_INFO_INIT` | 2 | 1 | `uGUICharacterEdit::moveGpShop` |
 | `GP_SHOP_CHAGE_INFO_MOVE` | 3 | 1 | `uGUICharacterEdit::moveGpShop` |
@@ -970,9 +970,9 @@ Declared in `uGUICharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EDIT_UPDATE_NONE` | 0 | 0 |  |
-| `EDIT_UPDATE_FREE` | 1 | 0 |  |
-| `EDIT_UPDATE_CHARGE` | 2 | 0 |  |
+| `EDIT_UPDATE_NONE` | 0 | 1 | `uGUICharacterEdit::updateChargeIcon` |
+| `EDIT_UPDATE_FREE` | 1 | 1 | `uGUICharacterEdit::updateChargeIcon` |
+| `EDIT_UPDATE_CHARGE` | 2 | 1 | `uGUICharacterEdit::updateChargeIcon` |
 
 ### `uGUICharacterEdit::EDIT_GMD_TYPE`
 
@@ -1027,7 +1027,7 @@ Declared in `uGUICharacterEditPopCard.h`.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `TYPE_PLAYER` | 0 | 1 | `uGUICharacterEditPopCard::uGUICharacterEditPopCard` |
-| `TYPE_PAWN` | 1 | 0 |  |
+| `TYPE_PAWN` | 1 | 1 | `cMenuPawnShareRange::initPawnShareRange` |
 
 ### `uGUICharacterEditPopCard::GMD_TYPE`
 
@@ -1085,8 +1085,8 @@ Declared in `uGUICharaEditPartsWrap.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `NAME_INPUT_SELECT` | 0 | 1 | `uGUICharaEditPartsWrap::cPartsMyName::evInputPartsOpen` |
-| `NAME_INPUT_NAME` | 1 | 2 | `uGUICharaEditPartsWrap::cPartsMyName::evCtrlPartsMouseClick`, `uGUICharaEditPartsWrap::cPartsMyName::evInputPartsDecide` |
+| `NAME_INPUT_SELECT` | 0 | 2 | `uGUICharaEditPartsWrap::cPartsMyName::cPartsMyName`, `uGUICharaEditPartsWrap::cPartsMyName::evInputPartsOpen` |
+| `NAME_INPUT_NAME` | 1 | 3 | `uGUICharaEditPartsWrap::cPartsMyName::evCtrlPartsMouseClick`, `uGUICharaEditPartsWrap::cPartsMyName::evInputPartsDecide`, `uGUICharaEditPartsWrap::cPartsMyName::moveInputParts` |
 
 ### `uGUICharaEditPartsWrap::cPartsMyName::NAME_TYPE`
 
@@ -1104,7 +1104,7 @@ Declared in `uGUICharaEditPartsWrap.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `NAME_CHECK_OK` | 0 | 0 |  |
+| `NAME_CHECK_OK` | 0 | 2 | `sGUIExt::checkEditNameType`, `uGUICharacterEdit::moveDialog` |
 | `NAME_CHECK_FAIL` | 1 | 0 |  |
 
 ### `uGUICharaEditPartsWrap::cPartsImage::cObject::OBJECT_FLAG`
@@ -1152,7 +1152,7 @@ Declared in `rCharacterEditCameraParam.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 4 | 7 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rLayout::filePath2SplitID` |
+| `DATA_VERSION` | 4 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 
 ### `cCharacterEditColorDef::(unnamed)`
 
@@ -1160,7 +1160,7 @@ Declared in `rCharacterEditColorDef.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 34 | 7 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rLayout::filePath2SplitID` |
+| `DATA_VERSION` | 34 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 
 ### `cCharacterEditModelPalette::(unnamed)`
 
@@ -1168,7 +1168,7 @@ Declared in `rCharacterEditModelPalette.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 34 | 7 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rLayout::filePath2SplitID` |
+| `DATA_VERSION` | 34 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 
 ### `cCharacterEditPresetPalette::(unnamed)`
 
@@ -1176,7 +1176,7 @@ Declared in `rCharacterEditPresetPalette.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 34 | 7 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rLayout::filePath2SplitID` |
+| `DATA_VERSION` | 34 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 
 ### `cCharacterEditTexturePalette::(unnamed)`
 
@@ -1184,7 +1184,7 @@ Declared in `rCharacterEditTexturePalette.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 34 | 7 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rLayout::filePath2SplitID` |
+| `DATA_VERSION` | 34 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 
 ### `cCharacterEditVoicePalette::(unnamed)`
 
@@ -1192,7 +1192,7 @@ Declared in `rCharacterEditVoicePalette.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `DATA_VERSION` | 34 | 7 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rLayout::filePath2SplitID` |
+| `DATA_VERSION` | 34 | 9 | `rActorLight::loadData`, `rEmEffectTable::loadData`, `rEmMsgTable::loadData` |
 
 ### `cCharacterEditVoicePalette::(unnamed)`
 

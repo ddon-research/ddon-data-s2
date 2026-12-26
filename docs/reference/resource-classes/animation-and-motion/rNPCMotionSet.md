@@ -125,6 +125,7 @@ No data members.
 
 - `sNpcManager::getHeadCtrl` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::getMotionListNum` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::getNPCMotion` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::getTalkMot` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::getTurnType` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::isDisableCancel` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)

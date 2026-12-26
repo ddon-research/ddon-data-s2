@@ -92,6 +92,10 @@ No data members.
 
 ### Readers
 
+- `cStaminaCtrl::decreaseStamina` (`recompilation/src/DD_ONLINE/prog/cStaminaCtrl.cpp`)
+- `cpHpDamageCtrl::makePawnGuardAdj` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::makePawnHealAdj` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
+- `cpHpDamageCtrl::makePawnShrinkBlowAdj` (`recompilation/src/DD_ONLINE/prog/cpHpDamageCtrl.cpp`)
 - `sObjCollision::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - `sObjCollision::getDmLvPawnAdjParam` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rDmLvPawnAdjParam`, which the export leaves out

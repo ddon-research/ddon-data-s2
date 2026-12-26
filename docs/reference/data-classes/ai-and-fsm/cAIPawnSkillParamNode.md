@@ -41,6 +41,22 @@ The names come from the game's message files (`job_name.gmd`), joined to the ids
 
 ## Where the code reads it
 
+- `cPawnActInterActArrow::initInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterActChant::initInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterActElementArrow::initInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterActElementChange::initInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterActEnchant::initInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterActLight::isEnableActInterTarget` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterActNo::initInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterActNo::isEnableActInterPre` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterBase::getActionBtn` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterBase::isEnableSkillRange` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPawnActInterMove::initInter` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `cPrioThkCmdRetCureAct::checkCureArrow` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetCureAct::checkCureSpot` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetCureAct::checkJob10AreaSupport` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `getAIPawnSkillParamNode` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
+- `getAIPawnSkillParamNode` (`recompilation/src/DD_ONLINE/prog/nPawn.cpp`)
 - `rAIPawnSkillParamTbl::loadCore` (`recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.cpp`)
 - `rAIPawnSkillParamTbl::loadData` (`recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.cpp`)
 - `rTbl2<cAIPawnSkillParamNode>::allocData` (`recompilation/src/DD_ONLINE/prog/rAIPawnSkillParam.cpp`)

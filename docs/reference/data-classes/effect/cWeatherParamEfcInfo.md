@@ -29,6 +29,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `__asm__` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - `rTbl2<cWeatherParamEfcInfo>::allocData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
 - `rWeatherParamEfcInfo::loadData` (`recompilation/src/DD_ONLINE/prog/rWeatherInfo.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rWeatherParamEfcInfo`, which the export leaves out

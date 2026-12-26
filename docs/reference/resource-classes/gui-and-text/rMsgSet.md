@@ -130,20 +130,27 @@ No data members.
 
 ### Readers
 
+- `cQuestResourceManager::cQuestResource::loadExmineData` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
+- `cQuestResourceManager::cQuestResource::loadMessageData` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `cTalkMsgData::addDispPageNo` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
 - `cTalkMsgData::getDispGrpType` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
 - `cTalkMsgData::getDispMsgType` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
 - `cTalkMsgData::getDispPageNum` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkMsgData::getDispTime` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
 - `cTalkMsgData::getMessage` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
 - `cTalkMsgData::getSetMotionNo` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
 - `cTalkMsgData::getTalkNpcId` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
 - `cTalkMsgData::getVoiceReqNo` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
 - `cTalkMsgData::isDispNpcName` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
 - `cTalkMsgData::isExistGrpType` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cTalkMsgData::setDispGrpNoFromGrpType` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
 - `cTalkMsgData::setDispGrpSerialNo` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
 - `cTalkMsgData::setMsgSetData` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
+- `cpTalkPartnerPawn::loadMsgData` (`recompilation/src/DD_ONLINE/prog/cpTalkPartnerPawn.cpp`)
+- `cpTalkPawn::loadMsgData` (`recompilation/src/DD_ONLINE/prog/cpTalkPawn.cpp`)
 - `sAIPawnTalkMgr::cAIPawnTalkInfo::loadPawnTalkMsgData` (`recompilation/src/DD_ONLINE/prog/sAIPawnTalkMgr.cpp`)
 - `sGame::loadCommonData` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sNpcManager::initPawnTalkMsgDataCore` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 
 <!-- data-model:generated end -->
 

@@ -31,6 +31,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpCharacterEdit::findModelPalette` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `rCharacterEditModelPalette::loadCore` (`recompilation/src/DD_ONLINE/prog/rCharacterEditModelPalette.cpp`)
 - `rCharacterEditModelPalette::loadData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditModelPalette.cpp`)
 - `rTbl2<cCharacterEditModelPalette>::allocData` (`recompilation/src/DD_ONLINE/prog/rCharacterEditModelPalette.cpp`)

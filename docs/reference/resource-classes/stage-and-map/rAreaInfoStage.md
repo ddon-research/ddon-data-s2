@@ -102,7 +102,7 @@ No data members.
 
 ### Readers
 
-No function outside these classes' own methods names them.
+- `sGame::createAreaInfoResource` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 
 <!-- data-model:generated end -->
 

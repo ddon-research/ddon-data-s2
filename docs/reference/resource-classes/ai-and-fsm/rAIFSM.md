@@ -59,7 +59,7 @@ An `rAIFSM` is a small state machine that scripts how something behaves over tim
 The data nests in three levels. A *cluster* holds the states (nodes) and names the one it starts in. A *node* lists what it does while it is the current state, its processes, and where it may go next, its links. A *process* names a process container such as `SetMotion`, `SetNeck` or `CallMessage` and carries that container's parameters, an object of one of the `cFSMOrderParam` kinds (27 of them have a [DWARF](../../glossary.md#dwarf) layout, such as `cFSMOrderParamSetEnemy` or `cFSMOrderParamCallEvent`). A link waits on a condition from the embedded [rAIConditionTree](rAIConditionTree.md), for example "the motion has ended" (`cFSMUnit::IsEndSetMotion`) or "the message has been read" (`cFSMEvent::IsEndMessage`). A node can hold a whole sub-cluster, so a machine can run a smaller machine inside one of its states. [AI state machines](../../../explanation/resources/ai-state-machines.md) walks through a file.
 
 <!-- data-model:generated begin -->
-The classes `rAIFSM` holds its data in: 10 types with 41 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
+The classes `rAIFSM` holds its data in: 10 types with 41 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.
 
 ```mermaid
 --8<-- "diagrams/data-model-rAIFSM.mmd"
@@ -72,6 +72,7 @@ Green: game classes, the resource class and the classes its data is held in; blu
 | Kind | Places | Bases | Fields |
 | --- | --- | --- | --- |
 | [`cAIFSMCluster`](../../data-classes/ai-and-fsm/cAIFSMCluster.md) | A state machine: its states (nodes), the transitions between them and what each state does; one root cluster per file, sub-clusters inside nodes. | `cAIResource` | 5 |
+| [`cAIFSMNode`](../../data-classes/ai-and-fsm/cAIFSMNode.md) |  | `cAIResource` | 19 |
 | `rAIFSM::MyDTI` | The class's run-time type record; no data. | `MtDTI` | 0 |
 
 ### Fields of `rAIFSM`
@@ -114,11 +115,15 @@ No data members.
 - `cAIFSM::Core::ClearTransitionFromAllOnceParam::MyDTI::newInstance` (`recompilation/src/XFramework/cAIFSM.cpp`)
 - `cAIFSM::Core::ClearTransitionFromAllOnceParam::copy` (`recompilation/src/XFramework/cAIFSM.cpp`)
 - `cAIFSM::Core::ClusterWork::setCluster` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSM::Core::checkNodeTransition` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSM::Core::checkTransition` (`recompilation/src/XFramework/cAIFSM.cpp`)
 - `cAIFSM::Core::createInfoFromResource` (`recompilation/src/XFramework/cAIFSM.cpp`)
 - `cAIFSM::Core::pushCluster` (`recompilation/src/XFramework/cAIFSM.cpp`)
 - `cAIFSM::Core::setStatus` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAIFSM::Core::updateNodeInClusterStack` (`recompilation/src/XFramework/cAIFSM.cpp`)
 - `cAIFSM::getResource` (`recompilation/src/XFramework/cAIFSM.cpp`)
 - `cAIFSM::setResource` (`recompilation/src/XFramework/cAIFSM.cpp`)
+- `cAISvUserProcess::addContainer` (`recompilation/src/XFramework/cAISvUserProcess.cpp`)
 - `cAIUserProcessContainer::addProcess` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
 - `cAIUserProcessContainer::eraseProcessAll` (`recompilation/src/XFramework/cAIUserProcess.cpp`)
 - `cAIUserProcessContainer::getProcess` (`recompilation/src/XFramework/cAIUserProcess.cpp`)

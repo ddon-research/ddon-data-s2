@@ -40,6 +40,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpShlShotCtrl::requestShotShellFromResource` (`recompilation/src/DD_ONLINE/prog/cpShlShotCtrl.cpp`)
 - `rShotReqInfo::loadData` (`recompilation/src/DD_ONLINE/prog/rShotReqInfo.cpp`)
 - `rTbl2<cShotReqInfo>::allocData` (`recompilation/src/DD_ONLINE/prog/rShotReqInfo.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rShotReqInfo`, which the export leaves out

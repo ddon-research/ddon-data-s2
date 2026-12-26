@@ -111,6 +111,7 @@ No data members.
 - `sSound::getReverbResource` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::setReverb` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::setReverbResource` (`recompilation/src/XFramework/sSound.cpp`)
+- `sSoundExt::loadCommonData` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 - `sSoundExt::releaseCommonData` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rSoundReverb`, which the export leaves out
 

@@ -99,6 +99,7 @@ No data members.
 ### Readers
 
 - `sTutorialGuide::cOpenGuideNo::getImageId` (`recompilation/src/DD_ONLINE/prog/sTutorialGuide.cpp`)
+- `sTutorialGuide::cOpenGuideNo::move` (`recompilation/src/DD_ONLINE/prog/sTutorialGuide.cpp`)
 
 <!-- data-model:generated end -->
 

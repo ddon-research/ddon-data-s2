@@ -9,7 +9,7 @@
 | Size | 4784 bytes (0x12b0), a class |
 | Header | `recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.h` |
 | Held by | `cDDMaterialCtrl::cShaderData::mpMaterialCtrl`, `cpEquip::cEquipInfo::mpDDMrlCtrl` |
-| Reached from | [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
+| Reached from | [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md) |
 
 ## Fields
 
@@ -102,7 +102,7 @@
 
 ## Values
 
-The reconstruction's own `load` ran over 3 files of the resource classes that hold `cDDMaterialCtrl`; no value of `cDDMaterialCtrl` is recorded from them. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,041 files of the resource classes that hold `cDDMaterialCtrl`; no value of `cDDMaterialCtrl` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
@@ -116,7 +116,7 @@ The reconstruction's own `load` ran over 3 files of the resource classes that ho
 ## Related
 
 - Base: `MtObject`
-- The resource classes: [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
+- The resource classes: [`rDDOModelMontage`](../../resource-classes/model-and-mesh/rDDOModelMontage.md), [`rEquipPartsInfo`](../../resource-classes/game-data-other/rEquipPartsInfo.md), [`rPlPartsInfo`](../../resource-classes/game-data-other/rPlPartsInfo.md)
 
 <!-- data-model:generated end -->
 

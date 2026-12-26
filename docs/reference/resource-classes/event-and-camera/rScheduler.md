@@ -181,6 +181,7 @@ A struct of 48 bytes (0x30); no base.
 
 ### Readers
 
+- `aStage::loadResStageWeather` (`recompilation/src/DD_ONLINE/prog/aStage.cpp`)
 - `cOpeningMovie::initMovie` (`recompilation/src/DD_ONLINE/prog/cOpeningMovie.cpp`)
 - `rStageInfo::setFltScheduler` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
 - `rStageInfo::setScrScheduler` (`recompilation/src/DD_ONLINE/prog/rStageInfo.cpp`)
@@ -189,8 +190,12 @@ A struct of 48 bytes (0x30); no base.
 - `uFade::createScheduler` (`recompilation/src/DD_ONLINE/prog/uFade.cpp`)
 - `uGUIGaugeEnemyBoss::loadResource` (`recompilation/src/DD_ONLINE/prog/uGUIGaugeEnemyBoss.cpp`)
 - `uScheduler::getMarker` (`recompilation/src/XFramework/uScheduler.cpp`)
+- `uScheduler::getMarkerFrame` (`recompilation/src/XFramework/uScheduler.cpp`)
 - `uScheduler::getUnitIndex` (`recompilation/src/XFramework/uScheduler.cpp`)
 - `uScheduler::setData` (`recompilation/src/XFramework/uScheduler.cpp`)
+- `uScheduler::setMarker` (`recompilation/src/XFramework/uScheduler.cpp`)
+- `uScheduler::setMarkerFrame` (`recompilation/src/XFramework/uScheduler.cpp`)
+- `uStageJointMdl::loadResource` (`recompilation/src/DD_ONLINE/prog/uStageJoint.cpp`)
 
 <!-- data-model:generated end -->
 

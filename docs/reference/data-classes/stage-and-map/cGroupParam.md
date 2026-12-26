@@ -95,19 +95,31 @@ The reconstruction's own `load` ran over 2,054 files of the resource classes tha
 ## Where the code reads it
 
 - `cLayoutSetEnemy::addOmControlToDrop` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
+- `cLayoutSetEnemy::canSetUnit` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
 - `cLayoutSetEnemy::moveSetUnitSubGroupSever` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
-- `cpOmFell::setTouch` (`recompilation/src/DD_ONLINE/prog/cpOmGather.cpp`)
+- `cLayoutSetOm::canSetUnit` (`recompilation/src/DD_ONLINE/prog/cLayoutSetOm.cpp`)
+- `cpOmFell::setTouch` (`recompilation/src/DD_ONLINE/prog/cpOmGather.cpOmComponent.cpp`)
 - `rLayoutGroupParamList::destruct` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `rLayoutGroupParamList::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `sSetManager::addPartsGroup` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::cUnitData::createProperty` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
 - `sSetManager::createLotPartsSub` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
 - `sSetManager::createLotSub` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::destroyEnemySetList` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::getEncountAreaNo` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::getPawnExpeditionBoxId` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::isEnemyKillAreaInside` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::isKilledEnemyGroup` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::notifyEmKilledRcv` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::popDropItemSetList` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
 - `sSetManager::registerEmData` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
-- `sSetManager::setKilledMgrData` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
-- the reconstruction's [derived save](../../glossary.md#derived-save) of `rLayoutGroupParamList`, which the export leaves out
-- `uControlEnemy::move` (`recompilation/src/DD_ONLINE/prog/uControlEnemy.cpp`)
-- `uDDOModel::getGroupParam` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
-- `uDDOModel::setGroupParam` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
+- `sSetManager::resetEnemySetList` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::setDropItemSetList` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::setDropItemStatus` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::setEnemySetList` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::setGatherEnemyList` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- `sSetManager::setGatherItemStatus` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)
+- and 8 more
 
 ## Related
 

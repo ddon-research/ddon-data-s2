@@ -144,12 +144,18 @@ No data members.
 
 ### Readers
 
+- `sNpcManager::applyNpcInfo` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::createNpcLedgerList` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::getFunctionId` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::getFunctionOpenData` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::getFunctionOpenDataNum` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::getFunctionParam` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::getJobId` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::getNpcClassName` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::getNpcName` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::getNpcUnitType` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::getNpcVoiceType` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
+- `sNpcManager::isHaveEnableFunction` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 - `sNpcManager::isHaveFunction` (`recompilation/src/DD_ONLINE/prog/sNpcManager.cpp`)
 
 <!-- data-model:generated end -->

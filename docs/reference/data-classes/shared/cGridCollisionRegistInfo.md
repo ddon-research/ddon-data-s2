@@ -35,6 +35,8 @@ The reconstruction's own `load` ran over 6,491 files of the resource classes tha
 - `rZone::cGroupManager::loadBeforeAllocateAlign16` (`recompilation/src/XFramework/rZone.cpp`)
 - `rZone::clear` (`recompilation/src/XFramework/rZone.cpp`)
 - `rZone::divideMemory` (`recompilation/src/XFramework/rZone.cpp`)
+- `sZone::callbackHitFoundBroadPhaseMain` (`recompilation/src/XFramework/sZone.cpp`)
+- `sZone::callbackHitFoundStaticShapeByGrid` (`recompilation/src/XFramework/sZone.cpp`)
 
 ## Related
 

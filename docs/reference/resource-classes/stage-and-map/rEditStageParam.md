@@ -168,6 +168,7 @@ No data members.
 ### Readers
 
 - `rStageJoint::Info::hasInfo` (`recompilation/src/DD_ONLINE/prog/rStageJoint.cpp`)
+- `uCharacterEdit::changeSCR` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEditBase::isStageChangeTime` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEditBase::moveLoadArc` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 

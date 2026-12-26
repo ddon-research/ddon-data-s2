@@ -1,7 +1,8 @@
 """The reconstruction's totals on the Home and About pages, generated from the export they describe.
 
-The export's record, `recompilation/export.json`, holds the reconstruction's tag and date
-(`verification`) and its counts (`progress`). This module writes them as one paragraph,
+The export's records hold the reconstruction's counts (`recompilation/data/progress.json`) and its
+tag and date (`recompilation/data/provenance.json`, `verification`). This module writes them as one
+paragraph,
 `includes/export-totals.md`, which the Home and About pages include through `pymdownx.snippets`
 (`--8<-- "export-totals.md"`), so no page carries a total by hand. The paragraph names a date, so
 only the pages that may carry one include it (`validate_internals.py`'s `DATED`).
@@ -21,7 +22,9 @@ import sys
 from dataclasses import dataclass
 from pathlib import Path
 
-RECORD = "recompilation/export.json"
+DATA = "recompilation/data"
+PROGRESS = f"{DATA}/progress.json"
+PROVENANCE = f"{DATA}/provenance.json"
 OUTPUT = "includes/export-totals.md"
 
 HEADER = '[//]: # "Generated from {record} by `python -m {module}`; do not edit by hand."'
@@ -60,7 +63,7 @@ class Totals:
 
 
 def totals(record: dict) -> Totals:
-    """The paragraph's figures from the export's record."""
+    """The paragraph's figures from the export's records (`read`)."""
     try:
         methods = record["progress"]["methods"]
         resources = record["progress"]["resources"]
@@ -74,7 +77,14 @@ def totals(record: dict) -> Totals:
             roots=None if resources is None else resources["roots"],
         )
     except (KeyError, TypeError) as error:
-        raise Malformed(f"{RECORD} lacks {error}") from error
+        raise Malformed(f"{DATA} lacks {error}") from error
+
+
+def read(root: Path) -> dict:
+    """The two records as one: the counts and the run they were taken from."""
+    progress = json.loads((root / PROGRESS).read_text(encoding="utf-8"))
+    provenance = json.loads((root / PROVENANCE).read_text(encoding="utf-8"))
+    return {"progress": progress, "verification": provenance.get("verification")}
 
 
 def render(figures: Totals, module: str) -> str:
@@ -90,7 +100,7 @@ def render(figures: Totals, module: str) -> str:
     )
     if figures.roots is not None:
         text += ROOTS.format(roots=f"{figures.roots:,}")
-    return HEADER.format(record=RECORD, module=module) + "\n\n" + text + "\n"
+    return HEADER.format(record=DATA, module=module) + "\n\n" + text + "\n"
 
 
 def main(argv: list[str], root: Path, module: str) -> int:
@@ -99,7 +109,7 @@ def main(argv: list[str], root: Path, module: str) -> int:
         print(f"usage: python -m {module} [--check]", file=sys.stderr)
         return 2
     try:
-        expected = render(totals(json.loads((root / RECORD).read_text(encoding="utf-8"))), module)
+        expected = render(totals(read(root)), module)
     except (OSError, ValueError, Malformed) as error:
         print(f"export totals: {error}", file=sys.stderr)
         return 1
@@ -107,9 +117,9 @@ def main(argv: list[str], root: Path, module: str) -> int:
     if argv == ["--check"]:
         current = output.read_text(encoding="utf-8") if output.exists() else None
         if current != expected:
-            print(f"export totals: {OUTPUT} is stale against {RECORD}; run `python -m {module}`", file=sys.stderr)
+            print(f"export totals: {OUTPUT} is stale against {DATA}; run `python -m {module}`", file=sys.stderr)
             return 1
-        print(f"export totals: {OUTPUT} matches {RECORD}")
+        print(f"export totals: {OUTPUT} matches {DATA}")
         return 0
     output.write_bytes(expected.encode("utf-8"))
     print(f"export totals: wrote {OUTPUT}")

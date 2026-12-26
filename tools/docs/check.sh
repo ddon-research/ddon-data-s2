@@ -5,7 +5,7 @@
 # (validate_internals.py), the source links (source_links.py: its cases, then every link to a
 # source file and every line it names), the hover abbreviations (abbreviations.py: its cases, then
 # includes/abbreviations.md against the glossary it is generated from), the export totals
-# (export_totals.py: its cases, then includes/export-totals.md against recompilation/export.json),
+# (export_totals.py: its cases, then includes/export-totals.md against recompilation/data),
 # then the strict, clean
 # Zensical build, run through source_links.py, which turns those links into GitHub addresses at
 # the commit built.

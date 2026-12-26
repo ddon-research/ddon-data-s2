@@ -71,9 +71,13 @@ class Paragraph(unittest.TestCase):
 class Check(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
-        (self.root / "recompilation").mkdir()
+        (self.root / et.DATA).mkdir(parents=True)
         (self.root / "includes").mkdir()
-        (self.root / et.RECORD).write_text(json.dumps(RECORD), encoding="utf-8")
+        self.write(RECORD["progress"], {"verification": RECORD["verification"]})
+
+    def write(self, progress: dict, provenance: dict) -> None:
+        for name, record in ((et.PROGRESS, progress), (et.PROVENANCE, provenance)):
+            (self.root / name).write_text(json.dumps(record), encoding="utf-8")
 
     def test_the_check(self):
         cases = (
@@ -94,8 +98,13 @@ class Check(unittest.TestCase):
         self.assertEqual(run(self.root, ["--check"]), 0)
 
     def test_a_malformed_record_fails(self):
-        (self.root / et.RECORD).write_text("{}", encoding="utf-8")
-        self.assertEqual(run(self.root, ["--check"]), 1)
+        for name, progress, provenance in (
+            ("no counts", {}, {"verification": RECORD["verification"]}),
+            ("not verified", RECORD["progress"], {}),
+        ):
+            with self.subTest(name):
+                self.write(progress, provenance)
+                self.assertEqual(run(self.root, ["--check"]), 1)
 
 
 if __name__ == "__main__":

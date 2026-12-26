@@ -43,7 +43,7 @@ The reconstruction is not complete, so a page or section whose subsystem is only
     What is reconstructed, with its count; what is not; and whether the section rests on bodies or only on names and structure.
 ```
 
-- **One reconstruction.** The totals on these pages come from one reconstruction of the client, exported to [`recompilation/src/`](/recompilation/src/); they are the reconstruction's own, from the export's record `recompilation/export.json`. This page and the [Home](index.md) page name its date once, in the paragraph below, which is generated from that record; no other page repeats it.
+- **One reconstruction.** The totals on these pages come from one reconstruction of the client, exported to [`recompilation/src/`](/recompilation/src/); they are the reconstruction's own, from the export's records in `recompilation/data/`. This page and the [Home](index.md) page name its date once, in the paragraph below, which is generated from those records; no other page repeats it.
 
     --8<-- "export-totals.md"
 

@@ -29,7 +29,7 @@ A model has eight motion layers (`uModel::mMotion[8]`, of which `mBlendNum` are 
 
 **Blending into the next motion.** When a layer changes its motion with interpolation frames, the model keeps a copy of the pose it had (`mpInterpolationJoint`) and lets the new motion take over gradually: an interpolation rate falls from 1 to 0 over the frames (`mInterRate`, `mInterCount`, shaped by an ease curve, `mInterCurve`, *[inferred](../../../reference/glossary.md#inferred) from its name*). In IDA's decompilation of `uModel::interpolateMotion`, for each joint the rotation is the normalized sum of the new rotation times (1 − rate) and the held rotation times the rate, with the held one negated when the two point apart, so the blend turns the short way round; positions and scales are blended linearly by the same rate. This is a normalized linear interpolation, the cheap stand-in for a spherical one that is close enough over a short blend. A motion parameter file ([rMotionParam](../../../reference/resource-classes/animation-and-motion/rMotionParam.md)) gives the interpolation frames per motion number, so a body's transitions are tuned in data.
 
-**Several layers at once.** The other layers play on top of layer 0 with their own blend weights, such as an upper-body action over a walk *(inferred: the layers' weights and the per-joint layer index of the held pose are the evidence; how the layers are combined is in `updateMotionJointParam`, whose body was not read for this page)*.
+**Several layers at once.** `uModel::updateMotionJointParam` combines the layers joint by joint, in their order. The first layer with a motion sets the pose. Each later one is blended over what is there, by its blend weight times the joint's own weight, so that an upper-body action can play over a walk. A layer marked additive (`A_ADD_BLEND`) adds its motion instead, and one marked as a base motion (`A_BASE_MOT`) replaces the joints it moves.
 
 ## Timing what happens in a motion
 
@@ -51,6 +51,6 @@ Some parts of a body or the world move by simulation rather than by animation. A
 
 The code and the files read for this page leave these points open:
 
-- How the eight layers are combined per joint: `updateMotionJointParam` was not read for this page, and `updateMotionJointParamEx` is a stub.
+- How the second way to combine the layers differs from the one above: `updateMotionJointParamEx` is a stub.
 - How each packed key format is decoded, beyond its record layout. How the keys are walked is now read (IDA, PS4, `nMotion::calcMotionKey`, called by the model's joint and null steps and the motion camera): a table holds one `MotionKeyFunction` per format, with the key's record size, a function that reads a key's length in frames and one that reads its value; the walk steps through the keys, adding their lengths, until it reaches the current frame, and asks the format for the value at the fraction of the key that has passed. Its counterpart for curves, `nMotion::calcCurveKey`, and the per-format value functions are not read here.
 - Which game flags each sequence page carries for each kind of body.

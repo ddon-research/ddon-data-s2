@@ -4,7 +4,7 @@ status: reconstructed
 
 # rCustimShlLimit
 
-Custom limits on shells (`shl`: projectiles and spawned attack objects): per limit id, the maximum number alive, the limit type and what happens to the excess (`mKillType`) *([inferred](../../glossary.md#inferred) from the member names; the class name's spelling "Custim" is the binary's)*.
+Limits on how many shells (`shl`: projectiles and spawned attack objects) live at once: each record gives the most alive, whether it counts every shell or each owner's apart (`mLimitType`), and which shell ends when a new one passes the limit (`mKillType`). The class name's spelling "Custim" is the binary's.
 
 ## At a glance
 
@@ -52,7 +52,7 @@ No `save` of its own; the reconstruction's derived save inverts `loadData`. The 
 
 ## Data model
 
-An `rCustimShlLimit` (`shl_limit.csl`) limits the shells (the game's projectiles and spell objects, `uShlBase`) a custom skill may keep alive: two rows, limits 4 and 12, read by `sShlManager::progCustomLimit` (a [stub](../../glossary.md#stub)) *(inferred from the names)*.
+An `rCustimShlLimit` (`shl_limit.csl`) limits how many shells (the game's projectiles and spell objects, `uShlBase`) are alive at once. It has two rows: at most 4 for each owner, and at most 12 for all owners together. `sShlManager::progCustomLimit` applies a row: when a new shell passes the limit, the first other shell with the same shell id ends, and without one the first in the list. Which shells a row is for is not recovered, since `sShlManager::moveShlLimit` is a [stub](../../glossary.md#stub).
 
 <!-- data-model:generated begin -->
 The classes `rCustimShlLimit` holds its data in: 2 types with 4 fields; of the types, its own code names 2 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.

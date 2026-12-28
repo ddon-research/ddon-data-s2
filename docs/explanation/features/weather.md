@@ -109,7 +109,7 @@ Putting the pieces together, each side decides its own part of the sky, as far a
 
 - **The server decides** the time, the weather and the moon, for every player at once *(inferred: one clock per server, `CDataGameTimeBaseInfo`'s original real and game times)*, and sends their schedules ahead. The ELF holds no server code; how it chooses a weather is outside it.
 - **The client decides** how each weather looks on each stage (its files), how long a change takes (the blend), which stages have a sky at all, and when an event or a quest overrides the sky (`mEventWeather`, `mQuestWeather`: a quest's result commands and an event's parameters reach them, *inferred from the names*).
-- **Where the evidence stops:** the reader of the weather and moon schedules, and how the time between two pushes advances when synced (`sGame`'s update), are not read here; of the drivers that build the sky, `updateSkyParam` is a stub and `updateWeatherParamBlend` was not read for this page.
+- **Where the evidence stops:** the reader of the weather and moon schedules, and how the time between two pushes advances when synced (`sGame`'s update), are not read here; of the drivers that build the sky, `updateSkyParam` is a stub. `updateWeatherParamBlend` blends the old weather's parameters into the new one's by `mWeatherBlend`, then the lights and the fog.
 
 ## Two stages, file by file
 

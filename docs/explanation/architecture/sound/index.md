@@ -33,7 +33,9 @@ Legend: amber, resources loaded from files; blue, the sound system's objects in 
 
 ## Asking and playing are apart
 
-The game never touches a voice. A call such as `sSound::requestSe(request, number, owner, position, …)` writes an *entry*, a small record of what was asked, into a ring of entries (`SeEntry` for effects, `StreamEntry` for streams, each ring with a read pointer, a write pointer and an end marker behind a lock). The sound system's own thread (`sSound::UpdateThread`) reads the ring, finds the request's element, and starts, changes or stops voices. A second thread (`sSound::LoadThread`) keeps the streams' buffers filled. So the game thread pays only for writing an entry, and the audio work keeps its own pace *(the roles of the two threads are inferred from their names and the ring's members; the bodies of `resolveEntry` and of the extraction functions that read the ring were not read for this page)*.
+The game never touches a voice. A call such as `sSound::requestSe(request, number, owner, position, …)` writes an *entry*, a small record of what was asked, into a ring of entries (`SeEntry` for effects, `StreamEntry` for streams, each ring with a read pointer, a write pointer and an end marker behind a lock). The sound system's own thread (`sSound::UpdateThread`) reads the ring, finds the request's element, and starts, changes or stops voices. A second thread (`sSound::LoadThread`) keeps the streams' buffers filled. So the game thread pays only for writing an entry, and the audio work keeps its own pace (`sSound::resolveEntry` walks the two rings and hands each entry to the function for its command, such as `extractRequestSe` or `extractStopStream`; the load thread calls each stream voice's `loadBuffer` and sleeps 50 milliseconds between two rounds).
+
+The update thread does its work in one order each time (`NativeSystemPS4::updateExecute`, `NativeSystem::updateVoice`): the entries, the effect voices, the stream voices, an external voice, the streams' buffers, and last the platform's own update.
 
 An entry carries a command (`sSound::ENTRY_COMMAND`: request, play, stop, pause, resume, control, fade). A *control* entry changes one setting of a voice that already plays, one of the fifty kinds of `sSound::CONTROL_TYPE`: its position, volume, pan or pitch, absolute or relative, its curves, its equalizer, its priority, its reverb send, its Doppler scale, and more. The game names the voices it means by the request, the request number and the owner (`thisId`, the address of the object that asked), so an enemy can stop its own roar without knowing which voice plays it.
 
@@ -86,7 +88,6 @@ A bank names its sources by type id: `rSoundBank` creates each element's source 
 
 ## What is still unknown
 
-- How the update thread orders its work within one audio frame: not read here.
 - The ATRAC9 sources' container on the PS4: no PS4 data file is part of the evidence. The PS4 code shows how a stream is read (IDA, `NativeVoiceStreamPS4::loadBuffer`): through `rSoundSourceStreamAT9`'s `seek` and `read`, by waveform blocks whose file offsets and sizes the voice's waveform information lists.
 - How the platform layer is routed at start-up for each output (stereo, 5.1, 7.1): `NGS2System::setRouting` and `NGS2RoutingReverbEQ::setRouting` are stubs in the reconstruction, and what IDA shows of them is on [Placement and mixing](placement-and-mixing.md#what-is-still-unknown).
 

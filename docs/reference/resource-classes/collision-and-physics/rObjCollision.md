@@ -39,7 +39,7 @@ The hit collision of a character or object: three tables in one file, the collis
 
 ## Data model
 
-An object collision bundles an object's collision index, collision nodes and attack parameters. The code that reads it is listed under *Readers* below: the object components' collision setup and the collision system's registration among others; `cpObjCollisionBase::setResource`, which takes the resource over, is a [stub](../../glossary.md#stub), so what each field does beyond its name and type is not in the evidence.
+An object collision bundles an object's collision index, collision nodes and attack parameters. The code that reads it is listed under *Readers* below: the object components' collision setup and the collision system's registration among others; `cpObjCollisionBase::setResource` keeps one resource in each of its 16 places and registers it with `sObjCollision`. What each field does beyond its name and type was not read for this page.
 
 <!-- data-model:generated begin -->
 The classes `rObjCollision` holds its data in: 1 type with 0 fields; of the types, its own code names 1 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.

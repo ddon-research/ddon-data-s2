@@ -3,7 +3,7 @@
 An overview of the Dragon's Dogma Online PS4 client, build 02020005, in the shape of an arc42 document: what the client is, the constraints it was built under, what it talks to, the strategy its code shows, and its layers. It is for readers who want the whole before a subsystem; each subsystem has its own page, linked from [section 5](#5-building-blocks-level-1). [About these docs](../../about.md) says which arc42 sections are kept and why.
 
 !!! warning "Partial"
-    The layers and their classes rest on [DWARF](../../reference/glossary.md#dwarf): the compile units, source paths, classes and inheritance. The behaviour described rests on bodies only where a subsystem page says so. The reconstruction gives a [rendered body](../../reference/glossary.md#rendered-body) (real code in place of an empty stub) to 54,974 of 72,468 method definitions (76%) in the [type closure](../../reference/glossary.md#closure) of the resource classes (those classes and every class their declarations need); the rest of the executable is known by its declarations and symbols only.
+    The layers and their classes rest on [DWARF](../../reference/glossary.md#dwarf): the compile units, source paths, classes and inheritance. The behaviour described rests on bodies only where a subsystem page says so. [Home](../../index.md) says how much of the client has a [rendered body](../../reference/glossary.md#rendered-body) (real code in place of an empty stub).
 
 ## 1 Introduction and goals
 
@@ -19,7 +19,7 @@ What is not recorded is why. The original team's quality goals, requirements and
 | Compiler | clang 3.5.0 (PS4 clang 2.50.0.2333), optimized | every compile unit's `DW_AT_producer` |
 | SDK | Orbis SDK 2.50.8.051 for every component | `.sceversion`, `.sce_process_param` |
 | Build tree | `D:\publishDDO_PS4_02_02_Master\DDO_02_02\` with `DD_ONLINE\`, `capdev200\MT\`, `capdev200\XFramework\` and `capdev200\Middleware\`: the build machine's Windows paths, as the compile units record them. The reconstruction keeps the game and the two frameworks as [`recompilation/src/DD_ONLINE/`](/recompilation/src/DD_ONLINE/), [`recompilation/src/MT/`](/recompilation/src/MT/) and [`recompilation/src/XFramework/`](/recompilation/src/XFramework/) ([Source tree](../../reference/source-tree.md)) | the compile units' `DW_AT_comp_dir` |
-| Third-party code | zlib 1.2.8 ([`ZLIB/1.2.8/`](/recompilation/src/ZLIB/1.2.8/)), Camellia (`capdev200/Middleware/Camellia/cCamellia.cpp`, not reconstructed), an embedded browser SDK (`DD_ONLINE/middleware/snj_browser_ps3/`, 61 units, not reconstructed beyond the two headers the game's classes reach) | source paths |
+| Third-party code | zlib 1.2.8 ([`ZLIB/1.2.8/`](/recompilation/src/ZLIB/1.2.8/)), Camellia ([`Middleware/Camellia/cCamellia.cpp`](/recompilation/src/Middleware/Camellia/cCamellia.cpp), reconstructed but for the key schedule and the encryption and decryption of a block, which are stubs), an embedded browser SDK (`DD_ONLINE/middleware/snj_browser_ps3/`, 61 units, declared, with a body for few of its functions) | source paths |
 
 The resource files the reconstruction reads come from the [PC client](../../reference/glossary.md#pc-client), build 02030004, which is 32-bit; the PS4 code is 64-bit. [PS4 and PC layouts](../resources/ps4-and-pc.md) explains what that changes.
 

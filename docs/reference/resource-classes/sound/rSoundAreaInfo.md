@@ -36,7 +36,7 @@ The sound setup of one [stage](../../glossary.md#stage) area: its stage and area
 2. `mStageNo`, `mAreaNo`, `mIsAmb`, `mBgmNo`, `mDayBgmNo`, `mNightBgmNo`, `mIsSecond`, `mIsAmb2`, `mBgmNo2`, `mDayBgmNo2`, `mNightBgmNo2`, `mIsCycle`, `mCycleBgmNo`, `mBtlBgmNo`, `mBtlBgmOutroNo`, and `mEqLength[0..3]`.
 3. Three resource references into `mpSndZoneRes[3]`, then `ATTRIBUTE_NUM_MAX` pairs of `mIsAttribute[i]` and a reference into `mpAttributeSTQRes[i]`, then `mpAmbientRes`, `mpBgmSTQRes`, `mpCycleBgmSTQRes` and `mpBtlBgmSTQRes`. Each reference is a 64-byte class name; when it is not empty, a 64-byte path follows and the resource is created from `MtDTI::from(name, cResource::DTI)` and the path.
 
-`rSoundAreaInfo::save` (0x6ebd00, a harness-verified approximate body) writes the same, each reference as its class name and path, or an empty string.
+`rSoundAreaInfo::save` (0x6ebd00, a [proven body](../../glossary.md#body)) writes the same, each reference as its class name and path, or an empty string.
 
 ## Data model
 

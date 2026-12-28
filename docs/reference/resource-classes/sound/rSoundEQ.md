@@ -30,7 +30,7 @@ The game's list of sound equalizer settings: per entry an id, a category and an 
 
 ## Inner workings
 
-`rSoundEQ::load` (0x13712a0, a [harness-verified](../../glossary.md#harness-verified) [approximate body](../../glossary.md#approximate-body)) reads the whole file into a temporary buffer from the shared allocator and checks the `HEADER`'s `Magic` and `Version`; a mismatch frees it and fails. It copies the header into `mHeader`, deletes the previous entries and, for each of `ArrayNum` entries, reads a `u32` id, a `u32` category and an `sSound::EQParameter`, and adds a `cEQData` that copies them under the name `NONE`. `createIdToIndexTbl` builds the id lookup. There is no own save; a written derived save makes the [round trip](../../glossary.md#round-trip).
+`rSoundEQ::load` (0x13712a0, a [proven body](../../glossary.md#body)) reads the whole file into a temporary buffer from the shared allocator and checks the `HEADER`'s `Magic` and `Version`; a mismatch frees it and fails. It copies the header into `mHeader`, deletes the previous entries and, for each of `ArrayNum` entries, reads a `u32` id, a `u32` category and an `sSound::EQParameter`, and adds a `cEQData` that copies them under the name `NONE`. `createIdToIndexTbl` builds the id lookup. There is no own save; a written derived save makes the [round trip](../../glossary.md#round-trip).
 
 ## Data model
 

@@ -37,7 +37,7 @@ One visual effect: a parameter block of units with their generators, movers and 
 3. `allocMemory(ParamBuffSize)` makes `mpParamBuff`, and the data after the header is copied into it.
 4. `setupResourceInfo` (0x11f3c90) creates the resources each unit names. Per `ResourceInfo`: `createTexture` (0x11f3450) fills `mpTexture[3]` ([rTexture](../texture-and-material/rTexture.md) or [rRenderTargetTexture](../texture-and-material/rRenderTargetTexture.md)); `createParticleResources` (0x11f2fa0) fills `mpAnim` and `mpModel` and creates grass-wind resources; `createGeneratorResources` (0x11f2e90) fills `mpRangeStrip`, `mpExtVibration` and `mpSoundRequest`. A unit can also name another effect list.
 
-`rEffectList::save` (0x11f3e80, an [approximate body](../../glossary.md#approximate-body)) clears a 48-byte header, fills it from the same members, appends `mpParamBuff`, and succeeds when every byte is written.
+`rEffectList::save` (0x11f3e80, a [proven body](../../glossary.md#body)) clears a 48-byte header, fills it from the same members, appends `mpParamBuff`, and succeeds when every byte is written.
 
 ### The file's header
 

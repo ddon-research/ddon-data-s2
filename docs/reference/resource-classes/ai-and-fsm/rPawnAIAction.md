@@ -20,14 +20,14 @@ The [pawns](../../glossary.md#pawn)' action catalogue: per action, its group, li
 ## Status
 
 !!! warning "Partial"
-    Its one file does not load on the reconstruction's host: the load reaches the record constructor `cPawnAIAction::cPawnAIAction()`, which the reconstruction has no body for yet (a trap). With no load, there is no [round trip](../../glossary.md#round-trip) either.
+    Its one file does not load on the reconstruction's host: the load reaches `cPawnAIActInter::load(MtDataReader&)`, a function that the reconstruction lacks, and stops there. With no load, there is no [round trip](../../glossary.md#round-trip) either.
 
 | | |
 | --- | --- |
 | In scope | yes: no whole-root line in the format [census](../../glossary.md#census) |
 | Files | 1 loose; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
-| Load | 0 of 1 (trap in load: `cPawnAIAction::cPawnAIAction()`) |
+| Load | 0 of 1 (stops at `cPawnAIActInter::load(MtDataReader&)`) |
 | Save | own 0; derived 0 of 1 [round trips](../../glossary.md#round-trip) |
 | [Status](../../glossary.md#whole) | partial: load 0 of 1; round trip 0 of 1 (no own or derived save) |
 

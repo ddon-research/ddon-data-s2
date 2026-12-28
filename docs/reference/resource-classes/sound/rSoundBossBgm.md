@@ -30,9 +30,9 @@ Which battle music plays against which enemy: per entry an enemy id, a music num
 
 ## Inner workings
 
-`rSoundBossBgm::load` (0x6ecb30, a [harness-verified](../../glossary.md#harness-verified) approximate body) reads through an `MtDataReader`: `u32` magic `NativeFileMagic` and `u32` version `NativeVersion` (either mismatch fails), a `u32` count, and that many `cSoundBossBgm` records into one allocation, each read by `cSoundBossBgm::load`. `mpArrayData` and `mArrayDataNum` take the array and the count.
+`rSoundBossBgm::load` (0x6ecb30, a [proven body](../../glossary.md#body)) reads through an `MtDataReader`: `u32` magic `NativeFileMagic` and `u32` version `NativeVersion` (either mismatch fails), a `u32` count, and that many `cSoundBossBgm` records into one allocation, each read by `cSoundBossBgm::load`. `mpArrayData` and `mArrayDataNum` take the array and the count.
 
-`rSoundBossBgm::save` (0x6eccd0, an [approximate body](../../glossary.md#approximate-body)) writes the magic 0x424253 (`SBB\0`), version 1 and the count, then per record `mEnemyId` and `mBgmNo` (`u32`) and `mSrqrId` (`u64`).
+`rSoundBossBgm::save` (0x6eccd0, a proven body) writes the magic 0x424253 (`SBB\0`), version 1 and the count, then per record `mEnemyId` and `mBgmNo` (`u32`) and `mSrqrId` (`u64`).
 
 ## Sample values
 

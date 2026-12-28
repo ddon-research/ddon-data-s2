@@ -3,7 +3,7 @@
 The ideas every subsystem shares: the object model, the run-time type registry, properties, allocators and the system singleton. They come from [MT](../../reference/glossary.md#mt) and XFramework and appear in almost every class of the game. For readers who know the [layers](index.md#5-building-blocks-level-1).
 
 !!! warning "Partial"
-    The classes and their members are [DWARF](../../reference/glossary.md#dwarf) declarations. The registry's core is partly reconstructed: `MtDTI::from(name, root)` has a body, while `MtDTI`'s constructor, which registers a type and gives it its id, is a [stub](../../reference/glossary.md#stub), a body not recovered. The id's formula below is the hash function's body checked against every resource class's id, not the constructor's call.
+    The classes and their members are [DWARF](../../reference/glossary.md#dwarf) declarations. The registry's own functions have proven [bodies](../../reference/glossary.md#body). The id's formula below is the constructor's: `MtCRC::getCRC(name, 0xffffffff) & 0x7fffffff`, unless it is given an id.
 
 ## MtObject
 

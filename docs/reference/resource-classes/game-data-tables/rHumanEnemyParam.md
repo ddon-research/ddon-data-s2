@@ -30,7 +30,7 @@ The stats of a human enemy (an enemy built like a player character, under `obj/h
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cHumanEnemyParam>::load` (0x1a947e0), the default `loadCore` (0x1a948f0), then `rHumanEnemyParam::loadData` (0x67ec00, approximate: its one-byte reads are inlined buffer reads, rendered as such) per record, 92 bytes on disk (`em011000.hmeparam`: 14 records, 1,296 bytes; `em011033`: 12 records, 1,112 bytes; `em011001`: 17 records, 1,572 bytes). It fills part of the inherited `nJobParam::cJobInfo` and then the class's own fields, interleaved:
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cHumanEnemyParam>::load` (0x1a947e0), the default `loadCore` (0x1a948f0), then `rHumanEnemyParam::loadData` (0x67ec00, a [proven body](../../glossary.md#body): its one-byte reads are inlined buffer reads, rendered as such) per record, 92 bytes on disk (`em011000.hmeparam`: 14 records, 1,296 bytes; `em011033`: 12 records, 1,112 bytes; `em011001`: 17 records, 1,572 bytes). It fills part of the inherited `nJobParam::cJobInfo` and then the class's own fields, interleaved:
 
 1. `mLv_pri` (`u16`, 0x8);
 2. ten `u32`: `mMaxHp` (0x70), `mAtk_pri` (0x18), `mWepAtk` (0x78), `mDef_pri` (0x1c), `mMAtk_pri` (0x20), `mWepMAtk` (0x7c), `mMDef_pri` (0x24), `mStrength_pri` (0x28), `mStanPower_pri` (0x34), `mConstitution_pri` (0x38);

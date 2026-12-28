@@ -30,13 +30,13 @@ A texture animation for effects: a parameter block of sequences that the effect 
 
 ## Inner workings
 
-`rEffectAnim::load` (0x11f29e0, an [approximate body](../../glossary.md#approximate-body)) reads the whole file into a temporary buffer and checks its 16-byte `EAN_HEADER`:
+`rEffectAnim::load` (0x11f29e0, a [proven body](../../glossary.md#body)) reads the whole file into a temporary buffer and checks its 16-byte `EAN_HEADER`:
 
 1. `Magic` must be 0x4e4145 (`EAN\0`) and `Version` 0x20120224; a `ParamBuffSize` of 0 fails the load.
 2. It frees any previous parameter buffer, allocates and clears `ParamBuffSize` bytes and copies the data after the header into them (`mParamBuffSize`).
 3. `mSeqNum` takes the header's `SeqNum` (`u32` at 0xc); the low 24 bits of the sequence count and a flag for a non-zero `OptionFlag` are packed into the word at 0x74.
 
-The approximate body reaches the buffer pointer at 0x78 and the packed word at 0x74 by offset. `rEffectAnim::save` (0x11f2b70, an approximate body) writes the 16-byte header (magic, version, `ParamBuffSize`, `SeqNum`, `OptionFlag`) and the buffer, and succeeds when every byte is written.
+The approximate body reaches the buffer pointer at 0x78 and the packed word at 0x74 by offset. `rEffectAnim::save` (0x11f2b70, a proven body) writes the 16-byte header (magic, version, `ParamBuffSize`, `SeqNum`, `OptionFlag`) and the buffer, and succeeds when every byte is written.
 
 ### The file's header
 

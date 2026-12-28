@@ -3,11 +3,11 @@
 How one server connection works: the states it passes through, how a [packet](../../../reference/glossary.md#packet) is framed on the socket, how it is encrypted and with which keys, how the handshake brings the session key, and how the receive and send loops read and write packets. It belongs to the [Network](index.md) section.
 
 !!! warning "Partial"
-    The connection's class, states and members are [DWARF](../../../reference/glossary.md#dwarf)'s. Its working functions are [stubs](../../../reference/glossary.md#stub) in the reconstruction: `analyzePacket`, `Send`, `sendBuffer`, `moveConnected`, `moveHandShaking` and `cryptCamellia`. What they do is read from IDA's decompilation of the [ELF](../../../reference/glossary.md#elf) (corroboration only). The virtual functions in which the two servers' connections differ have [rendered bodies](../../../reference/glossary.md#rendered-body).
+    The classes, members, enums and parameter names come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../../reference/glossary.md#stub), without a body: `cSeedServerConnection::analyzePacket`, `moveConnected`, `Send` and `cryptCamellia`.
 
 ## States
 
-A connection is a state machine with one virtual step per state, `cSeedServerConnection::move` calling the step of the current `eConnStatus`. The diagram shows the states a connection passes through. An arrow is a transition the state names imply *(inferred: most of the steps are stubs)*.
+A connection is a state machine with one virtual step per state, `cSeedServerConnection::move` calling the step of the current `eConnStatus`. The diagram shows the states a connection passes through. An arrow is a transition the state names imply *(inferred: the steps' bodies were not read for this page)*.
 
 ```mermaid
 --8<-- "diagrams/architecture-connection-states.mmd"
@@ -23,7 +23,7 @@ What goes over the socket is a stream of records, each a 2-byte length followed 
 
 ## Encryption
 
-A connection carries a guard (`cGuardData`): a switch for the cipher (`mIsEnableCipher`) and a 49-byte common key (`mCommonKey`). The cipher is Camellia, the 128-bit block cipher standardized by ISO/IEC 18033-3 and RFC 3713 (`capdev200/Middleware/Camellia/cCamellia.cpp`, not reconstructed), in CBC mode (cipher block chaining: each block is mixed with the one before) through MT's template `MtCipher::CBC<cCamellia, …, 16, 32>`. In IDA's decompilation both directions build it the same way: a 256-bit key (`cCamellia::setKeyBytes(key, 256)`) and a fixed 16-byte initialization vector, a string in the ELF. The key is one of two:
+A connection carries a guard (`cGuardData`): a switch for the cipher (`mIsEnableCipher`) and a 49-byte common key (`mCommonKey`). The cipher is Camellia, the 128-bit block cipher standardized by ISO/IEC 18033-3 and RFC 3713 ([`Middleware/Camellia/cCamellia.cpp`](/recompilation/src/Middleware/Camellia/cCamellia.cpp), reconstructed but for the key schedule and the encryption and decryption of a block, which are stubs), in CBC mode (cipher block chaining: each block is mixed with the one before) through MT's template `MtCipher::CBC<cCamellia, …, 16, 32>`. In IDA's decompilation both directions build it the same way: a 256-bit key (`cCamellia::setKeyBytes(key, 256)`) and a fixed 16-byte initialization vector, a string in the ELF. The key is one of two:
 
 - **before the session key exists**, a fixed key, also a string in the ELF, used only for the handshake's packets;
 - **after it**, the first 32 bytes of the common key that the handshake set (`setCommonKey`, `isHaveCommonKey`).
@@ -39,7 +39,7 @@ Each server's connection names its handshake commands (rendered bodies):
 | login server | 6 | 6, `L2C_LOGIN_SERVER_CERT_NOTICE` |
 | game server | 485 | 688, `S2C_GAME_SERVER_CERT_NOTICE` |
 
-The received numbers are indices in each connection's handler table, which names them ([Packets and requests](packets.md#numbers-and-handlers)); the sent numbers count the client's own packets, which no table in the ELF names. So the server opens with a certificate notice, and the client answers; on the login server the answer is the challenge request, whose check the response must pass ([Starting the game](start.md#the-login-connection-up-to-the-challenge)). In IDA's decompilation, a handshake packet is encrypted with the fixed key and travels without its packet header: on receipt the connection decrypts it and rebuilds the header with the handshake's command and no error; on sending it drops the 6-byte header and encrypts the rest. What the two sides exchange to agree on the common key is not read here *(the role of the certificate is inferred from its name; the handlers are stubs)*.
+The received numbers are indices in each connection's handler table, which names them ([Packets and requests](packets.md#numbers-and-handlers)); the sent numbers count the client's own packets, which no table in the ELF names. So the server opens with a certificate notice, and the client answers; on the login server the answer is the challenge request, whose check the response must pass ([Starting the game](start.md#the-login-connection-up-to-the-challenge)). In IDA's decompilation, a handshake packet is encrypted with the fixed key and travels without its packet header: on receipt the connection decrypts it and rebuilds the header with the handshake's command and no error; on sending it drops the 6-byte header and encrypts the rest. What the two sides exchange to agree on the common key is not read here *(the role of the certificate is inferred from its name; the handlers' bodies were not read for this page)*.
 
 ## Receiving
 

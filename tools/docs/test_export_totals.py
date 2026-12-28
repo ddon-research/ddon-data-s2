@@ -17,9 +17,10 @@ from tools.docs import export_totals as et
 
 MODULE = "tools.docs.export_totals"
 RECORD = {
-    "verification": {"golden": "golden/x", "date": "2026-01-02"},
+    "verification": {"date": "2026-01-02"},
     "progress": {
-        "methods": {"rendered": 61967, "defined": 79232, "stubs": 16690, "not_written": 575},
+        "binary": {"functions": 79232},
+        "functions": {"proven": 61967, "written": 154, "stub": 16536, "missing": 575},
         "resources": {"roots": 290},
     },
 }
@@ -33,7 +34,7 @@ def run(root: Path, argv: list[str]) -> int:
 class Paragraph(unittest.TestCase):
     def test_states_every_figure_of_the_record(self):
         text = et.render(et.totals(RECORD), MODULE)
-        for figure in ("`golden/x`", "2026-01-02", "61,967", "79,232", "(78%)", "16,690", "575", "290"):
+        for figure in ("2026-01-02", "61,967", "79,232", "(78%)", "154", "16,536", "575", "290"):
             with self.subTest(figure=figure):
                 self.assertIn(figure, text)
 
@@ -48,19 +49,20 @@ class Paragraph(unittest.TestCase):
                 text = et.render(et.totals(record), MODULE)
                 if expected is None:
                     self.assertNotIn("*roots*", text)
-                    self.assertTrue(text.endswith("are not written.\n"))
+                    self.assertTrue(text.endswith("are missing.\n"))
                 else:
                     self.assertIn(expected, text)
 
     def test_percent_rounds(self):
-        for rendered, defined, percent in ((1, 3, 33), (2, 3, 67), (0, 5, 0), (5, 5, 100)):
-            with self.subTest(rendered=rendered, defined=defined):
+        for proven, functions, percent in ((1, 3, 33), (2, 3, 67), (0, 5, 0), (5, 5, 100)):
+            with self.subTest(proven=proven, functions=functions):
                 record = copy.deepcopy(RECORD)
-                record["progress"]["methods"].update(rendered=rendered, defined=defined)
+                record["progress"]["functions"].update(proven=proven)
+                record["progress"]["binary"].update(functions=functions)
                 self.assertEqual(et.totals(record).percent, percent)
 
     def test_a_missing_field_is_malformed(self):
-        for path in (("verification", "date"), ("progress", "methods"), ("progress", "resources")):
+        for path in (("verification", "date"), ("progress", "functions"), ("progress", "resources")):
             with self.subTest(path=path):
                 record = copy.deepcopy(RECORD)
                 del record[path[0]][path[1]]

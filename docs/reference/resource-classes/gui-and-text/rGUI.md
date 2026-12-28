@@ -19,9 +19,6 @@ A GUI layout: one screen or widget, with its objects, animations and the resourc
 
 ## Status
 
-!!! note "Harness"
-    The [harness](../../glossary.md#harness) runs it with a [stub](../../glossary.md#stub) for `rGUI::loadEnd`.
-
 | | |
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit GUI records, `pc32`) |

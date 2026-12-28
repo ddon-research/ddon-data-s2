@@ -30,7 +30,7 @@ How actions use up stamina for one job or for every job: a table of lists, each 
 
 ## Inner workings
 
-`rStaminaDecTbl::load` (0x707210) reads the magic and the version, then a count and that many `cStaminaDecList` by their `importBinary` into `mDecTbl` (0x70). Each `cStaminaDecList` holds `mStaminaDecList` (0x8, `cStaminaDecParam` entries, each with `mStamina` as an `f32` at 0x8), `mStaminaType` (0x28), `mValueType` (0x2c, `nStamina::VALUE_TYPE`), `mCType` (0x30, `nStamina::CONTINUATION_TYPE`) and `mExecuteType` (0x34, `nStamina::UPDATE_TYPE`). `rStaminaDecTbl::save` (0x707560) is the mirror, through each list's `exportBinary`. Both reconstructed bodies are approximate (the body oracle finds a different loop prefix), and the [harness](../../glossary.md#harness) shows them exact: all 11 files load and [round-trip](../../glossary.md#round-trip).
+`rStaminaDecTbl::load` (0x707210) reads the magic and the version, then a count and that many `cStaminaDecList` by their `importBinary` into `mDecTbl` (0x70). Each `cStaminaDecList` holds `mStaminaDecList` (0x8, `cStaminaDecParam` entries, each with `mStamina` as an `f32` at 0x8), `mStaminaType` (0x28), `mValueType` (0x2c, `nStamina::VALUE_TYPE`), `mCType` (0x30, `nStamina::CONTINUATION_TYPE`) and `mExecuteType` (0x34, `nStamina::UPDATE_TYPE`). `rStaminaDecTbl::save` (0x707560) is the mirror, through each list's `exportBinary`. Both have a proven [body](../../glossary.md#body), and all 11 files load and [round-trip](../../glossary.md#round-trip).
 
 ## Sample values
 

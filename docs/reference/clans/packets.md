@@ -2,9 +2,9 @@
 
 Every [packet](../glossary.md#packet) of the feature as [DWARF](../glossary.md#dwarf) declares it (the export's `Protocol/UserSession/S2C.h` and `cNetGameServer.h`), with the state of its code in the reconstruction. The explanation is [Clans](../../explanation/features/clans.md).
 
-- **Members** are the packet class's data members in declaration order, without the two every packet has (`m_usError`, the answer's error code, and `m_bIsReceived`). Where *ReadPacket* is `rendered`, its body reads them in this order (the wire order); `inlined in its reader` means the [ELF](../glossary.md#elf) has no out-of-line `ReadPacket` and the reads sit inside `cSeedGameSvConnection::OnPacket_<name>`, whose body is a [stub](../glossary.md#stub) here, so the order is the declaration's, not a read.
+- **Members** are the packet class's data members in declaration order, without the two every packet has (`m_usError`, the answer's error code, and `m_bIsReceived`). Where *ReadPacket* is `rendered`, its body reads them in this order (the wire order); `inlined in its reader` means the [ELF](../glossary.md#elf) has no out-of-line `ReadPacket` and the reads sit inside `cSeedGameSvConnection::OnPacket_<name>`, whose body was not read for this page, so the order is the declaration's. `rendered` stands for a function with a body, `stub` for one without ([stub](../glossary.md#stub)).
 - **Reader** is `cSeedGameSvConnection::OnPacket_<name>(CPacket*)`, which reads the packet, sets the request's status and calls the **handler**, `cNetGameServer::OnPacket_<name>(packet&)`; `none` means the ELF has no out-of-line copy of that function.
-- A request is `cSeedGameSvConnection::Send_<name>`, whose parameters (DWARF's names) are the packet's fields; the *wrapper* is the `cNetGameServer` function that calls it, and the *request slot* the index it sets in `mStatus[]`, `mErrorCode[]` and `mComTimer[]`. The last column names [rendered bodies](../glossary.md#rendered-body) that call a function of the wrapper's name (a lead: a name match, not a resolved call). An empty cell is a stub or no caller found, never a proof that none exists.
+- A request is `cSeedGameSvConnection::Send_<name>`, whose parameters (DWARF's names) are the packet's fields; the *wrapper* is the `cNetGameServer` function that calls it, and the *request slot* the index it sets in `mStatus[]`, `mErrorCode[]` and `mComTimer[]`. The last column names [rendered bodies](../glossary.md#rendered-body) that call a function of the wrapper's name (a lead: a name match, not a resolved call). It was filled when fewer functions had bodies, so an empty cell is no proof that no caller exists.
 
 A packet belongs to the feature whose data its payload carries; the packets named for this feature that carry another's are listed at the end.
 
@@ -12,62 +12,62 @@ A packet belongs to the feature whose data its payload carries; the packets name
 
 | Packet | Members (DWARF, in declaration order) | ReadPacket | Reader (`cSeedGameSvConnection`) | Handler (`cNetGameServer`) |
 | --- | --- | --- | --- | --- |
-| `S2C_CLAN_APPROVE_JOIN_RES` | `m_nResult`, `m_unClanID` | inlined in its reader | stub | none |
-| `S2C_CLAN_BASE_GET_INFO_RES` | `m_nResult`, `m_FunctionInfo`, `m_DungeonInfo`, `m_PawnExpeditionInfo`, `m_PartnerPawnInfo`, `m_ConciergeInfo`, `m_ShopLineupNameList`, `m_ClanValueInfoList` | rendered | stub | none |
-| `S2C_CLAN_BASE_RELEASE_RES` | `m_nResult` | inlined in its reader | stub | none |
-| `S2C_CLAN_BASE_RELEASE_STATE_UPDATE_NTC` | `m_ucState` | inlined in its reader | stub | none |
-| `S2C_CLAN_CANCEL_JOIN_NTC` | `m_nRequestId` | inlined in its reader | stub | none |
-| `S2C_CLAN_CANCEL_JOIN_RES` | `m_nResult` | inlined in its reader | stub | none |
-| `S2C_CLAN_CONCIERGE_GET_LIST_RES` | `m_nResult`, `m_ConciergeItemList`, `m_unClanPoint` | inlined in its reader | stub | none |
-| `S2C_CLAN_CONCIERGE_UPDATE_RES` | `m_nResult`, `m_unNpcId`, `m_unClanPoint` | inlined in its reader | stub | none |
-| `S2C_CLAN_CREATE_RES` | `m_nResult`, `m_ClanParam`, `m_MemberList` | stub | stub | none |
-| `S2C_CLAN_EXPEL_MEMBER_RES` | `m_nResult` | inlined in its reader | stub | none |
-| `S2C_CLAN_GET_HISTORY_RES` | `m_nResult`, `m_ClanHistoryList` | inlined in its reader | stub | none |
-| `S2C_CLAN_GET_INFO_RES` | `m_nResult`, `m_CreateParam` | inlined in its reader | stub | stub |
-| `S2C_CLAN_GET_MEMBER_LIST_RES` | `m_nResult`, `m_MemberList` | inlined in its reader | stub | none |
-| `S2C_CLAN_GET_MEMBER_NUM_RES` | `m_nResult`, `m_usMemberNum` | inlined in its reader | stub | none |
-| `S2C_CLAN_GET_MY_INFO_RES` | `m_nResult`, `m_CreateParam`, `m_llLeaveTime` | stub | stub | none |
-| `S2C_CLAN_GET_MY_MEMBER_LIST_RES` | `m_nResult`, `m_MemberList` | inlined in its reader | stub | none |
-| `S2C_CLAN_INVITE_ACCEPT_RES` | `m_nResult` | inlined in its reader | stub | none |
-| `S2C_CLAN_INVITE_NTC` | `m_unClanId`, `m_wstrClanName`, `m_CharacterListElement` | inlined in its reader | stub | none |
-| `S2C_CLAN_INVITE_RES` | `m_nResult` | inlined in its reader | stub | none |
-| `S2C_CLAN_JOIN_DISAPPROVE_NTC` | `m_JoinReq` | inlined in its reader | stub | none |
-| `S2C_CLAN_JOIN_MEMBER_NTC` | `m_unClanID`, `m_MemberInfo` | inlined in its reader | stub | none |
-| `S2C_CLAN_JOIN_NOTICE` | `m_unCharacterID` | inlined in its reader | stub | none |
-| `S2C_CLAN_JOIN_SELF_NTC` | `m_ClanParam`, `m_SelfInfo`, `m_MemberList` | stub | stub | none |
-| `S2C_CLAN_LEAVE_MEMBER_NTC` | `m_unClanID`, `m_CharacterListElement` | inlined in its reader | stub | none |
-| `S2C_CLAN_LEAVE_MEMBER_RES` | `m_nResult` | inlined in its reader | stub | none |
-| `S2C_CLAN_LEVEL_UP_NTC` | `m_unClanLV`, `m_unNextClanPoint` | inlined in its reader | stub | none |
-| `S2C_CLAN_NEGOTIATE_MASTER_NTC` | `m_unClanID`, `m_MemberInfo` | inlined in its reader | stub | none |
-| `S2C_CLAN_NEGOTIATE_MASTER_RES` | `m_nResult`, `m_unMemberID` | inlined in its reader | stub | none |
-| `S2C_CLAN_PARTNER_PAWN_DATA_GET_RES` | `m_nResult`, `m_unPawnID`, `m_PawnInfo` | inlined in its reader | stub | none |
-| `S2C_CLAN_PARTNER_PAWN_LIST_GET_RES` | `m_nResult`, `m_MyPartnerPawnList`, `m_MemberPartnerPawnList` | inlined in its reader | stub | none |
-| `S2C_CLAN_POINT_ADD_NTC` | `m_unClanPoint`, `m_unTotalClanPoint`, `m_unMoneyClanPoint` | inlined in its reader | stub | none |
-| `S2C_CLAN_REGISTER_JOIN_NTC` | `m_CharacterListElement` | inlined in its reader | stub | none |
-| `S2C_CLAN_REGISTER_JOIN_RES` | `m_nResult` | inlined in its reader | stub | none |
-| `S2C_CLAN_SCOUT_ENTRY_APPROVE_INVITED_RES` | `m_nResult`, `m_unInviteID` | inlined in its reader | stub | none |
-| `S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_NTC` | `m_unInviteId` | inlined in its reader | stub | none |
-| `S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_RES` | `m_nResult`, `m_unInviteID` | inlined in its reader | stub | none |
-| `S2C_CLAN_SCOUT_ENTRY_CANCEL_RES` | `m_nResult` | inlined in its reader | stub | none |
-| `S2C_CLAN_SCOUT_ENTRY_DISAPPROVE_INVITE_NTC` | `m_unInviteId` | inlined in its reader | stub | none |
-| `S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES` | `m_nResult`, `m_InviteInfo` | inlined in its reader | stub | none |
-| `S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES` | `m_nResult`, `m_InviteInfo` | inlined in its reader | stub | none |
-| `S2C_CLAN_SCOUT_ENTRY_GET_MY_RES` | `m_nResult`, `m_MyEntries` | inlined in its reader | stub | none |
-| `S2C_CLAN_SCOUT_ENTRY_INVITE_NTC` | `m_unInviteID`, `m_ClanInfo` | inlined in its reader | stub | none |
-| `S2C_CLAN_SCOUT_ENTRY_INVITE_RES` | `m_nResult`, `m_unScoutEntryID` | inlined in its reader | stub | none |
-| `S2C_CLAN_SCOUT_ENTRY_REGISTER_RES` | `m_nResult` | inlined in its reader | stub | none |
-| `S2C_CLAN_SCOUT_ENTRY_SEARCH_RES` | `m_nResult`, `m_SearchResult` | inlined in its reader | stub | none |
-| `S2C_CLAN_SEARCH_RES` | `m_nResult`, `m_ClanList` | inlined in its reader | stub | none |
-| `S2C_CLAN_SETTING_UPDATE_RES` | `m_nResult` | inlined in its reader | stub | none |
-| `S2C_CLAN_SET_MEMBER_RANK_NTC` | `m_unClanID`, `m_unCharacterID`, `m_unRank`, `m_unPermission` | rendered | stub | none |
-| `S2C_CLAN_SET_MEMBER_RANK_RES` | `m_nResult`, `m_unMemberID`, `m_unRank` | inlined in its reader | stub | none |
-| `S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES` | `m_nResult`, `m_unClanPoint`, `m_LineupBuffList` | inlined in its reader | stub | none |
-| `S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES` | `m_nResult`, `m_unClanPoint`, `m_LineupFunctionList` | inlined in its reader | stub | none |
+| `S2C_CLAN_APPROVE_JOIN_RES` | `m_nResult`, `m_unClanID` | inlined in its reader | rendered | none |
+| `S2C_CLAN_BASE_GET_INFO_RES` | `m_nResult`, `m_FunctionInfo`, `m_DungeonInfo`, `m_PawnExpeditionInfo`, `m_PartnerPawnInfo`, `m_ConciergeInfo`, `m_ShopLineupNameList`, `m_ClanValueInfoList` | rendered | rendered | none |
+| `S2C_CLAN_BASE_RELEASE_RES` | `m_nResult` | inlined in its reader | rendered | none |
+| `S2C_CLAN_BASE_RELEASE_STATE_UPDATE_NTC` | `m_ucState` | inlined in its reader | rendered | none |
+| `S2C_CLAN_CANCEL_JOIN_NTC` | `m_nRequestId` | inlined in its reader | rendered | none |
+| `S2C_CLAN_CANCEL_JOIN_RES` | `m_nResult` | inlined in its reader | rendered | none |
+| `S2C_CLAN_CONCIERGE_GET_LIST_RES` | `m_nResult`, `m_ConciergeItemList`, `m_unClanPoint` | inlined in its reader | rendered | none |
+| `S2C_CLAN_CONCIERGE_UPDATE_RES` | `m_nResult`, `m_unNpcId`, `m_unClanPoint` | inlined in its reader | rendered | none |
+| `S2C_CLAN_CREATE_RES` | `m_nResult`, `m_ClanParam`, `m_MemberList` | rendered | rendered | none |
+| `S2C_CLAN_EXPEL_MEMBER_RES` | `m_nResult` | inlined in its reader | rendered | none |
+| `S2C_CLAN_GET_HISTORY_RES` | `m_nResult`, `m_ClanHistoryList` | inlined in its reader | rendered | none |
+| `S2C_CLAN_GET_INFO_RES` | `m_nResult`, `m_CreateParam` | inlined in its reader | rendered | rendered |
+| `S2C_CLAN_GET_MEMBER_LIST_RES` | `m_nResult`, `m_MemberList` | inlined in its reader | rendered | none |
+| `S2C_CLAN_GET_MEMBER_NUM_RES` | `m_nResult`, `m_usMemberNum` | inlined in its reader | rendered | none |
+| `S2C_CLAN_GET_MY_INFO_RES` | `m_nResult`, `m_CreateParam`, `m_llLeaveTime` | rendered | stub | none |
+| `S2C_CLAN_GET_MY_MEMBER_LIST_RES` | `m_nResult`, `m_MemberList` | inlined in its reader | rendered | none |
+| `S2C_CLAN_INVITE_ACCEPT_RES` | `m_nResult` | inlined in its reader | rendered | none |
+| `S2C_CLAN_INVITE_NTC` | `m_unClanId`, `m_wstrClanName`, `m_CharacterListElement` | inlined in its reader | rendered | none |
+| `S2C_CLAN_INVITE_RES` | `m_nResult` | inlined in its reader | rendered | none |
+| `S2C_CLAN_JOIN_DISAPPROVE_NTC` | `m_JoinReq` | inlined in its reader | rendered | none |
+| `S2C_CLAN_JOIN_MEMBER_NTC` | `m_unClanID`, `m_MemberInfo` | inlined in its reader | rendered | none |
+| `S2C_CLAN_JOIN_NOTICE` | `m_unCharacterID` | inlined in its reader | rendered | none |
+| `S2C_CLAN_JOIN_SELF_NTC` | `m_ClanParam`, `m_SelfInfo`, `m_MemberList` | rendered | rendered | none |
+| `S2C_CLAN_LEAVE_MEMBER_NTC` | `m_unClanID`, `m_CharacterListElement` | inlined in its reader | rendered | none |
+| `S2C_CLAN_LEAVE_MEMBER_RES` | `m_nResult` | inlined in its reader | rendered | none |
+| `S2C_CLAN_LEVEL_UP_NTC` | `m_unClanLV`, `m_unNextClanPoint` | inlined in its reader | rendered | none |
+| `S2C_CLAN_NEGOTIATE_MASTER_NTC` | `m_unClanID`, `m_MemberInfo` | inlined in its reader | rendered | none |
+| `S2C_CLAN_NEGOTIATE_MASTER_RES` | `m_nResult`, `m_unMemberID` | inlined in its reader | rendered | none |
+| `S2C_CLAN_PARTNER_PAWN_DATA_GET_RES` | `m_nResult`, `m_unPawnID`, `m_PawnInfo` | inlined in its reader | rendered | none |
+| `S2C_CLAN_PARTNER_PAWN_LIST_GET_RES` | `m_nResult`, `m_MyPartnerPawnList`, `m_MemberPartnerPawnList` | inlined in its reader | rendered | none |
+| `S2C_CLAN_POINT_ADD_NTC` | `m_unClanPoint`, `m_unTotalClanPoint`, `m_unMoneyClanPoint` | inlined in its reader | rendered | none |
+| `S2C_CLAN_REGISTER_JOIN_NTC` | `m_CharacterListElement` | inlined in its reader | rendered | none |
+| `S2C_CLAN_REGISTER_JOIN_RES` | `m_nResult` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SCOUT_ENTRY_APPROVE_INVITED_RES` | `m_nResult`, `m_unInviteID` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_NTC` | `m_unInviteId` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SCOUT_ENTRY_CANCEL_INVITE_RES` | `m_nResult`, `m_unInviteID` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SCOUT_ENTRY_CANCEL_RES` | `m_nResult` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SCOUT_ENTRY_DISAPPROVE_INVITE_NTC` | `m_unInviteId` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES` | `m_nResult`, `m_InviteInfo` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES` | `m_nResult`, `m_InviteInfo` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SCOUT_ENTRY_GET_MY_RES` | `m_nResult`, `m_MyEntries` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SCOUT_ENTRY_INVITE_NTC` | `m_unInviteID`, `m_ClanInfo` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SCOUT_ENTRY_INVITE_RES` | `m_nResult`, `m_unScoutEntryID` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SCOUT_ENTRY_REGISTER_RES` | `m_nResult` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SCOUT_ENTRY_SEARCH_RES` | `m_nResult`, `m_SearchResult` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SEARCH_RES` | `m_nResult`, `m_ClanList` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SETTING_UPDATE_RES` | `m_nResult` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SET_MEMBER_RANK_NTC` | `m_unClanID`, `m_unCharacterID`, `m_unRank`, `m_unPermission` | rendered | rendered | none |
+| `S2C_CLAN_SET_MEMBER_RANK_RES` | `m_nResult`, `m_unMemberID`, `m_unRank` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SHOP_BUY_BUFF_ITEM_RES` | `m_nResult`, `m_unClanPoint`, `m_LineupBuffList` | inlined in its reader | rendered | none |
+| `S2C_CLAN_SHOP_BUY_FUNCTION_ITEM_RES` | `m_nResult`, `m_unClanPoint`, `m_LineupFunctionList` | inlined in its reader | rendered | none |
 | `S2C_CLAN_SHOP_BUY_ITEM_NTC` | `m_FunctionList`, `m_BuffList`, `m_ConciergeList`, `m_BuyerName`, `m_unClanPoint` | rendered | stub | none |
-| `S2C_CLAN_SHOP_GET_BUFF_ITEM_LIST_RES` | `m_nResult`, `m_BuffItemList`, `m_unClanPoint`, `m_ShopInfo` | rendered | stub | none |
-| `S2C_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_RES` | `m_nResult`, `m_FunctionItemList`, `m_unClanPoint`, `m_ShopInfo` | rendered | stub | none |
-| `S2C_CLAN_UPDATE_NTC` | (none) | inlined in its reader | stub | none |
-| `S2C_CLAN_UPDATE_RES` | `m_nResult` | inlined in its reader | stub | none |
+| `S2C_CLAN_SHOP_GET_BUFF_ITEM_LIST_RES` | `m_nResult`, `m_BuffItemList`, `m_unClanPoint`, `m_ShopInfo` | rendered | rendered | none |
+| `S2C_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_RES` | `m_nResult`, `m_FunctionItemList`, `m_unClanPoint`, `m_ShopInfo` | rendered | rendered | none |
+| `S2C_CLAN_UPDATE_NTC` | (none) | inlined in its reader | rendered | none |
+| `S2C_CLAN_UPDATE_RES` | `m_nResult` | inlined in its reader | rendered | none |
 
 ### The client's requests (C2S)
 
@@ -80,7 +80,7 @@ A packet belongs to the feature whose data its payload carries; the packets name
 | `C2S_CLAN_CAN_CREATE_REQ` | (none) |  |  |  |
 | `C2S_CLAN_CONCIERGE_GET_LIST_REQ` | (none) | `cNetGameServer::getClanConciergeList` | 541 |  |
 | `C2S_CLAN_CONCIERGE_UPDATE_REQ` | `u32 in_NpcId`, `u32 in_Price` | `cNetGameServer::updateClanConcierge` | 540 |  |
-| `C2S_CLAN_CREATE_REQ` | `const CClanUserParam& in_CreateParam` |  |  |  |
+| `C2S_CLAN_CREATE_REQ` | `const CClanUserParam& in_CreateParam` | `cNetGameServer::createClan` | 288 |  |
 | `C2S_CLAN_EXPEL_MEMBER_REQ` | `u32 in_CharacterID` | `cNetGameServer::expelClanMember` | 291 |  |
 | `C2S_CLAN_GET_HISTORY_REQ` | (none) | `cNetGameServer::getClanHistory` | 309 |  |
 | `C2S_CLAN_GET_INFO_REQ` | `u32 in_ClanID` | `cNetGameServer::getClanInfo` | 294 |  |
@@ -106,12 +106,12 @@ A packet belongs to the feature whose data its payload carries; the packets name
 | `C2S_CLAN_SCOUT_ENTRY_SEARCH_REQ` | (none) | `cNetGameServer::searchClanScoutEntry` | 298 |  |
 | `C2S_CLAN_SEARCH_REQ` | `const CClanSearchParam& in_SearchParam` | `cNetGameServer::getClanList` | 282 |  |
 | `C2S_CLAN_SETTING_UPDATE_REQ` | `b8 in_IsMemberNotice` | `cNetGameServer::updateClanSetting` | 305 | `sGame::initDecideCharacter` |
-| `C2S_CLAN_SET_MEMBER_RANK_REQ` | `u32 in_CharacterID`, `u32 in_Rank`, `u32 in_Permission` |  |  |  |
+| `C2S_CLAN_SET_MEMBER_RANK_REQ` | `u32 in_CharacterID`, `u32 in_Rank`, `u32 in_Permission` | `cNetGameServer::setClanMemberRank` | 293 |  |
 | `C2S_CLAN_SHOP_BUY_BUFF_ITEM_REQ` | `u32 in_LineupId` | `cNetGameServer::buyClanShopBuffItem` | 549 |  |
 | `C2S_CLAN_SHOP_BUY_FUNCTION_ITEM_REQ` | `u32 in_LineupId` | `cNetGameServer::buyClanShopFunctionItem` | 548 |  |
 | `C2S_CLAN_SHOP_GET_BUFF_ITEM_LIST_REQ` | (none) | `cNetGameServer::getClanShopBuffItemList` | 547 |  |
 | `C2S_CLAN_SHOP_GET_FUNCTION_ITEM_LIST_REQ` | (none) | `cNetGameServer::getClanShopFunctionItemList` | 546 |  |
-| `C2S_CLAN_UPDATE_REQ` | `const CClanUserParam& in_CreateParam` |  |  |  |
+| `C2S_CLAN_UPDATE_REQ` | `const CClanUserParam& in_CreateParam` | `cNetGameServer::updateClan` | 288 |  |
 
 ### The payload classes
 

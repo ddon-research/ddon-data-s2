@@ -30,7 +30,7 @@ The base stats of the player's jobs: each record is a whole `nJobParam::cJobInfo
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<nJobParam::cJobInfo>::load` (0x1962ce0), the default `loadCore` (0x1962e20), then `rJobBaseParam::loadData` (0x6b350, approximate) per record, 95 bytes on disk (the one file: 9 records, 863 bytes), every field of `cJobInfo` in member order:
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<nJobParam::cJobInfo>::load` (0x1962ce0), the default `loadCore` (0x1962e20), then `rJobBaseParam::loadData` (0x6b350, a [proven body](../../glossary.md#body)) per record, 95 bytes on disk (the one file: 9 records, 863 bytes), every field of `cJobInfo` in member order:
 
 | Fields | Type | Offset in `cJobInfo` |
 | --- | --- | --- |

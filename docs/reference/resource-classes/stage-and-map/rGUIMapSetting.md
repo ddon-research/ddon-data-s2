@@ -37,7 +37,7 @@ How the map screen lays out one map: its centre and rectangle, the floor base, h
 3. `mCenter` (two floats), `mFloorBaseId`, `mFloorBaseSizeId`, `mTextureNumX`, `mTextureNumY`, `mRect`, `mFoundationScale`, `mOffsetPosX`, `mOffsetPosY` and `mUseIdTex`.
 4. `mArray` through `nDDOIO::readMtArray`: a count, then `cData` entries, each read by `cData::load` ([vtable slot](../../glossary.md#vtable-slot) 6, the entry, counted from 0, of the class's virtual function table that a call through a base-class pointer reaches): a shape (`mpShape`, an `AreaHitShape`, of `mShapeType`), `mFloorId` and `mVisible`.
 
-`rGUIMapSetting::save` (0x67cd50, a [harness-verified](../../glossary.md#harness-verified) body) writes the same, with version 6, and each entry through `cData::save`.
+`rGUIMapSetting::save` (0x67cd50, a [proven body](../../glossary.md#body)) writes the same, with version 6, and each entry through `cData::save`.
 
 ## Sample values
 

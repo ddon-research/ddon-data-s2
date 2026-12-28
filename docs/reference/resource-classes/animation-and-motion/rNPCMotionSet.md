@@ -37,7 +37,7 @@ A block layout like [rEmoteGroup](rEmoteGroup.md)'s, repeated for 8 types. `rNPC
 3. Per motion: `mBankNo` (`u8`), `mMotionNo`, `mWait`, `mRandWait`, `mStartFrame` (`s16`), `mProbability` (`u8`), `mNext`, `mFrame` (`s8`), `mDispItem`, `mPlayMusic`, `mDisableCancel` (`u8`, true when not 0).
 4. `mpArray[type]` and `mArrayNum[type]` take the block and the count.
 
-`rNPCMotionSet::save` (0x6af2f0, a harness-verified approximate body) writes the same, with each type's block size computed from its records.
+`rNPCMotionSet::save` (0x6af2f0, a [proven body](../../glossary.md#body)) writes the same, with each type's block size computed from its records.
 
 ## Data model
 

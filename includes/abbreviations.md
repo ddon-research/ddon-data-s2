@@ -664,21 +664,21 @@
 
 *[textures]: an image file (.tex) in MT's own container: a 16-byte header of bit fields…
 
-*[Approximate body]: a body rendered by a grade (the reconstructor's rule that writes a body from the ELF's machine code) that does not prove it; the body oracle…
+*[Approximate body]: a body derived from the ELF's machine code by a rule that does not prove it
 
-*[Approximate bodies]: a body rendered by a grade (the reconstructor's rule that writes a body from the ELF's machine code) that does not prove it; the body oracle…
+*[Approximate bodies]: a body derived from the ELF's machine code by a rule that does not prove it
 
-*[approximate body]: a body rendered by a grade (the reconstructor's rule that writes a body from the ELF's machine code) that does not prove it; the body oracle…
+*[approximate body]: a body derived from the ELF's machine code by a rule that does not prove it
 
-*[approximate bodies]: a body rendered by a grade (the reconstructor's rule that writes a body from the ELF's machine code) that does not prove it; the body oracle…
+*[approximate bodies]: a body derived from the ELF's machine code by a rule that does not prove it
 
-*[Approximate-body]: a body rendered by a grade (the reconstructor's rule that writes a body from the ELF's machine code) that does not prove it; the body oracle…
+*[Approximate-body]: a body derived from the ELF's machine code by a rule that does not prove it
 
-*[Approximate-bodies]: a body rendered by a grade (the reconstructor's rule that writes a body from the ELF's machine code) that does not prove it; the body oracle…
+*[Approximate-bodies]: a body derived from the ELF's machine code by a rule that does not prove it
 
-*[approximate-body]: a body rendered by a grade (the reconstructor's rule that writes a body from the ELF's machine code) that does not prove it; the body oracle…
+*[approximate-body]: a body derived from the ELF's machine code by a rule that does not prove it
 
-*[approximate-bodies]: a body rendered by a grade (the reconstructor's rule that writes a body from the ELF's machine code) that does not prove it; the body oracle…
+*[approximate-bodies]: a body derived from the ELF's machine code by a rule that does not prove it
 
 *[Base chain]: a class's bases from itself to the root, as DWARF's inheritance gives them: rAIPathConsecutive : cResource : MtObject
 

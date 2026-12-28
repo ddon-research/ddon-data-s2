@@ -58,7 +58,7 @@ An `rTable`, not an `rTbl2`: `rShopGoods::load` (0x1ab0f30) wraps the stream in 
 
 The dates are `rDate` members, read field by field. `mGoodsIndex` (`u32`, 0x1c) is not in the file. `mRequiedFavorite` is DWARF's spelling.
 
-`rShopGoods::save` (0x1ab0fa0; approximate, since the body oracle answers unavailable for its loop, while its round trip holds on 7 of 7 files) wraps the stream in an `MtDataWriter` and calls the inlined `saveData(MtDataWriter&)`, which writes the magic, `cShopGoods::DATA_VERSION` as a `u16`, a zero `u16` and the count, then `saveData(out, pData)` (0x6e6e40, a recorded body) per record with the same widths.
+`rShopGoods::save` (0x1ab0fa0, a [proven body](../../glossary.md#body); its round trip holds on 7 of 7 files) wraps the stream in an `MtDataWriter` and calls the inlined `saveData(MtDataWriter&)`, which writes the magic, `cShopGoods::DATA_VERSION` as a `u16`, a zero `u16` and the count, then `saveData(out, pData)` (0x6e6e40, a recorded body) per record with the same widths.
 
 ## Sample values
 

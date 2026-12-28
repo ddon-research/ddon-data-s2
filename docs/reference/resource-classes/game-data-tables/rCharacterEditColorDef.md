@@ -30,7 +30,7 @@ The colour palettes of the character editor: one file each for hair, make-up and
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCharacterEditColorDef>::load` (0x1a7d410), the default `loadCore` (0x1a7d520), then `rCharacterEditColorDef::loadData` (0x652e40, approximate) per record, 45 bytes on disk (`color_hair`: 130 records, 5,858 bytes):
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cCharacterEditColorDef>::load` (0x1a7d410), the default `loadCore` (0x1a7d520), then `rCharacterEditColorDef::loadData` (0x652e40, a [proven body](../../glossary.md#body)) per record, 45 bytes on disk (`color_hair`: 130 records, 5,858 bytes):
 
 | Order | Field | Type on disk | In memory |
 | --- | --- | --- | --- |

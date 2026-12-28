@@ -30,7 +30,7 @@ The catalogue of [stage](../../glossary.md#stage) objects ("Om"): each record gi
 
 ## Inner workings
 
-An `rTable`, not an `rTbl2`: `rOmParam::load` (0x1aaa8b0) wraps the stream in a 4,096-byte `MtDataReader` and calls `loadData(MtDataReader&)` (0x1aaaa40; approximate, since the body oracle answers unavailable for its loop, while its load is exact on 2 of 2 files):
+An `rTable`, not an `rTbl2`: `rOmParam::load` (0x1aaa8b0) wraps the stream in a 4,096-byte `MtDataReader` and calls `loadData(MtDataReader&)` (0x1aaaa40; not proven, but it loads 2 of 2 files whole):
 
 | Offset | Type | Field |
 | --- | --- | --- |

@@ -2,7 +2,7 @@
 
 Every `uGUI*` class that has a [DTI](../glossary.md#dti) in the PS4 build 02020005, with its header and the function that opens it. The explanation of how a screen opens, and why a screen is a unit, is on [About the GUI](../../explanation/architecture/gui.md#who-opens-a-screen).
 
-232 `uGUI*` classes have a DTI: the screens and their bases, the game's 179 that the export defines, the framework's, and 50 that the export does not render (†). Each one's header is DWARF's declaration file, under [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) unless the path says otherwise. 40 have an opener in a rendered body: 27 proven, and 13 only *[inferred](../glossary.md#inferred)* (an [approximate body](../glossary.md#approximate-body), or a factory that returns the screen to a caller not identified).
+232 `uGUI*` classes have a DTI: the screens and their bases, the game's and the framework's. Each one's header is DWARF's declaration file, under [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/) unless the path says otherwise. The openers below were looked up when fewer functions had bodies, so a *lead* may have a body now. 40 have an opener in a rendered body: 27 proven, and 13 only *[inferred](../glossary.md#inferred)* (an [approximate body](../glossary.md#approximate-body), or a factory that returns the screen to a caller not identified).
 
 | Screen | Header | Opened by |
 | --- | --- | --- |
@@ -47,14 +47,14 @@ Every `uGUI*` class that has a [DTI](../glossary.md#dti) in the PS4 build 020200
 | `uGUITelop` | `uGUITelop.h` | `sGUIExt::createTelopFSM` |
 | `uGUITutorialPop` | `uGUITutorialPop.h` | `aStage::execGameMenuOpen` *(inferred)* |
 
-The other 192 have no opener in a rendered body. For 132, a function the reconstruction does not render calls the screen's constructor or loads its DTI (*lead*: a disassembly line, which points where to look and proves nothing). 60 show neither (*none*), among them 17 bases such as `uGUIBase` and `uGUIPopBase`; a screen with no reference outside its own code is probably created from a DTI chosen at run time, which is not measured. † marks a class the export does not render: its header is DWARF's alone.
+The other 192 have no opener in a rendered body. For 132, a function that had no body when the openers were looked up calls the screen's constructor or loads its DTI (*lead*: a disassembly line, which points where to look and proves nothing). 60 show neither (*none*), among them 17 bases such as `uGUIBase` and `uGUIPopBase`; a screen with no reference outside its own code is probably created from a DTI chosen at run time, which is not measured.
 
 ??? info "The 192 screen classes without an opener in a rendered body"
 
     | Screen | Header | Opener |
     | --- | --- | --- |
     | `uGUI` | [`XFramework/uGUI.h`](/recompilation/src/XFramework/uGUI.h) | none |
-    | `uGUIAchievement` | `uGUIAchievement.h`† | none |
+    | `uGUIAchievement` | `uGUIAchievement.h` | none |
     | `uGUIAim` | `uGUIAim.h` | lead |
     | `uGUIAreaMaster` | `uGUIAreaMaster.h` | lead |
     | `uGUIArisenCard` | `uGUIArisenCard.h` | lead |
@@ -71,7 +71,7 @@ The other 192 have no opener in a rendered body. For 132, a function the reconst
     | `uGUIBazaarPopInfo` | `uGUIBazaarPopInfo.h` | lead |
     | `uGUIBazaarPopItemList` | `uGUIBazaarPopItemList.h` | lead |
     | `uGUIBazaarPopPriceSetting` | `uGUIBazaarPopPriceSetting.h` | lead |
-    | `uGUIBazaarStorage` | `uGUIItem01.h`† | lead |
+    | `uGUIBazaarStorage` | `uGUIItem01.h` | lead |
     | `uGUIBrowserBG` | `uGUIBrowserBG.h` | lead |
     | `uGUICaplinkChat` | `uGUICaplinkChat.h` | lead |
     | `uGUICaplinkFilter` | `uGUICaplinkFilter.h` | lead |
@@ -88,49 +88,49 @@ The other 192 have no opener in a rendered body. For 132, a function the reconst
     | `uGUICaplinkTrophyList` | `uGUICaplinkTrophyList.h` | lead |
     | `uGUICaplinkTrophyReceive` | `uGUICaplinkTrophyReceive.h` | lead |
     | `uGUICaplinkTrophyTop` | `uGUICaplinkTrophyTop.h` | lead |
-    | `uGUICapLogo` | `uGUICapLogo.h`† | lead |
-    | `uGUICharacter` | `uGUICharacter.h`† | none |
+    | `uGUICapLogo` | `uGUICapLogo.h` | lead |
+    | `uGUICharacter` | `uGUICharacter.h` | none |
     | `uGUICharacterEdit` | `uGUICharacterEdit.h` | lead |
-    | `uGUICharacterEditDialog` | `uGUICharacterEditDialog.h`† | none |
+    | `uGUICharacterEditDialog` | `uGUICharacterEditDialog.h` | none |
     | `uGUICharacterEditPopCard` | `uGUICharacterEditPopCard.h` | lead |
     | `uGUICharacterSelect` | `uGUICharacterSelect.h` | lead |
     | `uGUICharaEditPartsWrap` | `uGUICharaEditPartsWrap.h` | none |
     | `uGUIChargesHUD` | `uGUIChargesHUD.h` | lead |
     | `uGUIChat` | `uGUIChat.h` | lead |
-    | `uGUIClanCreate` | `uGUIClanEdit.h`† | lead |
-    | `uGUIClanEdit` | `uGUIClanEdit.h`† | lead |
+    | `uGUIClanCreate` | `uGUIClanEdit.h` | lead |
+    | `uGUIClanEdit` | `uGUIClanEdit.h` | lead |
     | `uGUIClanEditBase` | `uGUIClanEdit.h` | lead |
-    | `uGUIClanEditCommon` | `uGUIClanEdit.h`† | none |
+    | `uGUIClanEditCommon` | `uGUIClanEdit.h` | none |
     | `uGUIClanEditInputName` | `uGUIClanEdit.h` | lead |
     | `uGUIClanEditInputNameBase` | `uGUIClanEdit.h` | none |
     | `uGUIClanEditInputNickname` | `uGUIClanEdit.h` | lead |
     | `uGUIClanEmblem` | `uGUIClanEmblem.h` | lead |
-    | `uGUIClanList` | `uGUIClanList.h`† | lead |
-    | `uGUIClanMemberSelect` | `uGUIClanStatus.h`† | lead |
+    | `uGUIClanList` | `uGUIClanList.h` | lead |
+    | `uGUIClanMemberSelect` | `uGUIClanStatus.h` | lead |
     | `uGUIClanScoutBase` | `uGUIClanScout.h` | none |
     | `uGUIClanSearchBase` | `uGUIClanSearch.h` | none |
-    | `uGUIClanSearchFilter` | `uGUIClanSearch.h`† | none |
-    | `uGUIClanShop` | `uGUIClanShop.h`† | lead |
+    | `uGUIClanSearchFilter` | `uGUIClanSearch.h` | none |
+    | `uGUIClanShop` | `uGUIClanShop.h` | lead |
     | `uGUIClanStatusBase` | `uGUIClanStatus.h` | none |
-    | `uGUIClock` | `uGUIClock.h`† | lead |
+    | `uGUIClock` | `uGUIClock.h` | lead |
     | `uGUICommunityList` | `uGUICommunityList.h` | lead |
     | `uGUIContentsBoard` | `uGUIContentsBoard.h` | lead |
     | `uGUICredit` | `uGUICredit.h` | lead |
     | `uGUIDamage` | `uGUIDamage.h` | lead |
-    | `uGUIDbgRect` | `uGUIDbgRect.h`† | none |
+    | `uGUIDbgRect` | `uGUIDbgRect.h` | none |
     | `uGUIDialogTextBox` | `uGUIDialogTextBox.h` | lead |
-    | `uGUIDogmaOrb` | `uGUIDogmaOrb.h`† | none |
-    | `uGUIEmblemEdit` | `uGUIEmblemEdit.h`† | lead |
+    | `uGUIDogmaOrb` | `uGUIDogmaOrb.h` | none |
+    | `uGUIEmblemEdit` | `uGUIEmblemEdit.h` | lead |
     | `uGUIEngageInfo` | `uGUIEngageInfo.h` | lead |
     | `uGUIEntryBoardInfo` | `uGUIEntryBoardInfo.h` | lead |
     | `uGUIEntryBoardPopRecruit` | `uGUIEntryBoardPopRecruit.h` | lead |
     | `uGUIEntryBoardRecruit` | `uGUIEntryBoardRecruit.h` | lead |
-    | `uGUIEntryBoardSearch` | `uGUIEntryBoardSearch.h`† | none |
+    | `uGUIEntryBoardSearch` | `uGUIEntryBoardSearch.h` | none |
     | `uGUIEventSkip` | `uGUIEventSkip.h` | lead |
-    | `uGUIExHint` | `uGUIExHint.h`† | none |
+    | `uGUIExHint` | `uGUIExHint.h` | none |
     | `uGUIFKeyPalette` | `uGUIFKeyPalette.h` | lead |
     | `uGUIFreeGroupChat` | `uGUIFreeGroupChat.h` | none |
-    | `uGUIGachaAnnounce` | `uGUIGachaAnnounce.h`† | lead |
+    | `uGUIGachaAnnounce` | `uGUIGachaAnnounce.h` | lead |
     | `uGUIGainInfo` | `uGUIGainInfo.h` | lead |
     | `uGUIGauge` | `uGUIGauge.h` | lead |
     | `uGUIGaugeArts` | `uGUIGaugeArts.h` | lead |
@@ -148,20 +148,20 @@ The other 192 have no opener in a rendered body. For 132, a function the reconst
     | `uGUIIndicator` | `uGUIIndicator.h` | lead |
     | `uGUIInfo` | `uGUIInfo.h` | lead |
     | `uGUIInputText` | `uGUIInputText.h` | lead |
-    | `uGUIItemAppraise` | `uGUIItemAppraise.h`† | none |
-    | `uGUIItemBaggageEx` | `uGUIItemBaggageEx.h`† | lead |
+    | `uGUIItemAppraise` | `uGUIItemAppraise.h` | none |
+    | `uGUIItemBaggageEx` | `uGUIItemBaggageEx.h` | lead |
     | `uGUIItemBase01` | `uGUIItem01.h` | none |
-    | `uGUIItemIcon` | `uGUIUseItemBase.h`† | none |
-    | `uGUIItemKeyItem01` | `uGUIItem01.h`† | none |
-    | `uGUIJobExam` | `uGUIJobActivateTask.h`† | lead |
-    | `uGUIJobMaster` | `uGUIJobMaster.h`† | lead |
-    | `uGUIJobOrbTree` | `uGUIJobOrbTree.h`† | none |
+    | `uGUIItemIcon` | `uGUIUseItemBase.h` | none |
+    | `uGUIItemKeyItem01` | `uGUIItem01.h` | none |
+    | `uGUIJobExam` | `uGUIJobActivateTask.h` | lead |
+    | `uGUIJobMaster` | `uGUIJobMaster.h` | lead |
+    | `uGUIJobOrbTree` | `uGUIJobOrbTree.h` | none |
     | `uGUIJobSelect` | `uGUIJobSelect.h` | lead |
-    | `uGUIJobSelectCommon` | `uGUIJobSelectCommon.h`† | lead |
+    | `uGUIJobSelectCommon` | `uGUIJobSelectCommon.h` | lead |
     | `uGUIKeyConfig` | `uGUIKeyConfig.h` | lead |
     | `uGUILoading` | `uGUILoading.h` | lead |
     | `uGUIMail` | `uGUIMail.h` | none |
-    | `uGUIMailCreate` | `uGUIMailCreate.h`† | none |
+    | `uGUIMailCreate` | `uGUIMailCreate.h` | none |
     | `uGUIMailDetail` | `uGUIMailDetail.h` | none |
     | `uGUIMapMini` | `uGUIMapMini.h` | lead |
     | `uGUIMissionResult` | `uGUIMissionResult.h` | lead |
@@ -171,47 +171,47 @@ The other 192 have no opener in a rendered body. For 132, a function the reconst
     | `uGUIMyRoomBase` | `uGUIMyRoom.h` | none |
     | `uGUINpcWindow` | `uGUINpcWindow.h` | lead |
     | `uGUIPartyList` | `uGUIPartyList.h` | none |
-    | `uGUIPawnExpedition` | `uGUIPawnExpedition.h`† | none |
-    | `uGUIPawnExpeditionResult` | `uGUIPawnExpeditionResult.h`† | lead |
+    | `uGUIPawnExpedition` | `uGUIPawnExpedition.h` | none |
+    | `uGUIPawnExpeditionResult` | `uGUIPawnExpeditionResult.h` | lead |
     | `uGUIPawnReview` | `uGUIPawnReview.h` | none |
-    | `uGUIPawnReviewEdit` | `uGUIPawnReviewEdit.h`† | none |
+    | `uGUIPawnReviewEdit` | `uGUIPawnReviewEdit.h` | none |
     | `uGUIPhotoUpload` | `uGUIPhotoUpload.h` | lead |
     | `uGUIPick01` | `uGUIPick01.h` | none |
     | `uGUIPlace` | `uGUIPlace.h` | lead |
     | `uGUIPointer` | `uGUIPointer.h` | lead |
     | `uGUIPopBase` | `uGUIPopBase.h` | none |
-    | `uGUIPopBuffBonus` | `uGUIPopBuffBonus.h`† | lead |
+    | `uGUIPopBuffBonus` | `uGUIPopBuffBonus.h` | lead |
     | `uGUIPopCmd01` | `uGUIPopCmd01.h` | lead |
     | `uGUIPopCnvWnd` | `uGUIPopCnvWnd.h` | lead |
     | `uGUIPopCraftDetail` | `uGUIPopCraftDetail.h` | lead |
     | `uGUIPopEventTop` | `uGUIPopEventTop.h` | lead |
     | `uGUIPopFilter` | `uGUIPopFilter.h` | lead |
-    | `uGUIPopItemSelect` | `uGUIPopItemSelect.h`† | lead |
+    | `uGUIPopItemSelect` | `uGUIPopItemSelect.h` | lead |
     | `uGUIPopListDialog` | `uGUIPopListDialog.h` | lead |
     | `uGUIPopNumber01` | `uGUIPopNumber01.h` | lead |
     | `uGUIPopPartyList` | `uGUIPopPartyList.h` | lead |
     | `uGUIPopPartyMember` | `uGUIPopPartyMember.h` | none |
     | `uGUIPopPawnList` | `uGUIPopPawnList.h` | none |
     | `uGUIPopPawnPoint` | `uGUIPopPawnPoint.h` | none |
-    | `uGUIPopPlayerSearch` | `uGUIPopPlayerSearch.h`† | none |
+    | `uGUIPopPlayerSearch` | `uGUIPopPlayerSearch.h` | none |
     | `uGUIPopProfile` | `uGUIPopProfile.h` | lead |
-    | `uGUIPopRimStone` | `uGUIPopRimStone.h`† | none |
+    | `uGUIPopRimStone` | `uGUIPopRimStone.h` | none |
     | `uGUIPopRmcQuestInfo` | `uGUIPopRmcQuestInfo.h` | lead |
     | `uGUIPopSkillInfo` | `uGUIPopSkillInfo.h` | lead |
-    | `uGUIPPShop` | `uGUIPPShop.h`† | none |
-    | `uGUIPPShopBuy` | `uGUIPPShopBuy.h`† | lead |
-    | `uGUIPresetEquip` | `uGUIPresetEquip.h`† | lead |
+    | `uGUIPPShop` | `uGUIPPShop.h` | none |
+    | `uGUIPPShopBuy` | `uGUIPPShopBuy.h` | lead |
+    | `uGUIPresetEquip` | `uGUIPresetEquip.h` | lead |
     | `uGUIQuestActive` | `uGUIQuestActive.h` | lead |
     | `uGUIQuestBoardBase` | `uGUIQuestBoardBase.h` | none |
-    | `uGUIQuestHistory` | `uGUIQuestHistory.h`† | none |
+    | `uGUIQuestHistory` | `uGUIQuestHistory.h` | none |
     | `uGUIQuestInfo` | `uGUIQuestInfo.h` | lead |
-    | `uGUIQuestReward` | `uGUIQuestReward.h`† | lead |
+    | `uGUIQuestReward` | `uGUIQuestReward.h` | lead |
     | `uGUIQueueAnnounce` | `uGUIQueueAnnounce.h` | none |
-    | `uGUIQueueAnnounceCaution` | `uGUIQueueAnnounce.h`† | lead |
+    | `uGUIQueueAnnounceCaution` | `uGUIQueueAnnounce.h` | lead |
     | `uGUIQueueAnnounceLvUp` | `uGUIQueueAnnounceLvUp.h` | lead |
-    | `uGUIQueueAnnouncePawn` | `uGUIQueueAnnounce.h`† | lead |
-    | `uGUIQueueAnnounceQuest` | `uGUIQueueAnnounce.h`† | lead |
-    | `uGUIQueueAnnounceQuestAllClear` | `uGUIQueueAnnounce.h`† | lead |
+    | `uGUIQueueAnnouncePawn` | `uGUIQueueAnnounce.h` | lead |
+    | `uGUIQueueAnnounceQuest` | `uGUIQueueAnnounce.h` | lead |
+    | `uGUIQueueAnnounceQuestAllClear` | `uGUIQueueAnnounce.h` | lead |
     | `uGUIQuickParty` | `uGUIQuickParty.h` | lead |
     | `uGUIQuickPartyCancel` | `uGUIPopPartyList.h` | none |
     | `uGUIRankUp` | `uGUIRankUp.h` | lead |
@@ -219,31 +219,31 @@ The other 192 have no opener in a rendered body. For 132, a function the reconst
     | `uGUIRimStone` | `uGUIRimStone.h` | none |
     | `uGUIRimWarp` | `uGUIRimWarp.h` | lead |
     | `uGUISaveListComment` | `uGUISaveListComment.h` | lead |
-    | `uGUIScheduler` | [`XFramework/uGUI.h`](/recompilation/src/XFramework/uGUI.h)† | none |
-    | `uGUIServerSelect` | `uGUIServerSelect.h`† | none |
+    | `uGUIScheduler` | [`XFramework/uGUI.h`](/recompilation/src/XFramework/uGUI.h) | none |
+    | `uGUIServerSelect` | `uGUIServerSelect.h` | none |
     | `uGUIServerSelectBase` | `uGUIServerSelect.h` | none |
     | `uGUIServerSelectSMENU` | `uGUIServerSelect.h` | none |
     | `uGUIServerSelectSMENUserver` | `uGUIServerSelect.h` | none |
     | `uGUIServerUIBase` | `uGUIServerUIBase.h` | none |
     | `uGUIServerUIDialog` | `uGUIServerUIDialog.h` | lead |
-    | `uGUIServerUITimeEvent` | `uGUIServerUITimeEvent.h`† | lead |
+    | `uGUIServerUITimeEvent` | `uGUIServerUITimeEvent.h` | lead |
     | `uGUIShakeEnemy` | `uGUIShakeEnemy.h` | lead |
     | `uGUIShakeStick` | `uGUIShakeStick.h` | lead |
-    | `uGUIShop` | `uGUIShop.h`† | none |
+    | `uGUIShop` | `uGUIShop.h` | none |
     | `uGUIShopBuy` | `uGUIShopBuy.h` | lead |
-    | `uGUIShopItem` | `uGUIItem01.h`† | lead |
+    | `uGUIShopItem` | `uGUIItem01.h` | lead |
     | `uGUIShopTitle` | `uGUIShopTitle.h` | lead |
     | `uGUISkill` | `uGUISkill.h` | none |
     | `uGUISkillLvUp` | `uGUISkillLvUp.h` | lead |
     | `uGUIsMenuBase` | `uGUIsMenuBase.h` | none |
     | `uGUIStorage` | `uGUIStorage.h` | none |
-    | `uGUIStorageEx` | `uGUIStorageEx.h`† | lead |
-    | `uGUISubtitles` | [`XFramework/uGUI.h`](/recompilation/src/XFramework/uGUI.h)† | none |
+    | `uGUIStorageEx` | `uGUIStorageEx.h` | lead |
+    | `uGUISubtitles` | [`XFramework/uGUI.h`](/recompilation/src/XFramework/uGUI.h) | none |
     | `uGUITextHud` | `uGUITextHud.h` | lead |
     | `uGUITitle` | `uGUITitle.h` | lead |
     | `uGUITouchTargetSelector` | `uGUIGaugeNpc.h` | lead |
     | `uGUITutorialAnnounce` | `uGUITutorialAnnounce.h` | lead |
     | `uGUIUseItemBase` | `uGUIUseItemBase.h` | none |
-    | `uGUIWarehouseSelect` | `uGUIWarehouseSelect.h`† | lead |
+    | `uGUIWarehouseSelect` | `uGUIWarehouseSelect.h` | lead |
 
-The openers and their verdicts are measured on the reconstruction's rendered bodies, and the headers of the classes outside the export come from DWARF's declaration files.
+The openers and their verdicts are measured on the reconstruction's rendered bodies.

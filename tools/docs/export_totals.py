@@ -1,7 +1,8 @@
 """The reconstruction's totals on the Home and About pages, generated from the export they describe.
 
-The export's records hold the reconstruction's counts (`recompilation/data/progress.json`) and its
-tag and date (`recompilation/data/provenance.json`, `verification`). This module writes them as one
+The export's records hold the reconstruction's counts (`recompilation/data/progress.json`, the
+states that `recompilation/data/functions.tsv` gives each function) and its date
+(`recompilation/data/provenance.json`, `verification`). This module writes them as one
 paragraph,
 `includes/export-totals.md`, which the Home and About pages include through `pymdownx.snippets`
 (`--8<-- "export-totals.md"`), so no page carries a total by hand. The paragraph names a date, so
@@ -29,10 +30,11 @@ OUTPUT = "includes/export-totals.md"
 
 HEADER = '[//]: # "Generated from {record} by `python -m {module}`; do not edit by hand."'
 TEXT = (
-    "The reconstruction these pages describe is the reconstructor's `{golden}`, exported on {date} "
-    "to [`recompilation/`](/recompilation/). It gives a body to {rendered} of its {defined} method "
-    "definitions ({percent}%); {stubs} methods with code are [stubs](reference/glossary.md#stub), "
-    "and {not_written} definitions are not written."
+    "The reconstruction these pages describe was exported on {date} to "
+    "[`recompilation/`](/recompilation/). The game's debug information describes {functions} "
+    "functions with machine code. {proven} of them ({percent}%) have a "
+    "[body](reference/glossary.md#body) proven equivalent to that code, {written} a body that is "
+    "not proven, {stubs} are [stubs](reference/glossary.md#stub), and {missing} are missing."
 )
 ROOTS = " Its resource side starts from {roots} resource classes, its *roots*."
 
@@ -45,35 +47,34 @@ class Malformed(Exception):
 class Totals:
     """The figures the paragraph states, as the export's record gives them."""
 
-    golden: str
     date: str
-    rendered: int
-    defined: int
+    functions: int
+    proven: int
+    written: int
     stubs: int
-    not_written: int
+    missing: int
     # None when the record's `resources` is null: an export from before the reconstructor kept
     # the root classes without a harness run (golden/040-t1487); the sentence is left out.
     roots: int | None
 
     @property
     def percent(self) -> int:
-        """The share of definitions with a body, in whole percent, rounded as the export's
-        README rounds it."""
-        return round(100 * self.rendered / self.defined)
+        """The share of functions with a proven body, in whole percent."""
+        return round(100 * self.proven / self.functions)
 
 
 def totals(record: dict) -> Totals:
     """The paragraph's figures from the export's records (`read`)."""
     try:
-        methods = record["progress"]["methods"]
+        states = record["progress"]["functions"]
         resources = record["progress"]["resources"]
         return Totals(
-            golden=record["verification"]["golden"],
             date=record["verification"]["date"],
-            rendered=methods["rendered"],
-            defined=methods["defined"],
-            stubs=methods["stubs"],
-            not_written=methods["not_written"],
+            functions=record["progress"]["binary"]["functions"],
+            proven=states["proven"],
+            written=states["written"],
+            stubs=states["stub"],
+            missing=states["missing"],
             roots=None if resources is None else resources["roots"],
         )
     except (KeyError, TypeError) as error:
@@ -90,13 +91,13 @@ def read(root: Path) -> dict:
 def render(figures: Totals, module: str) -> str:
     """The included file: the generated header, then the paragraph."""
     text = TEXT.format(
-        golden=figures.golden,
         date=figures.date,
-        rendered=f"{figures.rendered:,}",
-        defined=f"{figures.defined:,}",
+        functions=f"{figures.functions:,}",
+        proven=f"{figures.proven:,}",
         percent=figures.percent,
+        written=f"{figures.written:,}",
         stubs=f"{figures.stubs:,}",
-        not_written=f"{figures.not_written:,}",
+        missing=f"{figures.missing:,}",
     )
     if figures.roots is not None:
         text += ROOTS.format(roots=f"{figures.roots:,}")

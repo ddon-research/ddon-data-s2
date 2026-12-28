@@ -3,7 +3,7 @@
 The other pages of this section follow one packet through one connection. This page steps back to the whole session: which connections the client opens, in which order, what each one carries, and how the client moves from one game server to another. It is the map a reader needs before reading the packets of one feature. It belongs to the [Network](index.md) section.
 
 !!! warning "Partial"
-    The scenes, flows and packet classes are [DWARF](../../../reference/glossary.md#dwarf)'s. The order of the packets comes from runs of the real 2.3 client against a server and from season 3 captures; the server move is *[inferred](../../../reference/glossary.md#inferred)* from its packets' members, since its driver is a [stub](../../../reference/glossary.md#stub).
+    The scenes, flows and packet classes are [DWARF](../../../reference/glossary.md#dwarf)'s. The order of the packets comes from runs of the real 2.3 client against a server and from season 3 captures; the server move is *[inferred](../../../reference/glossary.md#inferred)* from its packets' members, since its functions, `cNetGameServer::moveInServer` and `reqChangeServer`, were not read for this page.
 
 ## The client's connections
 
@@ -43,7 +43,7 @@ A session ends in one of three ways. **The player leaves**: Exit to Title saves 
 
 ## What is still open
 
-- The server move's driver and its timing are stubs, so the order above rests on its packets' members.
+- The server move's functions, `cNetGameServer::moveInServer` and `reqChangeServer`, and its timing were not read for this page, so the order above rests on its packets' members.
 - Whether the client retries a dropped connection before giving up.
 - What the client does with the ping's answer beyond keeping the connection alive.
 

@@ -96,3 +96,5 @@ The name is the stem of the 2.3 client's error code for a content not released (
 | 56 | `WORLD_QUEST_KEIKOKU` | キンガル峡谷ワールドクエスト | `ERROR_CODE_CONTENTS_RELEASE_NOT_WORLD_QUEST_KEIKOKU` (42051) |
 | 57 | `PLAY_POINT` | Play Points | `ERROR_CODE_CONTENTS_RELEASE_NOT_PLAY_POINT` (42052) |
 | 58 | `TREASURE_POINT` | エリア目視調査 | (none) |
+
+How a quest releases a content is on [Quests](../explanation/features/quests.md); the NPCs' functions are on [NPCs](../explanation/features/npcs.md).

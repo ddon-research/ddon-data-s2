@@ -3,7 +3,7 @@
 How the client moves a body: the motion files and the packed keys they store, how a model picks a motion by number, plays it on one of eight layers and blends into the next, the sequence flags that time what happens during a motion, and the constraints and secondary motion that bend the result to the world. It belongs to the [input, camera, physics and animation](index.md) section. What each motion-related file holds is told on [Character animation](../../resources/character-animation.md); this page tells how the engine plays it.
 
 !!! warning "Partial"
-    The classes, members and enumerations are [DWARF](../../../reference/glossary.md#dwarf)'s. Of the animation code's methods with code, 686 of 932 have a [rendered body](../../../reference/glossary.md#rendered-body), but the model's motion step is mostly [stubs](../../../reference/glossary.md#stub): `uModel::setMotionEx`, `interpolateMotion`, `moveMotion` and the joint updates are read here in IDA's decompilation of the [ELF](../../../reference/glossary.md#elf) (corroboration only).
+    The classes, members, enums and parameter names come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../../reference/glossary.md#stub), without a body: `uModel::setMotionEx` and `updateMotionJointParamEx`, `nMotion::calcMotionKey` and `calcCurveKey`.
 
 ## The motion file
 
@@ -29,7 +29,7 @@ A model has eight motion layers (`uModel::mMotion[8]`, of which `mBlendNum` are 
 
 **Blending into the next motion.** When a layer changes its motion with interpolation frames, the model keeps a copy of the pose it had (`mpInterpolationJoint`) and lets the new motion take over gradually: an interpolation rate falls from 1 to 0 over the frames (`mInterRate`, `mInterCount`, shaped by an ease curve, `mInterCurve`, *[inferred](../../../reference/glossary.md#inferred) from its name*). In IDA's decompilation of `uModel::interpolateMotion`, for each joint the rotation is the normalized sum of the new rotation times (1 − rate) and the held rotation times the rate, with the held one negated when the two point apart, so the blend turns the short way round; positions and scales are blended linearly by the same rate. This is a normalized linear interpolation, the cheap stand-in for a spherical one that is close enough over a short blend. A motion parameter file ([rMotionParam](../../../reference/resource-classes/animation-and-motion/rMotionParam.md)) gives the interpolation frames per motion number, so a body's transitions are tuned in data.
 
-**Several layers at once.** The other layers play on top of layer 0 with their own blend weights, such as an upper-body action over a walk *(inferred: the layers' weights and the per-joint layer index of the held pose are the evidence; how the layers are combined is in `updateMotionJointParam`, a stub)*.
+**Several layers at once.** The other layers play on top of layer 0 with their own blend weights, such as an upper-body action over a walk *(inferred: the layers' weights and the per-joint layer index of the held pose are the evidence; how the layers are combined is in `updateMotionJointParam`, whose body was not read for this page)*.
 
 ## Timing what happens in a motion
 
@@ -49,8 +49,6 @@ Some parts of a body or the world move by simulation rather than by animation. A
 
 ## What is still unknown
 
-- How the eight layers are combined per joint: `updateMotionJointParam` and `updateMotionJointParamEx` are stubs.
+- How the eight layers are combined per joint: `updateMotionJointParam` was not read for this page, and `updateMotionJointParamEx` is a stub.
 - How each packed key format is decoded, beyond its record layout. How the keys are walked is now read (IDA, PS4, `nMotion::calcMotionKey`, called by the model's joint and null steps and the motion camera): a table holds one `MotionKeyFunction` per format, with the key's record size, a function that reads a key's length in frames and one that reads its value; the walk steps through the keys, adding their lengths, until it reaches the current frame, and asks the format for the value at the fraction of the key that has passed. Its counterpart for curves, `nMotion::calcCurveKey`, and the per-format value functions are not read here.
 - Which game flags each sequence page carries for each kind of body.
-
-Checked again against the newest reconstruction: `uModel::updateMotionJointParam` and `updateMotionJointParamEx` are still [stubs](../../../reference/glossary.md#stub).

@@ -16,7 +16,7 @@ cd ddon-data-s2/recompilation
 cmake --workflow --preset windows
 ```
 
-The clone fetches this folder without the rest of the repository: about 170 MB in place of 6.8 GB. The build compiles about 2,400 files, takes about 3 to 5 minutes on a 16-core desktop and needs another 300 MB. Its last line is:
+The clone fetches this folder without the rest of the repository: about 200 MB in place of 6.9 GB. The build compiles about 2,200 files, takes about 3 to 5 minutes on a 16-core desktop and needs another 300 MB. Its last line is:
 
 ```text
 Game files: NOT RUN, DDON_ROM does not name the client's rom folder
@@ -26,7 +26,7 @@ That is a success: the build is complete, and the check over the game's files wa
 
 ## Load a file of the game
 
-You need the PC client of season 2, build 02030004, with its archives unpacked. The program that unpacks them, the client explorer, has no download yet: you build it with Rust ([how](docs/load-save-library.md#get-the-games-files)). Name the client's `rom` folder, then load the list of stages and save it again:
+You need the PC client of season 2, build 02030004, with its archives unpacked. The [client explorer](https://github.com/ddon-research/ddon-client-explorer/releases/latest), a separate program to download, unpacks them ([how](docs/load-save-library.md#get-the-games-files)). Name the client's `rom` folder, then load the list of stages and save it again:
 
 ```sh
 export DDON_ROM=/c/Games/DDON/nativePC/rom
@@ -83,15 +83,25 @@ The same files in a test run that first translates the 32-bit ones into the PS4'
 
 <!-- numbers: end -->
 
-- **Proven** functions were compiled with the compiler release that built the game, compared with the game's machine code and found equivalent. Another function with a body may differ from the game in what it does.
+- **Proven** functions were compiled with the compiler release that built the game, compared with the game's machine code and found equivalent. That does not make a text the original one, and nothing here shows the function in a running game. Another function with a body may differ from the game in what it does.
 - **A stub** compiles, does nothing and reports that it was reached, so `load-resource` can name it. **A missing function** has no definition here: a program that reaches one stops and names it.
 - **Debug information** gives a function's class, parameters and types. Without it, only the name, the address and the size are known.
 
-[`data/functions.tsv`](data/functions.tsv) says for each function which of these it is.
+[`data/functions.tsv`](data/functions.tsv) says for each function which of these it is. In the last line under the tables, a file can count in both ways of saving.
+
+1,282 of the 81,692 functions with debug information belong to a licensed library, the web browser that opens inside the game, which was left out of the work. The other 80,410 are the game's own, its engine included. Nearly all of the small ones are proven, and most of the large ones are not:
+
+| The game's own functions | Functions | Proven | Not proven | Proven share of their machine code |
+| --- | ---: | ---: | ---: | ---: |
+| under 2 KB | 78,913 | 77,071 | 1,842 | 89.8 % |
+| 2 KB and more | 1,497 | 486 | 1,011 | 30.7 % |
+| all | 80,410 | 77,557 | 2,853 | 71.2 % |
+
+The project rests at this state. There is no date for more and no promise of any. Fork it and take it wherever you like; changes are not merged back.
 
 ## What does not work
 
-- **Files in the PC client's 32-bit layout.** They are more than half of the PC client's files, with every texture, model, material and collision mesh among them. The PS4's code does not read that layout, and the library does not convert it. `load-resource` says so and stops:
+- **Files in the PC client's 32-bit layout.** They are about half of the PC client's files, with every texture, model, material and collision mesh among them. The PS4's code does not read that layout, and the library does not convert it. `load-resource` says so and stops:
 
   ```text
   rTexture <file>: in a format of the PC client's own (32-bit texture offsets), which the game's PS4 code does not read and this library does not convert

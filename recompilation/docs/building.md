@@ -4,7 +4,7 @@ For C++ programmers who want the library on Windows, Linux or the PS4, and the `
 
 ## Get this folder alone
 
-The repository checks out as about 496,000 files and 6.8 GB, most of it data of the game as text. These commands fetch the project and the few files at the top of the repository, about 170 MB, in about 3 minutes:
+The repository checks out as about 497,000 files and 6.9 GB, most of it data of the game as text. These commands fetch the project and the few files at the top of the repository, about 200 MB, in about 3 minutes:
 
 ```sh
 git clone --depth 1 --filter=blob:none --sparse https://github.com/ddon-research/ddon-data-s2.git

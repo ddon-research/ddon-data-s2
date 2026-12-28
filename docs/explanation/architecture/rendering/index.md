@@ -3,7 +3,7 @@
 How the client turns a frame's scene into pictures on the screen. The units of the game record what they want drawn, the render system sorts those records and replays them on threads of its own, and the PS4's graphics library sends the result to the GPU. On the way, a deferred lighting renderer draws every opaque surface twice, once to learn its shape and once to colour it with the light it receives, and a chain of filters finishes the picture. This page is the overview of the Rendering section; the pages under it explain each part in depth. For readers who know [units](../game-logic.md#units-and-move-lines) and the [frame order](../main-loop/frame.md).
 
 !!! warning "Partial"
-    The classes, members, enums and constants on these pages come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)), so they are facts. Of the rendering code's methods with code (the render, draw, shader, scene, model, texture, material, light, shadow, sky, grass, effect and particle files), 2,010 of 3,447 have a [rendered body](../../../reference/glossary.md#rendered-body), code the reconstruction recovered; the rest are [stubs](../../../reference/glossary.md#stub). Where a page says what a stub does, it cites [IDA](../../../reference/glossary.md#ida)'s decompilation of the ELF, which only corroborates, and says so. A statement drawn from names alone is marked *[inferred](../../../reference/glossary.md#inferred)*.
+    The classes, members, enums and parameter names come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../../reference/glossary.md#stub), without a body: `sRender::beginRendering`, `end` and `setTargetState`, and `aStage::final`. A statement drawn from names alone is marked *inferred*.
 
 ## The section
 
@@ -109,8 +109,6 @@ The same engine runs both clients, and the differences show in the PS4's DWARF a
 
 ## What is still unknown
 
-- What `execute2` does with each kind of command in detail, and how `distributeTags` chooses its slices: both are stubs, read here only in outline.
+- What `execute2` does with each kind of command in detail, and how `distributeTags` chooses its slices: both are read here only in outline.
 - Which passes a typical stage uses each frame, and how many tags a frame records.
 - What the render detail level lowers when the frame rate drops. Checked again in IDA (PS4): the getters of the level (`getRenderDetailLevel`, `getRenderDetailChanged`) have no function of their own, so their readers inlined them and are not found by name; the control is switched by the stage's start and end (`aStage::init`, `final`) as well as by the character editor and the photo mode.
-
-Checked again against the newest reconstruction: `sRender::execute2` is still one of the [stubs](../../../reference/glossary.md#stub).

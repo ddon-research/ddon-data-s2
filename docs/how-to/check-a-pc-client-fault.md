@@ -2,6 +2,8 @@
 
 Use the matching playable executable, analysis image and IDA database for one build.
 March uses resource version `02030004` and May uses `02030010`.
+The files named here are not in the repository. [`tools/unpack-pc`](/tools/unpack-pc/README.md)
+makes them from your own copy of the client.
 
 1. **Check the inputs.** Compare the SHA-256 of `playtest/DDO.exe` with `source_sha256` in
    `.expanded.pe.json`. The analysis image's SHA-256 must match `sha256` in both the index
@@ -24,5 +26,4 @@ March uses resource version `02030004` and May uses `02030010`.
 | Both clients fail at the same step | Shared assets, server settings and the failing game path |
 
 Keep the working executable unchanged while investigating a decompiler warning.
-For the commands, see `tools/unpack-pc/README.md` in the data repository.
 For context, see [why PC functions can look broken in IDA](../explanation/pc-client-analysis.md).

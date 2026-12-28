@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mRecipeId` | `u32` |  | The recipe that raises the cap, a recipe number of the server's recipe list (`S2C_GET_CRAFT_RECIPE_RES`): the client has no recipe file, and only 4 of the 8 ids are also item ids in `itemlist.ipa`, so they are not items. Read by `cCraftRecipe::getCapRecipeFromCapLv` and `getCapRecipeFromLimit` (stubs). |
+| 0x8 | `mRecipeId` | `u32` |  | The recipe that raises the cap, a recipe number of the server's recipe list (`S2C_GET_CRAFT_RECIPE_RES`): the client has no recipe file, and only 4 of the 8 ids are also item ids in `itemlist.ipa`, so they are not items. `cCraftRecipe::getCapRecipeFromCapLv` and `getCapRecipeFromLimit` look the recipe up by it. |
 | 0xc | `mStartLv` | `u16` |  | The craft level at which this cap begins: `sCraftManager::getCraftCapDataFromStartLv` finds the row by it. 8 to 46. |
 | 0xe | `mLvCap` | `u16` |  | The craft level cap the row sets: `getCraftCapDataFromCapLv` finds the row by it. 16 to 51, each row's cap the next row's start. |
 | 0x10 | `mVer` | `u16` |  | The game version that raised the cap, version × 100 (100 = 1.0 to 230 = 2.3) *(inferred: the name and the values)*. |

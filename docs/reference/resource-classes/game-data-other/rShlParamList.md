@@ -20,16 +20,16 @@ The parameters of shells (projectiles and attack bodies) for one enemy or job: g
 ## Status
 
 !!! warning "Partial"
-    325 of 329 files load and [round-trip](../../glossary.md#round-trip). The other four name an XFS class (`0x604354b7`) that the [ELF](../../glossary.md#elf) does not have, and the game refuses them.
+    325 of 329 files load and [round-trip](../../glossary.md#round-trip) with the PS4 build's classes. The other four name two XFS classes, `cShlParamGravity` (`0x604354b7`) and `cShlParamSpread` (`0x7d98c5aa`), that the [ELF](../../glossary.md#elf) does not have, and the PS4 game refuses them. With classes of the project's own in their place ([`library/src/extensions.h`](/recompilation/library/src/extensions.h)), those four load too.
 
 | | |
 | --- | --- |
 | In scope | yes: the host translates the PC layout at staging (32-bit XFS, `xfs::to_ps4`) |
 | Files | 329 loose; 329 archive entries, each with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line; save: out-of-line |
-| Load | 325 of 329 files |
-| Save | own 323 of 329; derived 325 of 329 |
-| [Status](../../glossary.md#whole) | partial: 325 of 329 files |
+| Load | 329 of 329 files, four of them with the project's own classes in place of two missing ones |
+| Save | own 327 of 329; derived 329 of 329 |
+| [Status](../../glossary.md#whole) | partial: 325 of 329 files with the PS4 build's own classes |
 
 ## Inner workings
 

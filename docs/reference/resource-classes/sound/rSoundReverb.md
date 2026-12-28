@@ -34,7 +34,7 @@ A list of reverb settings: per entry an id, an output level and an `sSound::Reve
 
 ## Data model
 
-A reverb list holds reverb presets, each an id, an output level and the reverb's settings (`sSound::ReverbParameter`, the room, decay, reflection and diffusion values of a standard reverb model). The game has one list in `sound/set/rv`, and 353 stage folders carry their own copy *(the override is inferred from the paths)*.
+A reverb list holds reverb presets, each an id, an output level and the reverb's settings (`sSound::ReverbParameter`, the room, decay, reflection and diffusion values of a standard reverb model). The game has one list in `sound/set/rv`, and 353 stage archives, in 268 stage folders, carry their own copy *(the override is inferred from the paths)*.
 
 <!-- data-model:generated begin -->
 The classes `rSoundReverb` holds its data in: 5 types with 21 fields; of the types, its own code names 3 directly. Generated from the reconstruction's layout records; the *Meaning* and *Places* cells and the text outside this block are written by hand, the rest is not edited by hand.

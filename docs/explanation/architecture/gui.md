@@ -3,7 +3,7 @@
 Every screen of the game, from the title to the game menu, is drawn by one GUI framework. A screen is a unit like any other, built from a layout file into trees of objects and instances, and its texts and fonts are resources of their own. This page explains how those parts work together, then how the game builds its menus on top and which code opens which screen. It assumes [units](game-logic.md#units-and-move-lines) and the [resource system](../resources/lifecycle.md).
 
 !!! warning "Partial"
-    The classes and their links are [DWARF](../../reference/glossary.md#dwarf) declarations. Of the GUI code's methods with code (the `sGUI`, `uGUI`, `rGUI`, `cGUI`, `nGUI`, menu, layout, dialog and font files), 6,732 of 10,892 have a [rendered body](../../reference/glossary.md#rendered-body), real code in place of an empty one. How a frame lays out and draws a screen rests mostly on structure.
+    The classes, members, enums and parameter names come from the [ELF](../../reference/glossary.md#elf)'s debug information ([DWARF](../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. How a frame lays out and draws a screen rests mostly on structure.
 
 ## The pieces
 
@@ -51,11 +51,11 @@ The diagram shows the screens the game menu opens. An arrow points from the open
 --8<-- "diagrams/architecture-gui-game-menu.mmd"
 ```
 
-Legend: green, the game's classes ([`DD_ONLINE/prog`](/recompilation/src/DD_ONLINE/prog)). Eight more handlers (the map, the options twice, the communication menu three times, the tutorial and the login bonus) open screens through bodies the reconstruction renders only approximately; they are drawn once those bodies are proven.
+Legend: green, the game's classes ([`DD_ONLINE/prog`](/recompilation/src/DD_ONLINE/prog)). Eight more handlers of `uGUIGameMenu` open screens too and are not drawn: the map, the options twice, the communication menu three times, the tutorial and the login bonus.
 
 ### The screen catalogue
 
-The screens and their bases come to 232 `uGUI*` classes with a [DTI](../../reference/glossary.md#dti). They are more than the 179 above, which counts the game's classes that the export defines: the 232 also hold the framework's `uGUI*` classes and 50 whose header is DWARF's alone, since the export does not render them. 40 of the 232 have an opener in a rendered body: 27 proven, and 13 only *[inferred](../../reference/glossary.md#inferred)* (an [approximate body](../../reference/glossary.md#approximate-body), or a factory that returns the screen to a caller not identified). `uGUIAnnounce`, for example, is opened by `sGUIExt::createEntryReadyAnnounce`. Of the other 192, 132 have a lead, a call to the screen's constructor or a load of its DTI in a function the reconstruction does not render, and 60 have none. The [screen catalogue](../../reference/gui/screens.md) lists each class with its header and its opener.
+The screens and their bases come to 232 `uGUI*` classes with a [DTI](../../reference/glossary.md#dti), the game's and the framework's; the export defines them. 40 of the 232 have an opener in a rendered body: 27 proven, and 13 only *[inferred](../../reference/glossary.md#inferred)* (an [approximate body](../../reference/glossary.md#approximate-body), or a factory that returns the screen to a caller not identified). `uGUIAnnounce`, for example, is opened by `sGUIExt::createEntryReadyAnnounce`. Of the other 192, 132 have a lead, a call to the screen's constructor or a load of its DTI in a function that had no body when the openers were looked up, and 60 have none. The [screen catalogue](../../reference/gui/screens.md) lists each class with its header and its opener.
 
 ## Resources
 

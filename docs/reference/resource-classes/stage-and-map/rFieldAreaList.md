@@ -30,13 +30,13 @@ The list of field areas: each with its id, a message index, the land and area it
 
 ## Inner workings
 
-`rFieldAreaList::load` (0x676a30, a [harness-verified body](../../glossary.md#harness-verified)) reads through an `MtDataReader`:
+`rFieldAreaList::load` (0x676a30, a [proven body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x6c4146 (`FAl\0`).
 2. `u32` version, 2.
 3. A `u32` count, then per `cFieldAreaInfo`: `mFieldAreaId` and `mGmdIdx` (`u32`), `mLandId` and `mAreaId` (`u16`), then `mStageNoList` and `mBelongStageNoList` through `nDDOIO::readMtArray` (a count, then one `s32` `mStageNo` per entry).
 
-`rFieldAreaList::save` (0x676c70, a [harness-verified](../../glossary.md#harness-verified) body) writes the same fields in the same order. `mVersionId` (offset 0x50) is neither read nor written.
+`rFieldAreaList::save` (0x676c70, a proven body) writes the same fields in the same order. `mVersionId` (offset 0x50) is neither read nor written.
 
 ## Sample values
 

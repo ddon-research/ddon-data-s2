@@ -30,13 +30,13 @@ Controller vibration patterns that effects and cut scenes play: a frame rate, a 
 
 ## Inner workings
 
-`rVibration::load` (0x1205b20, an [approximate body](../../glossary.md#approximate-body)) reads the whole file into a temporary buffer and checks its 16-byte `VIB_HEADER`:
+`rVibration::load` (0x1205b20, a [proven body](../../glossary.md#body)) reads the whole file into a temporary buffer and checks its 16-byte `VIB_HEADER`:
 
 1. `Magic` must be 0x424956 (`VIB\0`) and `Version` 0x20110824.
 2. `mBaseFps` (stored as an integer, read as a float) and `mListNum` come from the header; a `ParamBuffSize` of 0 fails the load.
 3. It frees any previous `mpParamBuff`, allocates and clears `ParamBuffSize` bytes (`mParamBuffSize`) and copies the data after the header into it.
 
-`rVibration::save` (0x1205ca0, an approximate body) writes the 16-byte header (magic, version, `ParamBuffSize`, `BaseFps` as an integer, `ListNum`) and the buffer, and succeeds when every byte is written.
+`rVibration::save` (0x1205ca0, a proven body) writes the 16-byte header (magic, version, `ParamBuffSize`, `BaseFps` as an integer, `ListNum`) and the buffer, and succeeds when every byte is written.
 
 ## Data model
 

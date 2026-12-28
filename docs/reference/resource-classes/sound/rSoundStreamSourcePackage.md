@@ -19,13 +19,13 @@ A package holding the stream sources of one stream request, opened under the req
 ## Status
 
 !!! warning "Partial"
-    Not one of the 291 resource roots, and the PC corpus has no file for it: the [harness](../../glossary.md#harness) places a [placeholder](../../glossary.md#placeholder) each time a class asks for one (1,322 from stream requests). Its load is a stub in the reconstruction.
+    Not one of the 291 resource roots, and the PC corpus has no file for it: the [harness](../../glossary.md#harness) places a [placeholder](../../glossary.md#placeholder) each time a class asks for one (1,322 from stream requests). Its load has a proven [body](../../glossary.md#body), which was not read for this page.
 
 | | |
 | --- | --- |
 | In scope | not a root (reached through `rSoundStreamRequest::mpStreamSourcePackage`) |
 | Files | none in the corpus |
-| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (0x12f80e0), a stub in the reconstruction |
+| [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (0x12f80e0) |
 | Status | not counted by the census |
 
 ## Inner workings

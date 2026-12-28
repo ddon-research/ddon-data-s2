@@ -20,16 +20,16 @@ The [pawns](../../glossary.md#pawn)' priority thinking: coded rules, each a list
 ## Status
 
 !!! warning "Partial"
-    Out of scope, and not one the host translates: the one PC `.ptk` names DTI `0x6901500b`, a class the PS4 [ELF](../../glossary.md#elf) does not have, so the PS4 load fails on it (on the reconstruction's host it stops at an undefined-behaviour report in `nDDOIO.h:247`). This is a difference between the PC data and the PS4 build, not a gap in the reconstruction's code.
+    Out of scope, and not one the host translates: the one PC `.ptk` names DTI `0x6901500b`, a class the PS4 [ELF](../../glossary.md#elf) does not have, so the PS4 load fails on it. This is a difference between the PC data and the PS4 build, not a gap in the reconstruction's code. With a class of the project's own in its place ([`library/src/extensions.h`](/recompilation/library/src/extensions.h)), the file loads.
 
 | | |
 | --- | --- |
 | In scope | no: a whole-root line in the format [census](../../glossary.md#census) (differs: a class the PS4 build lacks) |
 | Files | 1 loose; 1 archive entry, with a loose twin |
 | [Load and save](../../glossary.md#load-and-save) code | load: out-of-line (`loadCore`, `loadData`, `rTbl2<T>::load`; `loadRoot` inlined); save: absent |
-| Load | 0 of 1 file |
-| Save | own 0; derived 0 of 1 [round trips](../../glossary.md#round-trip) |
-| Status | out of scope; would be partial: load 0 of 1, [round trip](../../glossary.md#round-trip) 0 of 1 |
+| Load | 1 of 1 file, with the project's own class in place of the missing one |
+| Save | own 0; derived 1 of 1 [round trips](../../glossary.md#round-trip) |
+| Status | out of scope: the PS4 build's own classes do not load the file |
 
 ## Inner workings
 

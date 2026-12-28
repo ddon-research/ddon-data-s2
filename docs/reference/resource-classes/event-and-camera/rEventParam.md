@@ -32,7 +32,7 @@ The list of the game's cut-scene events: per event its [stage](../../glossary.md
 
 An [rTbl2](../../formats/rtbl2.md) table of `cEventParam` records. `rEventParam::load` (0x673f80, a [recorded body](../../glossary.md#recorded-body)) reads the `u32` version and compares it with `getDataVersion()`, reads the `u32` record count, allocates the records and calls `loadData` for each.
 
-`rEventParam::loadData` (0x673bb0, a [harness-verified](../../glossary.md#harness-verified) [approximate body](../../glossary.md#approximate-body)) reads per record, in order: `mType`, `mStage`, `mEvNo`, `mFlag`, `mFname`, `mQuestId`, `mLightCtrl`, `mStartFadeType`, `mEndFadeType`, `mSubMixerBefore`, `mSubMixerAfter`, `mOmAQCScale`; then a `u32` count and that many `cEventParam::cOmList` entries, each read by `cOmList::load` and added with `addOmList`.
+`rEventParam::loadData` (0x673bb0, a [proven body](../../glossary.md#body)) reads per record, in order: `mType`, `mStage`, `mEvNo`, `mFlag`, `mFname`, `mQuestId`, `mLightCtrl`, `mStartFadeType`, `mEndFadeType`, `mSubMixerBefore`, `mSubMixerAfter`, `mOmAQCScale`; then a `u32` count and that many `cEventParam::cOmList` entries, each read by `cOmList::load` and added with `addOmList`.
 
 ## Sample values
 

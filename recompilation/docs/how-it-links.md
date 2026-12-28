@@ -38,6 +38,10 @@ A stub is a function that the reconstruction declares and defines without its bo
 
 Most stubs are weak symbols, so a full definition of the same function elsewhere takes a stub's place. A constructor's or destructor's stub often is not: write its body in place, since a second definition stops the link.
 
+## The game's own `new` and `delete`
+
+The game replaces the global `operator new` and `operator delete`: its versions, in `src/MT/MtMemory.cpp`, ask the game's allocators for the memory. In a program on Windows or Linux they would run too early: the host's C++ library allocates before those allocators stand. There, `CMakeLists.txt` compiles the file with the others, so that an error in it shows, but leaves its object out of the library. The program keeps the host's `new` and `delete`, and a stand-in hands out the engine's memory ([below](#the-stand-ins)), so an edit to `MtMemory.cpp` changes nothing in it. The two PS4 builds, which run nothing, keep the object.
+
 ## The stand-ins
 
 A load asks the engine for services: memory, another resource, the drive that a path means. In the game, the start-up code builds them. The project does not run that code, so `library/src/engine/` supplies the few services that a load asks for:

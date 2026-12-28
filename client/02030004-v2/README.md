@@ -1,9 +1,9 @@
 # PC client 02030004, text dump through the client explorer
 
-A text-only dump of the PC 2.3 client (`D:/DDON_02030004`, build 02030004), made on 2026-12-12 with the
+A text-only dump of the PC 2.3 client (build 02030004), made on 2026-12-12 with the
 client explorer's release CLI at explorer `main` d7683a5 (`ddon-client-explorer.exe`). It is the
 third export into this folder: the resolved names now stand inline beside the fields they name, and
-empty (`null`) fields are left out. It is for review: nothing here is committed yet.
+empty (`null`) fields are left out.
 
 ## What is here
 
@@ -27,8 +27,7 @@ empty (`null`) fields are left out. It is for review: nothing here is committed 
 - `system/`: the loose files under `nativePC/system` (fonts' and help's textures, one model and
   material).
 - Not here: the run logs (each batch's `extract` and `export` output, the shader commands' output,
-  fxc's messages per program, and `batches.jsonl`). They stay in the export's work folder
-  (`D:/ddon-dump-work/<run>/logs`) and are not part of the dump.
+  fxc's messages per program, and `batches.jsonl`).
 - Beside this folder: `02030004-v2-entries.tsv` (every archive entry: archive, entry, class,
   extension, size, result, reason), `02030004-v2-classes.tsv` (per class and extension: entries,
   bytes, exported, failed, not read) and `02030004-v2-failures.tsv` (each entry not exported, with
@@ -95,7 +94,7 @@ lists it on an `unnamed` line (`*.export.log`, in the run logs kept outside the 
   827 not read, 0 failed: the exporter reported no finding.
 - Not read: 827 nested `ARCS` archives (resource-id lists, 80 to 300 bytes) for which no manifest
   was written. The 3 `rLinkageEnemy` entries (`obj/em/*/le/*.lae`), which the 2.3 client lists
-  only by the class hash `0x53dec7d3`, are read by that hash (LINKAGE-ENEMY-S2-1).
+  only by the class hash `0x53dec7d3`, are read by that hash.
 - 1,965,066 names resolved beside their values; 3,470 values the client's tables do not name
   (the `unnamed` lines in the export logs).
 - 342,252 files, 3.35 GiB on disk: 114,555 files and 227,697 symbolic links. Expanded, the
@@ -120,11 +119,10 @@ The largest savings: `.efl.json` 13,621 links (0.98 GiB), `.sbc.json` 824 (0.53 
 Git keeps a symbolic link as a link (mode `120000`) holding its target path. To check the links
 out as links on Windows, turn on Developer Mode (Settings > System > For developers) and clone with
 `git clone -c core.symlinks=true …`; without it, Git for Windows checks each link out as a small
-text file holding its target. To have plain files instead, run `dump-compact expand <this folder>`
+text file holding its target. To have plain files instead, run the short script in
+[Extract the full client](https://ddon-research.github.io/ddon-data-s2/how-to/extract-the-full-client/#if-you-use-the-published-dump-instead)
 after cloning, with links or without: it replaces each link, and each text file holding a link's
-target, with a copy of the file it names (7.45 GiB in all). `dump-compact` is
-`specs/039-season2-server/research/scripts/client-dump-2/dump-compact/` in the reconstructor
-repository (`cargo build --release`).
+target, with a copy of the file it names (7.45 GiB in all).
 
 ### Shaders
 
@@ -144,28 +142,28 @@ either way.
 ## Commands
 
 ```
-ddon-client-explorer find --client D:/DDON_02030004/nativePC/rom
-ddon-client-explorer extract <archive or folder> <work>          # per batch, into D:/ddon-dump-work
-ddon-client-explorer export --to json --enrich D:/DDON_02030004/nativePC/rom --out <staging> <work>
-ddon-client-explorer shader extract --disasm --fxc <fxc> --client D:/DDON_02030004/nativePC -o <pkg>.programs <pkg>.spkg
+ddon-client-explorer find --client <client>/nativePC/rom
+ddon-client-explorer extract <archive or folder> <work>          # per batch
+ddon-client-explorer export --to json --enrich <client>/nativePC/rom --out <staging> <work>
+ddon-client-explorer shader extract --disasm --fxc <fxc> --client <client>/nativePC -o <pkg>.programs <pkg>.spkg
 ddon-client-explorer shader hlsl --fxc <fxc> -o <pkg>.hlsl <pkg>.spkg
-ddon-client-explorer export --to json --enrich D:/DDON_02030004/nativePC/rom --out usershader D:/DDON_02030004/nativePC/usershader
+ddon-client-explorer export --to json --enrich <client>/nativePC/rom --out usershader <client>/nativePC/usershader
 ddon-client-explorer shader source --dialect tree|d3d9 -o DDOShaderPackage.mfx.<dialect>.hlsl DDOShaderPackage.mfx
 ddon-client-explorer shader programs --fxc <fxc> --package root.spkg -o DDOShaderPackage.mfx.programs DDOShaderPackage.mfx
-ddon-client-explorer export --to json --enrich D:/DDON_02030004/nativePC/rom --out system D:/DDON_02030004/nativePC/system
+ddon-client-explorer export --to json --enrich <client>/nativePC/rom --out system <client>/nativePC/system
 dump-compact rewrite <export> <this folder>
 dump-compact verify <export> <this folder> 200
-dump-compact rewrite <this folder> <copy>                        # CLIENT-DUMP-4: the one-space indent
+dump-compact rewrite <this folder> <copy>                        # the one-space indent
 dump-compact dedup <copy>                                        # copies as relative symbolic links
 dump-compact verify <this folder> <copy> 0                       # every document, every link
 ```
 
-`<fxc>` is the Windows 10 SDK's `10.0.22621.0/x64/fxc.exe`. The batches: one per archive under `EM`
+`<client>` is the folder of the installed client and `<fxc>` the Windows 10 SDK's
+`10.0.22621.0/x64/fxc.exe`. `dump-compact` is a private program that made the dump small and checked
+it; reading the dump does not need it. The batches: one per archive under `EM`
 and `om`, one per folder under `stage`, one per other top-level folder, one per top-level archive,
 and `sa`; 2,603 batches, eight at a time, 798 s. The driver writes every command's log and fxc's
-messages to the work folder's `logs/`, never into the dump. The driver, the shader script and the index script
-are in the reconstructor repository under
-`specs/039-season2-server/research/scripts/client-dump-1/`, `client-dump-3/` and `client-dump-4/`.
+messages to the work folder's `logs/`, never into the dump.
 
 ## What this dump leaves out
 
@@ -189,9 +187,7 @@ describes (`docs/how-to/extract-the-full-client.md` in the ddon-data-s2 reposito
   (2,144), `.gpl` (2,054), `.dwm` (1,417), `.grs` grass (430), `.nav` navmesh (305), `.lmt`
   motions (190), `.swm` (182) and `.gui` (132). An array whose elements carry a resolved name is
   not number-only and stays whole. Every other value (headers, counts, ids, names, parameters, the
-  resolved names, short arrays) is whole. The post-processing step is
-  `specs/039-season2-server/research/scripts/client-dump-2/dump-compact/` in the reconstructor
-  repository (`dump-compact rewrite <in> <out>`, then `verify <in> <out> <sample>`).
+  resolved names, short arrays) is whole.
 - **Pixels:** every texture's `.pixels` sidecar (81,934 files, 40.1 GB) is deleted; the texture's
   document (header, formats, level lengths) stays and still names the sidecar file.
 - **Inline binary blobs:** a JSON string of 1,024 or more base64 characters (vertex and index

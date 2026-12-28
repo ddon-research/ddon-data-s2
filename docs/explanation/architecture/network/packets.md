@@ -3,7 +3,7 @@
 How the game's protocol is built from packets: the [packet](../../../reference/glossary.md#packet) classes and how they are named, the numbers that identify them on the wire, how a received packet reaches its handler, how the game sends a request and waits for its answer, and which packets serve which feature. It belongs to the [Network](index.md) section, after [The connection](connection.md), which tells how the bytes travel.
 
 !!! warning "Partial"
-    The packet classes, their members and the request slots are [DWARF](../../../reference/glossary.md#dwarf)'s; the request wrappers of `cNetGameServer` are partly [rendered bodies](../../../reference/glossary.md#rendered-body). The handler tables are read from the [ELF](../../../reference/glossary.md#elf)'s data through IDA (corroboration only), and the receiving readers, `cSeedGameSvConnection::OnPacket_<name>`, are mostly [stubs](../../../reference/glossary.md#stub).
+    The classes, members, enums and parameter names come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../../reference/glossary.md#stub), without a body: 9 of the 802 readers, `cSeedGameSvConnection::OnPacket_<name>` and `cSeedLoginSvConnection::OnPacket_<name>`.
 
 ## Packet classes
 
@@ -57,7 +57,7 @@ The other features' packets are named on their feature pages. The split follows 
 
 ## Logging in
 
-The login session's packet names give its order. The diagram follows a client from its start to the game server. Each arrow is a packet from the list; the order is *[inferred](../../../reference/glossary.md#inferred)* from the names, since the flows' bodies are stubs.
+The login session's packet names give its order. The diagram follows a client from its start to the game server. Each arrow is a packet from the list; the order is *[inferred](../../../reference/glossary.md#inferred)* from the names, since the flows' bodies were not read for this page.
 
 ```mermaid
 --8<-- "diagrams/architecture-login-sequence.mmd"
@@ -69,4 +69,4 @@ The list also has `L2C_LOGIN_WAIT_NUM_NTC` (a queue position, by its name) and `
 
 - The numbers of the packets the PS4 client sends: each `Send_<name>` writes one, but no table names them. In the [PC client](../../../reference/glossary.md#pc-client) the numbers are known: every sender passes its packet's group, id and sub as constants to one packet writer, which puts them in the header, so its 501 client packets each have their number (sub 1 for a request, 2 for a client's answer, 16 for a notice). The PS4 senders were not read for the same constants.
 - What the game does after a request times out beyond marking its slot: the timeout path aborts the session commands and changes the connection's state for one slot, number 3, and reports a client time-out error for the others, which is not followed further here.
-- How the readers that are stubs mark their request as done when one answer serves several requests.
+- How a reader marks its request as done when one answer serves several requests: not read here.

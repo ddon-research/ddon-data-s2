@@ -30,7 +30,7 @@ The player's jump parameters: each record gives the vertical and forward speed, 
 
 ## Inner workings
 
-The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cJumpParam>::load` (0x1a97b70), the default `loadCore` (0x1a97c80), then `rJumpParamTbl::loadData` (0x690850, approximate) per record, 25 bytes on disk (`commonjmpparam.jmp`: 40 records, 1,008 bytes; `job04jmpparam.jmp`: 9 records, 233 bytes; `job09jmpparam.jmp`: 28 records, 708 bytes). It returns false for a null record; otherwise, in member order:
+The [rTbl2 layout](../../formats/rtbl2.md): `rTbl2<cJumpParam>::load` (0x1a97b70), the default `loadCore` (0x1a97c80), then `rJumpParamTbl::loadData` (0x690850, a [proven body](../../glossary.md#body)) per record, 25 bytes on disk (`commonjmpparam.jmp`: 40 records, 1,008 bytes; `job04jmpparam.jmp`: 9 records, 233 bytes; `job09jmpparam.jmp`: 28 records, 708 bytes). It returns false for a null record; otherwise, in member order:
 
 | Field | Type | Offset in `cJumpParam` |
 | --- | --- | --- |

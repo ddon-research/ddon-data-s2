@@ -30,14 +30,14 @@ The parts a customizable [stage](../../glossary.md#stage) is built from: per par
 
 ## Inner workings
 
-`rStageCustomParts::load` (0x6f4d20, a [harness-verified body](../../glossary.md#harness-verified)) reads through an `MtDataReader`:
+`rStageCustomParts::load` (0x6f4d20, a [proven body](../../glossary.md#body)) reads through an `MtDataReader`:
 
 1. `u32` magic, 0x706373 (`scp\0`), and `u32` version, 17.
 2. `mParam` by `Param::load`: `mDelta` and `mOffsetY` (`f32`).
 3. A `u32` count, then that many `Info` records by `Info::load`, into `mpArrayInfo` and `mArrayInfoNum`. A record holds the 64-character names `mModel`, `mScrSbc[3]`, `mEffSbc[3]`, `mLight`, `mNaviMesh`, `mEpv`, `mOccluder`, then `mAreaNo`, `mType`, `mSize`, `mOffsetZ`, the effect-provider indices for always, day and night, `mColor`, `mComment`, and zone paths (`mEfcColorZone`, `mIndoorZoneScr`, `mLightAndFogZone`, `mSoundAreaInfo`, `mZoneUnitCtrl[3]`, `mZoneStatus` and more).
 4. A `u32` count, then that many `Filter` records by `Filter::load` (a 64-character `mFilter`).
 
-`rStageCustomParts::save` (0x6f4ff0, an approximate body) writes the same, with version 17.
+`rStageCustomParts::save` (0x6f4ff0, a proven body) writes the same, with version 17.
 
 ## Sample values
 

@@ -38,7 +38,7 @@ The rule tables are small and searched by a key:
 | `DamageSaveEm.damage_save`, `BlowDamageSave.blow_save` | enemy level | the first row with `mKeyLv` ≤ the level |
 | `dmWeightParam.dvw` | the unit's weight | the last row whose `mWeight` is below it |
 | `damageSpAdj.damage_spAdj` | `DAMAGE_SPECIAL_ADJ` | the row number |
-| `calcDamageAdjLv.cdl` | the level difference | the band (`getLvAdjData`, a stub; its local `s32 diff`) |
+| `calcDamageAdjLv.cdl` | the level difference | the band (`getLvAdjData`: the attacker's level less the defender's) |
 
 The job table reads like a design sheet. The Fighter takes 1.2 times the stamina damage; the Warrior reaches an attack-to-defence rate of 4.375 on the physical side and the Sorcerer on the magic side; the Priest, Element Archer and Spirit Lancer heal with -30 on the base magick and the latter two multiply it by 5; the level-based knock-back resistance an enemy gets is halved against the Seeker and raised by 1.75 against the Warrior (`calcSaveShrinkBlowAttack`).
 
@@ -46,4 +46,4 @@ The clamps come last: [rAdjLimitParam](../../reference/resource-classes/game-dat
 
 ## Catches
 
-A catch involves three tables: the catcher's [rCatchInfoParam](../../reference/resource-classes/game-data-tables/rCatchInfoParam.md) (which catch, the action table, the joint that holds, the loop time and the struggle points to escape), and the two caught-damage tables. `getCaughtDamageRate(CATCH_TYPE)` (a stub; its locals name both tables) looks the catch type up in the reference table's 22 rows and takes the rate the reference names: 1 for 20 catch types, 1.1 for `HUMAN_BEARDOWN` and 1.5 for `BIND_ANCHOR` *(the indexing: inferred from the locals and the counts)*.
+A catch involves three tables: the catcher's [rCatchInfoParam](../../reference/resource-classes/game-data-tables/rCatchInfoParam.md) (which catch, the action table, the joint that holds, the loop time and the struggle points to escape), and the two caught-damage tables. `getCaughtDamageRate(CATCH_TYPE)` takes the row of that number in the reference table's 22, then the rate that its `mReferenceIndex` names, and 1 where either is absent: 1 for 20 catch types, 1.1 for `HUMAN_BEARDOWN` and 1.5 for `BIND_ANCHOR`.

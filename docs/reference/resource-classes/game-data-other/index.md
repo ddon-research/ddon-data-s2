@@ -29,7 +29,7 @@ Game rules and content that are not plain tables: abilities, items, equipment pa
 | [rPlPartsInfo](rPlPartsInfo.md) | `.psi` | reconstructed | the player model's part numbers |
 | [rQuestList](rQuestList.md) | `.qst` | reconstructed | a quest's placements on one [stage](../../glossary.md#stage) |
 | [rQuestMarkerInfo](rQuestMarkerInfo.md) | `.qmi` | reconstructed | where quest markers go on a stage |
-| [rShlParamList](rShlParamList.md) | `.shl` | partial | shell (projectile) parameters for an enemy or job (325 of 329 files) |
+| [rShlParamList](rShlParamList.md) | `.shl` | partial | shell (projectile) parameters for an enemy or job (325 of 329 files with the PS4 build's classes) |
 | [rStaminaDecTbl](rStaminaDecTbl.md) | `.sdt` | reconstructed | how actions use up stamina |
 | [rTutorialList](rTutorialList.md) | `.tlt` | reconstructed | the list of tutorial guides |
 | [rTutorialQuestGroup](rTutorialQuestGroup.md) | `.tqg` | reconstructed | groups of tutorial quests |

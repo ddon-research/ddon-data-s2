@@ -18,7 +18,7 @@ Find where a client class is declared, what it derives from, and whether its met
     rg -n "rArchive::load\(" recompilation/src/XFramework/rArchive.cpp
     ```
 
-    A body that holds `DDON_STUB("…")` and nothing else is a [stub](../reference/glossary.md#stub): its code is not recovered. A body whose first line is `// Approximate from the ELF` is [approximate](../reference/glossary.md#approximate-body): rendered from the binary's code, not proven equal to it. Any other body is reconstructed and carries no mark: proven, recorded, or a single return as in the binary (`recompilation/data/functions.tsv` gives each function's state by its name and its address). An inline method's body is at the end of the header.
+    A body that holds `DDON_STUB("…")` and nothing else is a [stub](../reference/glossary.md#stub): its code is not recovered. A body whose first line is `// Approximate from the ELF` is [approximate](../reference/glossary.md#approximate-body): rendered from the binary's code, not proven equal to it. A body without a mark is not always proven: [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives each function's state by its name and its address. An inline method's body is at the end of the header.
 
 4. **Find the classes that derive from it.** Search for the class as a base:
 
@@ -26,4 +26,4 @@ Find where a client class is declared, what it derives from, and whether its met
     rg -n "public rTbl2<" recompilation/src/DD_ONLINE/prog
     ```
 
-If the search finds nothing, the class is outside the reconstruction's reach: it covers the [closure](../reference/glossary.md#closure) of its [roots](../reference/glossary.md#root), the resource classes and the client's packet classes, not the whole client.
+If the search finds nothing, look for the name in `recompilation/data/functions.tsv`. A function without debug information has a line there and no class in the sources.

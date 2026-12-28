@@ -5,7 +5,7 @@ Turn your own copy of the [PC client](../reference/glossary.md#pc-client) into t
 You need:
 
 - the PC client of season 2, build 02030004 (its `nativePC` folder);
-- the explorer's command-line program, `ddon-client-explorer.exe`, built as its [README](https://github.com/ddon-research/ddon-client-explorer#readme) says. It carries the PC client's archive key, so you supply none. Its [commands](https://ddon-research.github.io/ddon-client-explorer/manual/reference/commands/) page lists every option used below;
+- the explorer's command-line program, `ddon-client-explorer.exe`, from its [latest release](https://github.com/ddon-research/ddon-client-explorer/releases/latest). It carries the PC client's archive key, so you supply none. Its [commands](https://ddon-research.github.io/ddon-client-explorer/manual/reference/commands/) page lists every option used below;
 - for the shaders, the Windows 10 SDK's `fxc.exe` (`10.0.22621.0/x64/fxc.exe`);
 - about 70 GB free for the result, and room beside it for the extracted entries while you work.
 
@@ -69,9 +69,30 @@ The result is about 342,000 documents and other files and about 70 GB: 22 GB of 
 
 ## If you use the published dump instead
 
-The published dump keeps each document once: a file that is byte-identical to another (228,050 of them, mostly effect lists, motions and parameter files that every enemy's or stage's archive ships) is a relative [symbolic link](https://git-scm.com/docs/git-config#Documentation/git-config.txt-coresymlinks) to the first copy. On Windows, Git checks those out as links only when you can create them and ask for them:
+The published dump keeps each document once: a file that is byte-identical to another (about 228,000 of them, mostly effect lists, motions and parameter files that every enemy's or stage's archive ships) is a relative [symbolic link](https://git-scm.com/docs/git-config#Documentation/git-config.txt-coresymlinks) to the first copy. On Windows, Git checks those out as links only when you can create them and ask for them:
 
 1. Turn on Developer Mode (Settings > System > For developers), which lets you create symbolic links without administrator rights.
-2. Clone with links on: `git clone -c core.symlinks=true <the repository's URL>`.
+2. Clone with links on: `git clone -c core.symlinks=true https://github.com/ddon-research/ddon-data-s2.git`.
 
-If you can't, clone as usual and then run `dump-compact expand client\02030004-v2`: it turns every link, and every small text file Git wrote in place of one, into a copy of the file it names. The dump's `README.md` says where `dump-compact` lives.
+If you can't, clone as usual, save this script in a file named `expand` in the repository's folder and run `python expand` there. It turns every link, and every small text file that Git wrote in place of one, into a copy of the file it names. The dump then takes 7.45 GiB in place of 3.35 GiB.
+
+```python
+import os, shutil, subprocess
+
+listed = subprocess.run(["git", "ls-files", "-s", "-z", "client/02030004-v2"],
+                        capture_output=True, check=True).stdout.decode("utf-8")
+for entry in listed.split("\0"):
+    if entry.startswith("120000 "):               # a link in the repository
+        path = entry.split("\t", 1)[1]
+        if os.path.islink(path):
+            target = os.readlink(path)
+            os.remove(path)
+        elif os.path.getsize(path) < 1024:
+            with open(path, encoding="utf-8") as file:
+                target = file.read()              # Git wrote the link's target here
+        else:
+            continue
+        source = os.path.join(os.path.dirname(path), target)
+        if os.path.isfile(source):
+            shutil.copyfile(source, path)
+```

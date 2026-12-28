@@ -79,7 +79,7 @@
         <mxCell id="e-core" value="mpCore" style="endArrow=block;endFill=1;html=1;fontSize=10;labelBackgroundColor=default;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="x-net" target="m-core">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <!-- To the servers: inferred, the transport's bodies are stubs. -->
+        <!-- To the servers: inferred, the functions that send and receive are stubs. -->
         <mxCell id="e-wl" value="packets" style="endArrow=block;endFill=1;startArrow=block;startFill=1;html=1;dashed=1;fontSize=10;labelBackgroundColor=default;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="g-lconn" target="s-login">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
@@ -124,7 +124,7 @@
         <mxCell id="legend-data" value="bytes on the wire" style="whiteSpace=wrap;html=1;fontSize=10;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="legend">
           <mxGeometry x="530" y="38" width="120" height="32" as="geometry"/>
         </mxCell>
-        <mxCell id="legend-inferred" value="inferred from names: the transport is stubs" style="whiteSpace=wrap;html=1;fontSize=10;dashed=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="legend">
+        <mxCell id="legend-inferred" value="inferred: the functions that send and receive are stubs" style="whiteSpace=wrap;html=1;fontSize=10;dashed=1;fillColor=light-dark(#fef3c7, #451a03);strokeColor=light-dark(#b45309, #fbbf24);fontColor=light-dark(#451a03, #fef3c7);" vertex="1" parent="legend">
           <mxGeometry x="660" y="38" width="250" height="32" as="geometry"/>
         </mxCell>
         <mxCell id="legend-arrow-line" value="" style="endArrow=block;endFill=1;html=1;" edge="1" parent="legend">

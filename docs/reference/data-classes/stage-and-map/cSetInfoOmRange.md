@@ -29,8 +29,6 @@ Offset, type and size are [DWARF](../../glossary.md#dwarf)'s. *Read* is the fiel
 
 A record is `rLayout::SetInfo`'s `s32 mID` and `s32` kind id 13, then its own reads → [cSetInfoOm](cSetInfoOm.md)'s reads → [cSetInfoCoord](cSetInfoCoord.md)'s reads. The record has no length: a reader must know every kind's reads to find the next record.
 
-The export's `cSetInfoOmRange::load` is a [stub](../../glossary.md#stub); the order above is the one `cSetInfoOmRange::save` writes.
-
 ## Where the code reads it
 
 `cSetInfoOmRange::applyParam` copies the fields into the object's input, `cOmControl::InputLot`, which the object's components read; `applyInfo` hands them only to a `uOmModel` unit:

@@ -3,7 +3,7 @@
 How the client reads the player's hands: the pad's state as the rest of the game sees it each frame, the auto-repeat of held buttons, the sticks read as directions, the player's own key configuration, and vibration, which shakes the pad and the camera together. It belongs to the [input, camera, physics and animation](index.md) section.
 
 !!! warning "Partial"
-    The classes and members are [DWARF](../../../reference/glossary.md#dwarf)'s. The pad's read and conversion, `sPad::Pad::readPad` and `sPad::cnvPS4Pad`, are [stubs](../../../reference/glossary.md#stub) in the reconstruction, read here in IDA's decompilation (corroboration only). Of the input code's methods, 140 of 231 have a [rendered body](../../../reference/glossary.md#rendered-body).
+    The classes, members, enums and parameter names come from the [ELF](../../../reference/glossary.md#elf)'s debug information ([DWARF](../../../reference/glossary.md#dwarf)), so they are facts. Most functions of this subject have a [rendered body](../../../reference/glossary.md#rendered-body) (code the reconstruction recovered) in [`recompilation/src/`](/recompilation/src/); [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives the state of each by its name and address. Where this page cites [IDA](../../../reference/glossary.md#ida)'s decompilation, or marks a statement *[inferred](../../../reference/glossary.md#inferred)*, it has not been compared with that body; where they differ, a body marked `proven` is right. Still [stubs](../../../reference/glossary.md#stub), without a body: `sPad::Pad::readPad` and `sPad::cnvPS4Pad`.
 
 ## The devices
 
@@ -47,4 +47,4 @@ A vibration is a resource, [rVibration](../../../reference/resource-classes/effe
 - Where the game's own button types (`PAD_BTN_TYPE`) are made from the masks, and how long a hold must be for the game's hold actions: `sPadExt::cPadInfo::update` only repeats and gathers the masks (above), and the hold actions' own timers are not read here.
 - Whether any code reads the dead-zone values the pad system sets.
 
-Checked again in IDA's decompilation of the PS4 client: `sPad::sPad` sets the dead-zone values and `sPadExt::cPadInfo::update` keeps the masks, as described above. `update` is still one of the [stubs](../../../reference/glossary.md#stub) in the newest reconstruction, and no file of the PC client's text dump names a dead-zone value.
+In IDA's decompilation, `sPad::sPad` sets the dead-zone values and `sPadExt::cPadInfo::update` keeps the masks, as described above; no file of the PC client's text dump names a dead-zone value.

@@ -212,9 +212,7 @@ nav = [
       { "Event files" = "reference/events/files.md" },
       { "Event and scenario enums" = "reference/events/enums.md" },
     ] },
-    { "Tutorials" = [
-      { "Tutorial guide files" = "reference/tutorials/files.md" },
-    ] },
+    { "Tutorial guide files" = "reference/tutorials/files.md" },
     { "My Room" = [
       { "My Room files" = "reference/my-room/files.md" },
       { "My Room enums" = "reference/my-room/enums.md" },
@@ -243,12 +241,8 @@ nav = [
       { "Shop packets" = "reference/shops/packets.md" },
       { "Shop goods tables" = "reference/shops/goods.md" },
     ] },
-    { "Achievements" = [
-      { "Achievement packets and tables" = "reference/achievements/tables.md" },
-    ] },
-    { "Session" = [
-      { "Session packets" = "reference/session/packets.md" },
-    ] },
+    { "Achievement packets and tables" = "reference/achievements/tables.md" },
+    { "Session packets" = "reference/session/packets.md" },
     { "Other packets" = "reference/other-packets.md" },
     { "Released contents" = "reference/released-contents.md" },
     { "GUI screens" = "reference/gui/screens.md" },

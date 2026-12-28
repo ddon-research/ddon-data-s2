@@ -82,7 +82,7 @@ The check loads files of the game, saves them where their class can and compares
 
    ```text
      CHANGED rStageList base/scr/stage_list.slt: was round-trip, now refused (load returned false)
-   Game files: 1 of 569 files CHANGED
+   Game files: 1 of 575 files CHANGED
    ```
 
 3. Before you rely on a change, check every file and not only the few of each class. It takes a few minutes:

@@ -30,7 +30,7 @@ A strip (ribbon) effect's geometry: parts, joints, vertices and indices in one p
 
 ## Inner workings
 
-`rEffectStrip::load` (0x11f4860, an [approximate body](../../glossary.md#approximate-body)) reads the whole file into a temporary buffer and checks its 32-byte `EFS_HEADER`:
+`rEffectStrip::load` (0x11f4860, a [proven body](../../glossary.md#body)) reads the whole file into a temporary buffer and checks its 32-byte `EFS_HEADER`:
 
 1. `Magic` must be 0x534645 (`EFS\0`) and `Version` 0x20080912; a `ParamBuffSize` of 0 fails the load.
 2. It frees any previous `mpParamBuff`, allocates and clears `ParamBuffSize` bytes (`mParamBuffSize`).

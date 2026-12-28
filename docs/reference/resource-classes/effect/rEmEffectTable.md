@@ -37,7 +37,7 @@ An `rTable` table, not an [rTbl2](../../glossary.md#rtbl2) one. `rEmEffectTable:
 
 Each record holds `mIdx`, `mEffectSyncBitNo`, `mEffectResNo` (`u32`), `mEffectEndType`, `mEffectIndexNo`, `mEffectElementNo` (`s32`), `mBoneNo` (`u32`), `mOffsetPos` (three floats) and `mDieNoCall` (one byte).
 
-`rEmEffectTable::save` (0x1a86b50, a recorded body) opens an `MtDataWriter` and calls `saveData`; the per-record `saveData` (0x666e80, an [approximate body](../../glossary.md#approximate-body)) writes the fields in the same order.
+`rEmEffectTable::save` (0x1a86b50, a recorded body) opens an `MtDataWriter` and calls `saveData`; the per-record `saveData` (0x666e80, a [proven body](../../glossary.md#body)) writes the fields in the same order.
 
 ## Data model
 

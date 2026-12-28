@@ -30,7 +30,7 @@ Orders of joints for a character or enemy model: each record a list of joint num
 
 ## Inner workings
 
-An [rTbl2](../../formats/rtbl2.md) table of `cJointOrder` records. `rJointOrder::loadCore` (0x68fe40, a [recorded body](../../glossary.md#recorded-body)) reads the record count, destroys and frees any previous records, and constructs and reads the new ones. Each record has a variable length: `rJointOrder::loadData` (0x68fd30, an [approximate body](../../glossary.md#approximate-body)) frees any previous `mpJointTable`, reads `mNum` (`u32`), allocates and zeroes `mNum` bytes, and reads `mNum` joint numbers (`u8` each) into it. A failed allocation sets `mNum` to 0 and fails the load. Every sampled file holds 7 records (`u32` at 0x4 in 64 of 64).
+An [rTbl2](../../formats/rtbl2.md) table of `cJointOrder` records. `rJointOrder::loadCore` (0x68fe40, a [recorded body](../../glossary.md#recorded-body)) reads the record count, destroys and frees any previous records, and constructs and reads the new ones. Each record has a variable length: `rJointOrder::loadData` (0x68fd30, a [proven body](../../glossary.md#body)) frees any previous `mpJointTable`, reads `mNum` (`u32`), allocates and zeroes `mNum` bytes, and reads `mNum` joint numbers (`u8` each) into it. A failed allocation sets `mNum` to 0 and fails the load. Every sampled file holds 7 records (`u32` at 0x4 in 64 of 64).
 
 ## Sample values
 

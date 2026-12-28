@@ -13,7 +13,7 @@ A page serves one need. Diátaxis's compass sorts them: does the page inform act
 | `how-to/` | steps toward one goal for a reader who knows the basics | find a class and its bodies, read an rTbl2 table, list an archive's entries | background a step does not need |
 | `tutorials/` | none | | |
 
-There is no tutorial. A tutorial is a lesson guaranteed to succeed on a fixed input, and the client offers none yet that a reader can run end to end without the reconstructor's tooling and the game's files. The how-to guides assume both are at hand. A tutorial will be written when a self-contained exercise exists.
+There is no tutorial. The nearest is the quick start of the [rebuilt project](/recompilation/README.md), which builds the code and then loads and saves one file of the game. The how-to guides say what each one needs.
 
 ## The architecture (arc42)
 
@@ -34,22 +34,42 @@ The architecture is arc42 9.1, adapted to a client that is reverse-engineered ra
 | 11 Risks and technical debt | not kept for the client | The reconstruction's own gaps are the disclaimers on each page, not the client's risks. |
 | 12 Glossary | [Glossary](reference/glossary.md) | |
 
+## How far the reconstruction goes
+
+The PS4 client's debug information describes 81,692 functions with machine code. 1,282 of them belong to a licensed library, the web browser that opens inside the game, which was left out of the work. The other 80,410 are the game's own, its engine included:
+
+| The game's functions | Functions | Proven | Not proven | Proven share of their machine code |
+| --- | ---: | ---: | ---: | ---: |
+| under 2 KB | 78,913 | 77,071 | 1,842 | 89.8 % |
+| 2 KB and more | 1,497 | 486 | 1,011 | 30.7 % |
+| all | 80,410 | 77,557 (96.5 %) | 2,853 | 71.2 % |
+
+So nearly every small function is proven, and most of the large ones are not. The large ones are few, but they hold three quarters of the machine code that is not proven. The [table of functions](/recompilation/data/functions.tsv) names each one with its state.
+
+**Proven** means that the function's C++, compiled with the compiler release that built the game, was compared with the game's machine code and does the same. It does not mean more than that:
+
+- It is not the original text. The names of classes, members, functions and most local variables come from the debug information; any other name, a cast or a comment is the reconstruction's own.
+- It is not a running game. Nothing here starts the client. Only the functions that a load or a save of a resource file reaches have been run.
+- A function that is not proven can still have a body. That body may differ from the game in what it does.
+
+The reconstruction rests at this state. There is no date for more and no promise of any. Anyone may fork the repository and go on from here; changes are not merged back.
+
 ## Disclaimers for partial reconstruction
 
 The reconstruction is not complete, so a page or section whose subsystem is only partly reconstructed opens with an admonition:
 
 ```text
 !!! warning "Partial"
-    What is reconstructed, with its count; what is not; and whether the section rests on bodies or only on names and structure.
+    Whether the section rests on bodies or only on names and structure, and which of the functions it names have no body.
 ```
 
 - **One reconstruction.** The totals on these pages come from one reconstruction of the client, exported to [`recompilation/src/`](/recompilation/src/); they are the reconstruction's own, from the export's records in `recompilation/data/`. This page and the [Home](index.md) page name its date once, in the paragraph below, which is generated from those records; no other page repeats it.
 
     --8<-- "export-totals.md"
 
-    A subsystem's count (the methods with code of its classes, how many have a body and how many are a [stub](reference/glossary.md#stub)) was taken over the previous reconstruction, of 2026-11-28, and has not been taken again. It was counted over the reconstruction's sources as written before the export, where each method with code carries its address and a stub carries `DDON_STUB`. The exported sources leave the address lines out: `export.json`'s `methods` gives each method with code by its address in the binary. The grouping into subsystems is the docs' own, by file name.
-- **Telling the tiers apart.** In the exported sources, a body rendered from the binary's code but not proven equal to it opens with the line `// Approximate from the ELF` (an [approximate body](reference/glossary.md#approximate-body)), and a body that holds `DDON_STUB("…")` and nothing else is a stub. Every other body carries no mark: it is proven equal to the binary, recorded, or a single return as in the binary. The export's record, `recompilation/export.json`, gives each method with code its tier by its address in the binary (`methods[].tier`: `proven`, `approximate`, `recorded`, `recorded_harness`, `recorded_generic`, `recorded_inline`, `empty` or `stubs`).
-- **The reconstruction's scope.** It starts from its *roots*, the resource classes and the client's packet classes (every `C2S_`, `S2C_`, `C2L_` and `L2C_` class of the exported `Protocol/` headers), and holds their type closure: every class their headers need, which reaches most frameworks, but not every class of the executable. A subsystem outside that closure appears only through the compile units and symbols.
+    To count a subsystem yourself, search [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) for its classes: it gives each function's name, address, size, state and file.
+- **Telling the tiers apart.** In the exported sources, a body that opens with `// Approximate from the ELF` was derived by rule (an [approximate body](reference/glossary.md#approximate-body)), and one that holds `DDON_STUB("…")` is a [stub](reference/glossary.md#stub). A body without a mark is not always proven, so the table decides: [`recompilation/data/functions.tsv`](/recompilation/data/functions.tsv) gives each function the state `proven`, `written`, `stub`, `missing` or `no-debug-info`.
+- **The reconstruction's scope.** It defines nearly every function that the debug information describes, in every part of the game. A function without debug information appears only by its name, address and size.
 - **Names and structure.** A section whose bodies are mostly stubs says that it rests on declarations (classes, members, enumerators, vtable slots) and not on code.
 
 ## The evidence rule
@@ -57,7 +77,7 @@ The reconstruction is not complete, so a page or section whose subsystem is only
 - Every statement rests on something named: a DWARF compile unit or source path, a class or member from DWARF, a reconstructed body, a symbol, or a file on disk.
 - The authority is the PS4 ELF's DWARF, build 02020005, and the bodies rendered from its code. The reconstructed headers and sources under [`recompilation/src/`](/recompilation/src/) carry those DWARF facts, grouped by the DWARF source path (`MT/`, `XFramework/`, [`DD_ONLINE/prog/`](/recompilation/src/DD_ONLINE/prog/)).
 - IDA's output, the [packet](reference/glossary.md#packet) list in `packets/` and the recompilation's host code corroborate only.
-- A claim that rests on a name alone is marked *[inferred](reference/glossary.md#inferred)* in the text. A claim read from IDA is inferred too, and says so: by the mark, or, for a passage read whole from IDA, by naming IDA at the passage's start ("In IDA's decompilation, …", "(IDA)") under a Partial banner that names the stubs it stands in for. The prefix conventions (`s` for a system, `u` for a unit, `r` for a resource) are such inferences wherever DWARF's inheritance does not confirm them.
+- A claim that rests on a name alone is marked *[inferred](reference/glossary.md#inferred)* in the text. A claim read from IDA is inferred too, and says so: by the mark, or, for a passage read whole from IDA, by naming IDA at the passage's start ("In IDA's decompilation, …", "(IDA)") under a Partial banner that says how far to trust it. The prefix conventions (`s` for a system, `u` for a unit, `r` for a resource) are such inferences wherever DWARF's inheritance does not confirm them.
 - Source paths are written as text: [`XFramework/sResource.h`](/recompilation/src/XFramework/sResource.h) names the reconstructed header of that DWARF path. The compile units record their paths on Capcom's Windows build machine (`DW_AT_comp_dir`, `DW_AT_name`), with backslashes; the pages give that spelling only in the [source tree](reference/source-tree.md) and the [architecture overview](explanation/architecture/index.md)'s build tree, and elsewhere link the reconstructed folder, or write the path with forward slashes and say so where a tree is not reconstructed.
 - Resource paths are spelled as the game's code spells them, with backslashes on every platform, so a search of the binary finds them as written. A path inside an archive is relative to its pack's folder, `nativePC/rom/<pack>/`, and where the pack matters its name comes first: `base: etc\itemlist.ipa` is the file `etc\itemlist.ipa` in the archive `nativePC/rom/base.arc`, and `nativePC/rom/base/etc/itemlist.ipa` once unpacked. An archive's own path, such as `EM\EM010100.arc`, is relative to `nativePC/rom/`.
 

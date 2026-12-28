@@ -24,4 +24,4 @@ Read an `.arc` file's kind, version and entry count, and list an [ARCS](../refer
 
     Each id names a resource the game looks up with `sResource::create(u64 id)`.
 
-3. **For ARCC, stop at the header.** The entry table that follows is encrypted; reading it needs the cipher and the key, which the reconstruction's host supplies and these pages do not describe. The table's layout once decrypted is on the [Archive](../reference/formats/archive.md#entry-record) page.
+3. **For ARCC, stop at the header.** The entry table that follows is encrypted. To unpack such an archive, use the [client explorer](https://github.com/ddon-research/ddon-client-explorer/releases/latest), which carries the PC client's key: `ddon-client-explorer extract <archive> <folder>`. The cipher and the table's layout are on the [Archive](../reference/formats/archive.md#entry-record) page.

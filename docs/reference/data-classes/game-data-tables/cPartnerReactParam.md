@@ -16,10 +16,10 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mIsNmlAct` | `bool` |  | Whether the action is a normal one: true in one of 70. *(inferred: the field name)* |
 | 0xc | `mActNo` | `u32` |  | The action number, 0 to 69 and 222. *(values)* |
-| 0x10 | `mNpcMotNo` | `s16` |  | The first NPC motion played. *(inferred: the field name)* |
-| 0x12 | `mNpcMotNo2` | `s16` |  | The second NPC motion. *(inferred: the field name)* |
-| 0x14 | `mNpcMotNo3` | `s16` |  | The third NPC motion. *(inferred: the field name)* |
-| 0x16 | `mNpcMotNo4` | `s16` |  | The fourth NPC motion. *(inferred: the field name)* |
+| 0x10 | `mNpcMotNo` | `s16` |  | The partner pawn's answer when `sReward::getTalkReleaseLv` is 0 or 1: an entry of the emote group, from which one emotion is drawn at random; negative for none (`cpPartnerPawn::checkReactionPl`). |
+| 0x12 | `mNpcMotNo2` | `s16` |  | The answer at level 2. |
+| 0x14 | `mNpcMotNo3` | `s16` |  | The answer at level 3. |
+| 0x16 | `mNpcMotNo4` | `s16` |  | The answer at any higher level. |
 
 ## Enums
 

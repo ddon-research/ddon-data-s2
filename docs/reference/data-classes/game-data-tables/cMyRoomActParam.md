@@ -14,17 +14,17 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x10 | `mPos` | `MtVector3` | 16 | Where the action takes place in the room. *(inferred: the field name)* |
-| 0x20 | `mAngleY` | `f32` |  | The facing, in degrees (90, 180, -90). *(inferred: the field name and values)* |
-| 0x24 | `mWaypoint` | `u16` |  | The waypoint the NPC walks to. *(inferred: the field name)* |
-| 0x26 | `mNpcMotNo` | `u16` |  | The NPC motion played. *(inferred: the field name)* |
+| 0x10 | `mPos` | `MtVector3` | 16 | Where in the room the partner pawn performs the action (`cpPartnerPawn::selectActionSub`). |
+| 0x20 | `mAngleY` | `f32` |  | The direction it faces, in degrees (90, 180, -90). |
+| 0x24 | `mWaypoint` | `u16` |  | The waypoint it goes to (`cpPartnerPawn::selectActionSub`). |
+| 0x26 | `mNpcMotNo` | `u16` |  | The NPC motion it plays (`cpPartnerPawn::selectActionSub`). |
 | 0x28 | `mStartIdx` | `u16` |  | 0 or 1. *(inferred: the field name; what it starts is not traced)* |
 | 0x2c | `mNeedOM` | `u32` |  | The room object the action needs (502935 to 502942), each one an object a [`cFurnitureItem`](cFurnitureItem.md) places; 0 none. *(inferred: the field name; the ids checked against the furniture items)* |
 | 0x30 | `mMessage` | `s16` |  | A message shown; -1 none, 61 in two. *(inferred: the field name)* |
 | 0x32 | `mCondition` | `u16` |  | 0 or 1. *(inferred: the field name)* |
-| 0x34 | `mLinkActNo` | `s16` |  | The action that follows; -1 none. *(inferred: the field name)* |
-| 0x36 | `mLinkActLv` | `u16` |  | The level of the link, 1 to 4. *(inferred: the field name)* |
-| 0x38 | `mChangeEquip` | `s16` |  | An equipment change; -1 none. *(inferred: the field name)* |
+| 0x34 | `mLinkActNo` | `s16` |  | The action the partner pawn chooses when the player stands within 150 units of this action's place; -1 none (`cpPartnerPawn::getPlLinkActNo`). |
+| 0x36 | `mLinkActLv` | `u16` |  | The value of `sReward::getTalkReleaseLv` from which `mLinkActNo` applies, 1 to 4. |
+| 0x38 | `mChangeEquip` | `s16` |  | An equipment change the action begins with; -1 none. Two actions with a change never follow each other by chance (`cpPartnerPawn::selectActionSub`). |
 | 0x3a | `mIsGriffin` | `bool` |  | Whether the action uses the griffin: true in one. *(inferred: the field name)* |
 | 0x3b | `mIsNotAvoid` | `bool` |  | Whether the NPC does not step aside: true in two. *(inferred: the field name)* |
 | 0x3c | `mIsSingle` | `bool` |  | Whether the action is for one NPC alone: true in six. *(inferred: the field name)* |

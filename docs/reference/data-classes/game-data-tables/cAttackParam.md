@@ -30,16 +30,16 @@
 | 0x27 | `mSPReactionType2` | `u8` |  | A special reaction the hit causes, 0 to 2 *(inferred from the name)*. |
 | 0x28 | `mBlowRate` | `f32` |  | The knock-back power's multiplier: `calcBaseBlowAttack` returns `mBlowRate × (power + blow weapon value)`, plus the pawn bonus when positive. |
 | 0x2c | `mDownRate` | `f32` |  | The knock-down power's multiplier *(inferred: the name, as `mShrinkRate` and `mBlowRate`)*. |
-| 0x30 | `mShakesRate` | `f32` |  | The power to shake off a clinging unit *(inferred from the name)*. |
+| 0x30 | `mShakesRate` | `f32` |  | The multiplier on the hit's shake power (`cpHpDamageCtrl::calcShakeDamageCore`). |
 | 0x34 | `mClimbBonusRate` | `f32` |  | The HP damage adjustment added on a climbing hit (`HP_DAMAGE_ATTACK_ADJ_STATUS`, `makeDamageAdj`); 0, 0.3, 1 or 2. |
 | 0x38 | `mClimbBonusRateShrink` | `f32` |  | Added to the status shrink attack adjustment on a climbing hit (`makeDamageAdj`). |
 | 0x3c | `mClimbBonusRateBlow` | `f32` |  | Added to the status blow attack adjustment on a climbing hit (`makeDamageAdj`). |
 | 0x40 | `mClimbBonusRateShake` | `f32` |  | Added to the status shake attack adjustment on a climbing hit (`makeDamageAdj`). |
 | 0x44 | `mClimbBonusRateDown` | `f32` |  | Added to the status down attack adjustment on a climbing hit (`makeDamageAdj`). |
-| 0x48 | `mHpUp` | `f32` |  | HP the hit restores, a fixed amount; non-zero in 110 records (up to 525) *(inferred from the name)*. |
-| 0x4c | `mHpUpRate` | `f32` |  | HP the hit restores, a fraction of the maximum (0 to 1) *(inferred from the name)*. |
-| 0x50 | `mStaminaUp` | `f32` |  | Stamina the hit restores, a fixed amount *(inferred from the name)*. |
-| 0x54 | `mStaminaUpRate` | `f32` |  | Stamina the hit restores, a fraction (0.05 in 20 records) *(inferred from the name)*. |
+| 0x48 | `mHpUp` | `f32` |  | HP the hit restores, a fixed amount added to `mHpUpRate`'s share (`cpHpDamageCtrl::callbackHealedAfter_calc`); non-zero in 110 records (up to 525). |
+| 0x4c | `mHpUpRate` | `f32` |  | HP the hit restores, as a share of the healer's magick, its weapon's included (`cpHpDamageCtrl::callbackHealedAfter_calc`); 0 to 1. |
+| 0x50 | `mStaminaUp` | `f32` |  | Stamina the hit restores, a fixed amount added to `mStaminaUpRate`'s share. |
+| 0x54 | `mStaminaUpRate` | `f32` |  | Stamina the hit restores, as a share of the healer's magick (`cpHpDamageCtrl::callbackHealedAfter_calc`); 0.05 in 20 records. |
 | 0x58 | `mWindReactionLv2` | `u8` |  | The strength of the wind reaction, 0 to 3 *(inferred from the name)*. |
 | 0x59 | `mRangeType2` | `u8` |  | Whether the attack is near or far, 0 to 2 *(inferred from the name)*. |
 | 0x5a | `mGroundShrinkLv2` | `u8` |  | The stagger level on a standing target, 0 to 5 *(inferred from the name)*. |

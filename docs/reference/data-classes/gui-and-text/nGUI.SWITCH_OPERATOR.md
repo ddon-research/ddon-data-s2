@@ -15,9 +15,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0 | `value` | `s32` |  | The value compared with. *(inferred: the name)* |
-| 0x4 | `operatorType` | `u32` |  | The comparison operator. *(inferred: the name)* |
-| 0x8 | `objectIndex` | `u32` |  | The variable or object compared. *(inferred: the name)* |
+| 0x0 | `value` | `s32` |  | The value compared with (`uGUI::checkSwitchCondition`). |
+| 0x4 | `operatorType` | `u32` |  | The comparison: 0 equal, 1 not equal; for a variable also 2 at most, 3 less, 4 at least, 5 greater (`uGUI::checkSwitchCondition`). |
+| 0x8 | `objectIndex` | `u32` |  | What is compared: a variable for a condition of type 1, a text instance for type 3. Type 2 compares the language and does not read it (`uGUI::checkSwitchCondition`). |
 
 ## Values
 

@@ -15,7 +15,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0, bit 0 | `frame` | `u32 : 24` | 24 bits | A bit-field: the key's frame. *(inferred: the name)* |
+| 0x0, bit 0 | `frame` | `u32 : 24` | 24 bits | A bit-field: the key's frame (`cGUIObject::setCurrentFrame`). |
 | 0x0, bit 24 | `mode` | `u32 : 8` | 8 bits | A bit-field: how the value moves to the next key, an `nGUI::KEY::MODE` (constant, offset, trigger, linear, Hermite). |
 | 0x8 | `(anonymous)` | `nGUI::KEY::anonymous_type` |  | A union: the curve's offset in the file, the pointer `setData` puts in its place. |
 | 0x8 | `curveOffset` | `u32` |  | For a Hermite key, the offset of its curve in the extend-data pool. |

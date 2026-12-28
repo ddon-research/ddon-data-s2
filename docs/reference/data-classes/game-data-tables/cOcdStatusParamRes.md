@@ -16,7 +16,7 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mOcdUID` | `u32` |  | The condition, an object-condition id (see [`cOcdImmuneParamRes`](cOcdImmuneParamRes.md)). *(values)* |
 | 0xc | `mIsEffective` | `bool` |  | Whether the condition takes effect on this character at all: true in 13,071 of 27,893. *(inferred: the field name)* |
-| 0x10 | `mEndurance` | `f32` |  | How much buildup it takes: 1000 the most common; -1 and 0 in about 3,700. *(inferred: the field name)* |
+| 0x10 | `mEndurance` | `f32` |  | How much buildup the condition takes, before the corrections for the enemy's level, its name and its immunity (`cpEmParamCtrl::calcOcdEnduranceMax`): 1000 the most common; -1 and 0 in about 3,700. |
 | 0x14 | `mIsTimeRecover` | `bool` |  | Whether the buildup recovers over time. *(inferred: the field name)* |
 | 0x18 | `mActiveTime` | `f32` |  | How long the condition lasts once active: 60 and 120 the most common. *(inferred: the field name; seconds is not traced)* |
 | 0x1c | `mCureWaitTime` | `f32` |  | The wait before the buildup cures: 5 or 10. *(inferred: the field name)* |

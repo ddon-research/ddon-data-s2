@@ -16,7 +16,7 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mCategory` | `u8` |  | The goods' category, `cShopGoods::CATEGORY`: item, weapon, armour, element or job (0 to 4). *(enumerators)* |
 | 0xc | `mID` | `u32` |  | The item sold, an item id. *(inferred: the field name)* |
-| 0x10 | `mPrice` | `u64` |  | The price; 0 in 78 of 104 sampled. *(inferred: the field name)* |
+| 0x10 | `mPrice` | `u64` |  | The price of one piece, which `sItemManager::buyGoodsFunc` multiplies by the number bought; 0 in 78 of 104 sampled. |
 | 0x18 | `mGoldType` | `u8` |  | The currency, 0 or 3. *(inferred: the field name; the currency kinds are not resolved)* |
 | 0x1c | `mGoodsIndex` | `u32` |  | The goods' index; not read from the file. *(the load does not read it)* |
 | 0x20 | `mSaleType` | `u8` |  | `SALE_NORMAL`, `SALE_LIMITED` or `SALE_FAVORITE`; every record sampled is normal. *(enumerators)* |

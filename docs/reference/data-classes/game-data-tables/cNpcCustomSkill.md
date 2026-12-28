@@ -15,15 +15,15 @@
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
 | 0x8 | `mThinkId` | `u32` |  | The NPC's think (AI) id; `sNpcManager::getNpcCustomSkill` finds the record whose `mThinkId` equals the think index it is asked for. *(read in the code)* |
-| 0xc | `mCustomSkill1` | `u16` |  | The first custom skill, a skill number of the job. *(inferred: the field name)* |
-| 0xe | `mCustomSkill2` | `u16` |  | The second; 255 none. *(inferred: the field name and values)* |
-| 0x10 | `mCustomSkill3` | `u16` |  | The third; 255 in 21 of 48. *(inferred: the field name and values)* |
-| 0x12 | `mCustomSkill4` | `u16` |  | The fourth; 255 in 28. *(inferred: the field name and values)* |
-| 0x14 | `mCustomSkillLv1` | `u16` |  | The first skill's level, 0 to 10. *(inferred: the field name)* |
-| 0x16 | `mCustomSkillLv2` | `u16` |  | The second skill's level. *(inferred: the field name)* |
-| 0x18 | `mCustomSkillLv3` | `u16` |  | The third skill's level. *(inferred: the field name)* |
-| 0x1a | `mCustomSkillLv4` | `u16` |  | The fourth skill's level. *(inferred: the field name)* |
-| 0x1c | `mNormalSkillBit` | `u16` |  | The normal skills it may use, a bit mask (0, 2, 4, 6, 10, 14). *(inferred: the field name)* |
+| 0xc | `mCustomSkill1` | `u16` |  | The custom skill in the first place of the right palette (`uControlNpc::setJobParam`). |
+| 0xe | `mCustomSkill2` | `u16` |  | The custom skill in the second place of the right palette; 255 none. |
+| 0x10 | `mCustomSkill3` | `u16` |  | The custom skill in the first place of the left palette; 255 (none) in 21 of 48. |
+| 0x12 | `mCustomSkill4` | `u16` |  | The custom skill in the second place of the left palette; 255 (none) in 28. |
+| 0x14 | `mCustomSkillLv1` | `u16` |  | The level of `mCustomSkill1`, 0 to 10. |
+| 0x16 | `mCustomSkillLv2` | `u16` |  | The level of `mCustomSkill2`. |
+| 0x18 | `mCustomSkillLv3` | `u16` |  | The level of `mCustomSkill3`. |
+| 0x1a | `mCustomSkillLv4` | `u16` |  | The level of `mCustomSkill4`. |
+| 0x1c | `mNormalSkillBit` | `u16` |  | The normal skills the NPC gets at level 1, a bit mask: 2 the job's first, 4 its second, 8 its third (`uControlNpc::setJobParam`); 0, 2, 4, 6, 10 or 14. |
 
 ## Enums
 

@@ -16,7 +16,7 @@
 | --- | --- | --- | --- | --- |
 | 0x8 | `mID` | `u32` |  | The name's id, 47 to 1713; the extractor resolves it to the name text in `named_param.gmd` ("Training", "Bounty", "Final Training", "Treasure Guard", "Mutated", "Dangerous"). *(names: the GMD through ddon-extractor)* |
 | 0xc | `mType` | `u32` |  | How the name joins the enemy's own name, `NAMED_TYPE`: prefix (760), replace (349), suffix (61), none (4). *(enumerators)* |
-| 0x10 | `mHpRate` | `u32` |  | The HP as a percentage of the enemy's own: 20 to 1000, 100 the most common; the load turns 0 into 1. *(inferred: the field name; the 0 rule read in the code)* |
+| 0x10 | `mHpRate` | `u32` |  | The main body's HP, in per cent of the enemy's own (`cpEmParamCtrl::calcHpMax`): 20 to 1000, 100 the most common; the load turns 0 into 1. |
 | 0x14 | `mExperience` | `u16` |  | The experience as a percentage: 0 to 1000. *(inferred: the field name)* |
 | 0x16 | `mAttackBasePhys` | `u16` |  | The base physical attack, in percent: 0 to 380. *(inferred: the field name)* |
 | 0x18 | `mAttackWepPhys` | `u16` |  | The weapon physical attack, in percent. *(inferred: the field name)* |
@@ -31,12 +31,12 @@
 | 0x2a | `mGuardDefenceWep` | `u16` |  | The weapon guard defence, in percent: 100 in every record. *(inferred: the field name)* |
 | 0x2c | `mShrinkEnduranceMain` | `u16` |  | The main body's endurance against flinching, in percent. *(inferred: the field name)* |
 | 0x2e | `mBlowEnduranceMain` | `u16` |  | The main body's endurance against knock-back. *(inferred: the field name)* |
-| 0x30 | `mDownEnduranceMain` | `u16` |  | The main body's endurance against knock-down. *(inferred: the field name)* |
-| 0x32 | `mShakeEnduranceMain` | `u16` |  | The main body's endurance against being shaken off. *(inferred: the field name)* |
-| 0x34 | `mHpSub` | `u16` |  | The HP of the sub parts (the regions), in percent. *(inferred: the field name)* |
+| 0x30 | `mDownEnduranceMain` | `u16` |  | The main body's down gauge, in per cent of the enemy's own (`cpEmParamCtrl::calcDownMax`). |
+| 0x32 | `mShakeEnduranceMain` | `u16` |  | The main body's shake gauge, in per cent of the enemy's own (`cpEmParamCtrl::calcShakeMax`). |
+| 0x34 | `mHpSub` | `u16` |  | The HP of the other regions, in per cent of their own (`cpEmParamCtrl::calcHpMax`). |
 | 0x36 | `mShrinkEnduranceSub` | `u16` |  | The sub parts' endurance against flinching. *(inferred: the field name)* |
 | 0x38 | `mBlowEnduranceSub` | `u16` |  | The sub parts' endurance against knock-back. *(inferred: the field name)* |
-| 0x3a | `mOcdEndurance` | `u16` |  | The endurance against conditions (`Ocd`), in percent. *(inferred: the field name)* |
+| 0x3a | `mOcdEndurance` | `u16` |  | How much buildup a condition (`Ocd`) takes, in per cent of the enemy's own (`cpEmParamCtrl::calcOcdEnduranceMax`). |
 | 0x3c | `mAilmentDamage` | `u16` |  | The damage of ailments, in percent. *(inferred: the field name)* |
 
 ## Enums

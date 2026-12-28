@@ -15,11 +15,11 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x0, bit 0 | `attr` | `u32 : 16` | 16 bits | A bit-field: attributes. *(inferred: the name)* |
+| 0x0, bit 0 | `attr` | `u32 : 16` | 16 bits | A bit-field: `ATTR_LOOP`, the sequence repeats, and `ATTR_FIX_FRAME`, which fixes the object's frame (`cGUIObjRoot::setSequenceId`). |
 | 0x0, bit 16 | `initParamNum` | `u32 : 8` | 8 bits | A bit-field: the number of initial parameters for this object in this sequence. |
 | 0x0, bit 24 | `paramNum` | `u32 : 8` | 8 bits | A bit-field: the number of animated parameters. |
-| 0x4, bit 0 | `loopStart` | `u32 : 16` | 16 bits | A bit-field: the frame the loop restarts at. *(inferred: the name)* |
-| 0x4, bit 16 | `frameCount` | `u32 : 16` | 16 bits | A bit-field: the sequence's length in frames for this object. *(inferred: the name)* |
+| 0x4, bit 0 | `loopStart` | `u32 : 16` | 16 bits | A bit-field: the frame the loop restarts at (`cGUIObjRoot::setSequenceId`). |
+| 0x4, bit 16 | `frameCount` | `u32 : 16` | 16 bits | A bit-field: the sequence's length in frames for this object (`cGUIObjRoot::setSequenceId`). |
 | 0x8 | `(anonymous)` | `nGUI::OBJ_SEQUENCE::anonymous_type` |  | A union: an index in the file, the pointer `setData` puts in its place. |
 | 0x8 | `initParamIndex` | `u32` |  | The index of the first initial parameter. |
 | 0x8 | `pInitParam` | `nGUI::INIT_PARAM*` |  | The first initial parameter (`setData`). |

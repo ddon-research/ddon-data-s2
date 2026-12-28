@@ -19,8 +19,8 @@
 | 0x4, bit 0 | `initParamNum` | `u32 : 8` | 8 bits | A bit-field: the number of initial parameters. |
 | 0x4, bit 8 | `animateParamNum` | `u32 : 8` | 8 bits | A bit-field: the number of animated parameters. *(inferred: the name)* |
 | 0x4, bit 16 | `padding` | `u32 : 16` | 16 bits | Unused bits. |
-| 0x8 | `nextIndex` | `u32` |  | The index of the next sibling object. *(inferred: the name)* |
-| 0xc | `childIndex` | `u32` |  | The index of the first child object. *(inferred: the name)* |
+| 0x8 | `nextIndex` | `u32` |  | The index of the next sibling object; 0xFFFFFFFF for none (`cGUIInstAnimation::createAnimation`). |
+| 0xc | `childIndex` | `u32` |  | The index of the first child object; 0xFFFFFFFF for none (`cGUIInstAnimation::createAnimation`). |
 | 0x10 | `(anonymous)` | `nGUI::OBJECT::anonymous_type` |  | A union: an offset, index or id in the file, the pointer `setData` puts in its place. |
 | 0x10 | `nameOffset` | `u32` |  | The offset of the object's name in the string pool. |
 | 0x10 | `pName` | `MT_CTSTR` |  | The object's name. |

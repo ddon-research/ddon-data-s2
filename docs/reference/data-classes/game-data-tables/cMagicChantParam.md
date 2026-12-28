@@ -59,7 +59,7 @@
 | 0x190 | `mAimTargetSpotMaxRange` | `f32` |  | The spot's maximum range, 1000 to 2000. *(inferred: the field name)* |
 | 0x194 | `mAimTargetSpotMinRange` | `f32` |  | The spot's minimum range, 50 to 200. *(inferred: the field name)* |
 | 0x198 | `mIsNoChantSe` | `bool` |  | Turns off the chant sound: true in 6. *(inferred: the field name)* |
-| 0x19c | `mAddHealHate` | `f32` |  | Hate (enemy attention) added when the spell heals: 100 or 150 in four records. *(inferred: the field name)* |
+| 0x19c | `mAddHealHate` | `f32` |  | Hate (enemy attention) for healing that the caster gains when the spell is cast (`cHmMagicChantCustomShot::preInit`): 100 or 150 in four records. |
 
 ## Values
 

@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mLv` | `u32` |  | The enemy level of the row: 1, 5, 10, 20, ... 100, the same 21 levels in every file; values between are interpolated *(inferred: the sparse keys)*. |
+| 0x8 | `mLv` | `u32` |  | The enemy level of the row: 1, 5, 10, 20, ... 100, the same 21 levels in every file; values between are interpolated (`cpEmLvUpCtrl::calcEmLvUpParam`). |
 | 0xc | `mHp_Cor` | `f32[10]` |  | HP multipliers at that level, one per region kind *(inferred from the name)*. |
 | 0x34 | `mShP_Cor` | `f32[10]` |  | Stagger (shrink) resistance multipliers *(inferred from the name)*. |
 | 0x5c | `mBlP_Cor` | `f32[10]` |  | Knock-back (blow) resistance multipliers *(inferred from the name)*. |

@@ -17,8 +17,8 @@
 | --- | --- | --- | --- | --- |
 | 0x0 | `MaxRangeXZ` | `f32` |  | The largest horizontal distance to the target at which the skill is used. *(inferred: the name)* |
 | 0x4 | `MinRangeXZ` | `f32` |  | The smallest horizontal distance. *(inferred: the name)* |
-| 0x8 | `MaxRangeY` | `f32` |  | The largest height difference. *(inferred: the name)* |
-| 0xc | `MinRangeY` | `f32` |  | The smallest height difference. *(inferred: the name)* |
+| 0x8 | `MaxRangeY` | `f32` |  | The largest height of the target above the pawn, widened by the target's radius (`cPawnAIAction::getEnableActInterRate`). |
+| 0xc | `MinRangeY` | `f32` |  | The smallest height, widened the same way. When both are equal, the height is not checked. |
 
 ## Values
 

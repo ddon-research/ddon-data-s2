@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mMin` | `f32` |  | The band's lowest value: -1, -1 and -0.25 in the three records. *(inferred: the name)* |
-| 0xc | `mMiddle` | `f32` |  | Its middle: 0, 0 and -0.5. *(inferred: the name)* |
-| 0x10 | `mMax` | `f32` |  | Its highest: 0.5, 0.5 and 0.25. *(inferred: the name)* |
+| 0x8 | `mMin` | `f32` |  | The blend at the lowest end, where the model's man-woman rate is -1: -1, -1 and -0.25 in the three records (`cpMotionFilter::update`). |
+| 0xc | `mMiddle` | `f32` |  | The blend at a rate of 0: 0, 0 and -0.5. |
+| 0x10 | `mMax` | `f32` |  | The blend at a rate of 1: 0.5, 0.5 and 0.25. Values between are interpolated. |
 
 ## Values
 

@@ -14,7 +14,7 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mKbc` | `u16` |  | The command bound (keyboard command number): 0 to 129, one record per command in a preset; 0 in 119 of 244 records. *(inferred: the field name, `Kbc` read as keyboard command)* |
+| 0x8 | `mKbc` | `u16` |  | The command bound, a number of `nKeyCustom::KB_CUSTOM`: 0 to 129, one record per command in a preset; 0 in 119 of 244 records. A command without a record gets an empty binding (`cKeyCustomManager::setResourceKeyCustomParam`). |
 | 0xa | `mOverlapGroup` | `u16` |  | The group of commands that may share a key: 0 to 20. *(inferred: the field name)* |
 | 0xc | `mGmdId` | `u32` |  | The GMD message of the command's name; 0 in every record. *(inferred: the field name)* |
 | 0x10 | `mKbmFlags` | `u16` |  | Keyboard-and-mouse flags, `KBM_FLAG_BIT_*`: valid key, valid button, no change, no blank, Ctrl, Shift, Alt, toggle, Tab, no two-stroke, long press, both input modes. *(enumerators)* |

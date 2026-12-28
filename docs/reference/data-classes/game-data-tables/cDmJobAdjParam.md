@@ -21,11 +21,11 @@
 | 0x18 | `mEnchantDamageAdj` | `f32` |  | The job's multiplier on enchantment damage; 1 *(inferred from the name)*. |
 | 0x1c | `mAbilityBlowAdj` | `f32` |  | The job's multiplier on ability knock-back; 0.5 to 1.5 *(inferred from the name)*. |
 | 0x20 | `mHumanEmOcdAdj` | `f32` |  | The multiplier on conditions the job inflicts on human enemies; 0.5 for every job *(inferred from the name)*. |
-| 0x24 | `mTiredDamageAdj` | `f32` |  | The multiplier on damage to a tired (exhausted) target; 0.5 to 2 *(inferred from the name)*. |
-| 0x28 | `mChanceDamageAdj` | `f32` |  | The multiplier on damage in a chance (opening); the same values as `mTiredDamageAdj` per job *(inferred from the name)*. |
+| 0x24 | `mTiredDamageAdj` | `f32` |  | The job's multiplier on shake power, 0.5 to 2: `uHuman::makeAdjustDownChanceCommon` adds what it has over 1 to the attack's shake adjustment. |
+| 0x28 | `mChanceDamageAdj` | `f32` |  | The job's multiplier on down (knock-down) power, added the same way; the same values as `mTiredDamageAdj` per job. |
 | 0x2c | `mAtDmRateMaxPhys` | `f32` |  | The highest physical attack-to-defence rate the job reaches; 1 (Priest, Element Archer) to 4.375 (Warrior) *(inferred: the name and [rCalcDamageAtdmAdj](../../resource-classes/game-data-tables/rCalcDamageAtdmAdj.md))*. |
 | 0x30 | `mAtDmRateMaxMagic` | `f32` |  | The highest magic attack-to-defence rate; 1 for the physical jobs to 4.375 (Sorcerer). |
-| 0x34 | `mHealBaseMagicAdjAdd` | `f32` |  | Added to the base magick for healing; -30 for the Priest, Element Archer and Spirit Lancer *(inferred from the name)*. |
+| 0x34 | `mHealBaseMagicAdjAdd` | `f32` |  | Added to the base magick when the job heals (`cpHpDamageCtrl::callbackHealedAfter_calc`); -30 for the Priest, Element Archer and Spirit Lancer. |
 | 0x38 | `mHealBaseMagicAdjMulti` | `f32` |  | The multiplier on the base magick for healing; 5 for the Element Archer and Spirit Lancer. |
 | 0x3c | `mHealWepMagicAdjAdd` | `f32` |  | Added to the weapon's magick for healing; -30 for the Priest. |
 | 0x40 | `mHealWepMagicAdjMulti` | `f32` |  | The multiplier on the weapon's magick for healing; 5 for the Element Archer and Spirit Lancer. |

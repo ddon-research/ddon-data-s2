@@ -14,10 +14,10 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mVoiceType` | `u32` |  | The voice type, 1 to 12, as the character editor numbers them. *(inferred: the name)* |
+| 0x8 | `mVoiceType` | `u32` |  | The voice type, 1 to 12: the id of a row of the character editor's voice palette (`uGUICharacterEdit::resetVoiceIdx`). |
 | 0xc | `mSex` | `u32` |  | The sex, 0 or 1. *(inferred: the name)* |
-| 0x10 | `mLimitUpper` | `s32` |  | The highest pitch the editor allows, 120 in every record. *(inferred: the name)* |
-| 0x14 | `mLimitDowner` | `s32` |  | The lowest, -120 in every record. *(inferred: the name)* |
+| 0x10 | `mLimitUpper` | `s32` |  | The highest pitch, at one end of the editor's slider; 120 in every record (`uGUICharacterEdit::resetVoiceIdx`). |
+| 0x14 | `mLimitDowner` | `s32` |  | The lowest, at the other end; -120 in every record. |
 
 ## Enums
 

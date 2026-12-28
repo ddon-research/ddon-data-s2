@@ -17,7 +17,7 @@
 | 0x8 | `mGroupNo` | `u32` |  | The group of rows the change belongs to: `cpStatusChange::repeat_ExecFunc` passes it, with `mGroupSubNo`, to `setConText` and `checkNextGroup`. 0 to 8. |
 | 0xc | `mGroupSubNo` | `u32` |  | The step within the group; 0 to 35. |
 | 0x10 | `mNextGroupSubNo` | `u32` |  | The step that follows (`checkNextGroup`); 0 to 35. |
-| 0x14 | `mNextGroupSubOneGo` | `bool` |  | The next step runs at once *(inferred from the name; `checkNextGroup` takes it)*. |
+| 0x14 | `mNextGroupSubOneGo` | `bool` |  | The next step starts as soon as this row asks for it. Without the flag it waits until every row of the step that leads to it has ended (`cpStatusChange::checkNextGroup`). |
 | 0x18 | `mType` | `u32` |  | The condition that triggers the change, `nStatusEnemy::CHECK_STATUS_TYPE` (2 to 21: 13 `TYPE_SETUP`, 4 HP zero, 8 `TYPE_OST`, 18 HP wide percent, 2 calm, 11 frame) *(inferred: the values fall in that enum)*. |
 | 0x1c | `mTypeReverse` | `bool` |  | The condition is negated *(inferred from the name)*. |
 | 0x20 | `mRepeatSetting` | `u32` |  | How often the change repeats, 1 to 6; `repeat_ExecFunc` treats 5 and 6 apart (state 4, else 3). |

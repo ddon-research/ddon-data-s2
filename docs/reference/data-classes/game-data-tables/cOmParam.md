@@ -36,8 +36,8 @@
 | 0x74 | `mRigidForce` | `f32` |  | Rigid-body force; 0 in every record. *(inferred: the field name)* |
 | 0x78 | `mRigidOfsY` | `f32` |  | The rigid body's height offset. *(inferred: the field name)* |
 | 0x7c | `mRigidVelocity` | `f32` |  | The rigid body's speed: 400 the most common. *(inferred: the field name)* |
-| 0x80 | `mThrowVelocity` | `f32` |  | The speed when thrown: 50 in every record. *(inferred: the field name)* |
-| 0x84 | `mThrowVectorY` | `f32` |  | The upward part of a throw; 0 in every record. *(inferred: the field name)* |
+| 0x80 | `mThrowVelocity` | `f32` |  | The speed when thrown (`cpOmCarrying::ActThrow::init`): 50 in every record. |
+| 0x84 | `mThrowVectorY` | `f32` |  | What is added to the upward part of a throw's direction (`cpOmCarrying::ActThrow::init`); 0 in every record. |
 | 0x88 | `mRigidWorldOfsY` | `f32` |  | The rigid body's world height offset. *(inferred: the field name)* |
 | 0x8c | `mRigid1Frame` | `f32` |  | A rigid-body per-frame value. *(inferred: the field name)* |
 | 0x90 | `mBlinkType` | `u32` |  | `OM_BLINK_NONE` or `OM_BLINK_NORMAL` (122). *(names: the enum through ddon-extractor)* |
@@ -48,9 +48,9 @@
 | 0xb0 | `mbAtk` | `bool` |  | Whether it attacks: true in 58. *(inferred: the field name)* |
 | 0xb4 | `mShotGroup` | `u32` |  | The shell group it fires. *(inferred: the field name)* |
 | 0xb8 | `mWepType` | `s32` |  | The weapon type; 0 in every record. *(inferred: the field name)* |
-| 0xbc | `mbNav` | `bool` |  | Whether it blocks navigation: true in 132. *(inferred: the field name)* |
-| 0xc0 | `mNavOBBPos` | `MtVector3` | 16 | The navigation box's position. *(inferred: the field name)* |
-| 0xd0 | `mNavOBBExtent` | `MtVector3` | 16 | The navigation box's half sizes. *(inferred: the field name)* |
+| 0xbc | `mbNav` | `bool` |  | Whether the object switches the links of the navigation mesh inside its navigation box: true in 132 (`cpOmBase::setLinkNavExt`). |
+| 0xc0 | `mNavOBBPos` | `MtVector3` | 16 | The navigation box's position relative to the object (`cpOmBase::setLinkNavExt`). |
+| 0xd0 | `mNavOBBExtent` | `MtVector3` | 16 | The navigation box's extent (`cpOmBase::setLinkNavExt`). |
 | 0xe0 | `mrModel` | `cResPath<rModel>` | 8 | The model. *(DWARF type)* |
 | 0xe8 | `mrObjCollision` | `cResPath<rObjCollision>` | 8 | The object collision. *(DWARF type)* |
 | 0xf0 | `mrMotionList` | `cResPath<rMotionList>` | 8 | The motion list. *(DWARF type)* |

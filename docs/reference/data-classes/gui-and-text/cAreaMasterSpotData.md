@@ -25,7 +25,7 @@
 | 0x26 | `mRecommendLevel` | `u8` |  | The recommended level. *(inferred: the name)* |
 | 0x27 | `mKeyType` | `u8` |  | What unlocks the spot. *(inferred: the name)* |
 | 0x28 | `mMaskType` | `u8` |  | How the spot is masked on the map until found. *(inferred: the name)* |
-| 0x29 | `mPosHide` | `bool` |  | Whether the spot's position is hidden. *(inferred: the name)* |
+| 0x29 | `mPosHide` | `bool` |  | Whether the spot's place is hidden: the area master's screen then draws no map for it (`uGUIAreaMaster::isDrawMap`). |
 
 ## Values
 

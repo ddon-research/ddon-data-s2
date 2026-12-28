@@ -15,9 +15,9 @@
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
 | 0x8 | `mCatchType` | `u32` |  | A bit set of the catch kinds the row covers; ddon-extractor names its bits (`CATCH_TYPE_HUMAN_BEARDOWN`, `CATCH_TYPE_CYCLOPS`, `CATCH_TYPE_ORC`, …). |
-| 0xc | `mCaughtActionTblNo` | `u32` |  | The row of the caught-action table the catch plays. *(inferred: the name)* |
-| 0x10 | `mConstOffsetPos` | `MtVector3` | 16 | The fixed offset of the caught body from the catcher. *(inferred: the name)* |
-| 0x20 | `mConstOffsetAngle` | `MtVector3` | 16 | The fixed rotation of the caught body. *(inferred: the name)* |
+| 0xc | `mCaughtActionTblNo` | `u32` |  | The row of the caught-action table that gives the caught unit's action, below 8 (`cpCatchCtrl::setCaught`). |
+| 0x10 | `mConstOffsetPos` | `MtVector3` | 16 | The caught unit's position relative to the catcher's joint (`cpCatchCtrl::setConstrain`). |
+| 0x20 | `mConstOffsetAngle` | `MtVector3` | 16 | Its rotation there, in degrees. |
 
 ## Values
 

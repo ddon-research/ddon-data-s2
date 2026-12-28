@@ -49,6 +49,8 @@ Some parts of a body or the world move by simulation rather than by animation. A
 
 ## What is still unknown
 
+The code and the files read for this page leave these points open:
+
 - How the eight layers are combined per joint: `updateMotionJointParam` was not read for this page, and `updateMotionJointParamEx` is a stub.
 - How each packed key format is decoded, beyond its record layout. How the keys are walked is now read (IDA, PS4, `nMotion::calcMotionKey`, called by the model's joint and null steps and the motion camera): a table holds one `MotionKeyFunction` per format, with the key's record size, a function that reads a key's length in frames and one that reads its value; the walk steps through the keys, adding their lengths, until it reaches the current frame, and asks the format for the value at the fraction of the key that has passed. Its counterpart for curves, `nMotion::calcCurveKey`, and the per-format value functions are not read here.
 - Which game flags each sequence page carries for each kind of body.

@@ -22,7 +22,7 @@
 | 0x1c | `mJobTutorialQuestId` | `u32` |  | The job's tactics trial quest (60000003: "Fighter Tactics Trial: A Stubborn Shield"). *(names: the quest list through ddon-extractor)* |
 | 0x20 | `mJobMasterTutorialQuestId` | `u32` |  | The quest that leads to the master (60000050: "Seeking the Master: Fighter"). *(names: the quest list through ddon-extractor)* |
 | 0x24 | `mAreaId` | `u32` |  | The area the master stands in (1: Hidell Plains; 3: Mysree Forest). *(names: the area GMD through ddon-extractor)* |
-| 0x28 | `mAreaRank` | `u32` |  | The area rank needed: 0, 3, 5 or 6. *(inferred: the field name)* |
+| 0x28 | `mAreaRank` | `u32` |  | The area rank needed (`cSeedGameSvConnection::OnPacket_S2C_AREA_RANK_UP_RES`): 0 (none), 3, 5 or 6. |
 
 ## Values
 

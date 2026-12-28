@@ -14,9 +14,9 @@
 
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
-| 0x8 | `mSpeedY` | `f32` |  | The jump's starting vertical speed. *(inferred: the field name)* |
-| 0xc | `mSpeedZ` | `f32` |  | Its starting forward speed. *(inferred: the field name)* |
-| 0x10 | `mGravity` | `f32` |  | The gravity during the jump, negative: -2.205 in 180 of 323 records. *(inferred: the field name and values)* |
+| 0x8 | `mSpeedY` | `f32` |  | The jump's starting vertical speed, added to the unit's velocity (`cJumpParamCtrl::addInitialize`). |
+| 0xc | `mSpeedZ` | `f32` |  | Its starting forward speed, in the direction of the lever or of the unit's own facing (`cJumpParamCtrl::addInitialize`). |
+| 0x10 | `mGravity` | `f32` |  | The vertical acceleration during the jump, negative: -2.205 in 180 of 323 records (`cJumpParamCtrl::addInitialize`). |
 | 0x14 | `mDampingZ` | `f32` |  | The damping of the forward speed. *(inferred: the field name)* |
 | 0x18 | `mAddMoveSpeedXZ` | `f32` |  | Ground speed added during the jump. *(inferred: the field name)* |
 | 0x1c | `mIsAwakening` | `bool` |  | Whether this is an awakened jump: true in 22 of 323. *(inferred: the field name)* |

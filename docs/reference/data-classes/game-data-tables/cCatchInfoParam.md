@@ -15,13 +15,13 @@
 | Offset | Field | Type | Size | Meaning |
 | --- | --- | --- | --- | --- |
 | 0x8 | `mCatchType` | `u32` |  | The catch, `nCatch::CATCH_TYPE` (1 `HUMAN_BEARDOWN` to 21 `BLACK_KNIGHT`); 2 `CYCLOPS` in 19 of 83 records. |
-| 0xc | `mCatchActionTblNo` | `u32` |  | The number of the catch's action table, 1 to 9 *(inferred from the name)*. |
-| 0x10 | `mIsConst` | `bool` |  | The caught unit is held fixed at the joint (`mConstJointNo`) *(inferred from the name)*. |
-| 0x11 | `mRevAdjust` | `bool` |  | The hold's orientation is reversed *(inferred from the name)*. |
-| 0x12 | `mConstScaleOff` | `bool` |  | The hold ignores the catcher's scale *(inferred from the name)*. |
-| 0x13 | `mIsCheckSlaveDist` | `bool` |  | The catch checks the distance to the caught unit (`mCheckSlaveDist`) *(inferred from the name)*. |
-| 0x14 | `mCheckSlaveDist` | `f32` |  | That distance; 200 in every record *(inferred from the name)*. |
-| 0x18 | `mConstJointNo` | `u32` |  | The catcher's joint that holds the caught unit; 255 for none (39 records) *(inferred from the name)*. |
+| 0xc | `mCatchActionTblNo` | `u32` |  | The row of the action table that gives the catcher's action after a successful catch, 1 to 9 (`cpCatchCtrl::setCatch`). |
+| 0x10 | `mIsConst` | `bool` |  | The caught unit is attached to the catcher at the joint `mConstJointNo` (`cpCatchCtrl::setConstrain`). |
+| 0x11 | `mRevAdjust` | `bool` |  | When the caught unit touches the ground, the catcher is moved to fit the caught unit's place (`cpCatchCtrl::setConstrain`). |
+| 0x12 | `mConstScaleOff` | `bool` |  | The attached unit does not take over the catcher's scale (`cpCatchCtrl::setConstrain`). |
+| 0x13 | `mIsCheckSlaveDist` | `bool` |  | The catch fails when the hit lies farther from the caught unit than `mCheckSlaveDist` (`cpCatchCtrl::checkClutched`). |
+| 0x14 | `mCheckSlaveDist` | `f32` |  | That distance; 200 in every record. |
+| 0x18 | `mConstJointNo` | `u32` |  | The catcher's joint that holds the caught unit (`cpCatchCtrl::setCatch`); 255 for none (39 records). |
 | 0x1c | `mLoopTimer` | `f32` |  | How long the hold loops, in frames; 0 to 452 *(inferred from the name)*. |
 | 0x20 | `mLeverGachaPoint` | `s32` |  | The struggle points the caught player must mash to escape; 50 to 999,999 (an unescapable hold) *(inferred: the name, "gacha" the Japanese word for mashing a lever)*. |
 

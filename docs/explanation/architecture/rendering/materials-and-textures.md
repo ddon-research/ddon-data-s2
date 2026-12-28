@@ -61,6 +61,8 @@ Detail is scaled at load. `rTexture::load` reads the scene's texture detail for 
 
 ## What is still unknown
 
+The code and the files read for this page leave these points open:
+
 - What the `Est`, `PN`, `DM` and `PH` shading models compute, and how `DDMrlStdEstObj::update` uses its constants.
 - Which shader states a typical `.mrl` sets, read as named switches of the effect file.
 - How `cDDMaterialCtrl` writes its modes into the materials: through the animation setters or the state values.
